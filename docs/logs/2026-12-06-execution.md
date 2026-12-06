@@ -1,0 +1,36 @@
+# Execution log — 2026-12-06
+
+What was done, in order, and why. Append new entries at the end; start a new file per day of work.
+
+## Planning
+
+- Chose Endless Sky (fully free, not in PortMaster's catalogue, official GLES option, a gamepad fork, 1024×768
+  design resolution = the Brick's screen). Chose **endless-mobile release 64** (`e97bd6d0`) as the code base; pinned
+  in `UPSTREAM`.
+- Owner's decisions: PortMaster release only (no NextUI pak); nothing before the PortMaster header in the `.sh`;
+  public repo `mandresve/EndlessSky-ARM-Port` in the OneDrive `test` folder; no prior contact with PortMaster or the
+  endless-mobile author; all documents in English.
+
+## Phase 0 — device probe (done)
+
+- `probe/probe.sh` over SSH → `brick-probe.txt`, `brick-portmaster-env.txt`. Two BusyBox traps found and fixed
+  (`grep -q` closing stdout; `control.txt` being bash) — recorded in CLAUDE.md → Pitfalls.
+- `probe/glesinfo.c` built with 0rbe's toolchain → `brick-glesinfo.txt`: GLES 3.2, 8192 px textures, ETC2/ASTC.
+- Pad test as a temporary port launched from Ports (two runs; the second covered D-pad, L3/R3 and sticks)
+  → `brick-padtest.txt`. Removed from the SD card afterwards.
+- Key result: libstdc++ stops at **GLIBCXX_3.4.28** → the game must be built with **g++-10** (Ubuntu 20.04 image).
+
+## Phase 1 — build environment (in progress)
+
+- Wrote `docker/Dockerfile` (Ubuntu 20.04 arm64, g++-10, CMake 3.31 from pip, static deps from apt, SDL2 2.0.20 /
+  openal-soft 1.23.1 / libavif 1.0.4 from source) and the `Makefile` (`image`, `src`, `patches`, `build`,
+  `check-bin`, `shell`).
+- Colima restarted with `--cpu 6 --memory 8` (LTO linking needs the memory).
+- First `make image` failed in SDL2's configure: `Missing Xext.h` (X11 video backend on by default). Fix: SDL2 is
+  only linked against, never shipped, so `-DSDL_X11=OFF -DSDL_WAYLAND=OFF -DSDL_KMSDRM=OFF`. Rebuild started.
+- Started a depth-1 fetch of endless-mobile at the pinned commit into `~/dev/endlesssky-port/endless-mobile`
+  (large: ~300 MB of `.ktx` assets). If that directory has no commit, just run `make src` again.
+- Translated PLAN.md to English; renamed `tools/verificar_catalogo.sh` → `tools/check_catalog.sh` (English
+  output). Catalogue re-checked: 1537 ports, Endless Sky not ported.
+- Wrote `CLAUDE.md` as the hand-over document (rules, environment from scratch, commands, device access, pitfalls,
+  current status).

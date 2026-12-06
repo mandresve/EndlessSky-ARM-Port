@@ -1,0 +1,61 @@
+# Endless Sky port — build orchestration (PLAN.md §3 and Phase 1).
+#
+# The repo (this folder) holds only light files. The game sources and the build live outside OneDrive, in $(WORK).
+#
+#   make image     build the Docker image (Ubuntu 20.04 arm64, g++-10, static deps)
+#   make src       clone endless-mobile at the commit in UPSTREAM and apply patches/ (branch `portmaster`)
+#   make patches   export the commits of branch `portmaster` to patches/
+#   make build     configure and compile → $(WORK)/build/endlesssky.aarch64
+#   make check-bin show what the binary needs (NEEDED libs, highest GLIBC / GLIBCXX)
+#   make shell     shell in the build container
+
+WORK    ?= $(HOME)/dev/endlesssky-port
+SRC     ?= $(WORK)/endless-mobile
+BUILD   ?= $(WORK)/build
+IMAGE   ?= endlesssky-build:focal-gcc10
+JOBS    ?= 6
+
+UPSTREAM_REPO   := $(shell sed -n 's/^repo=//p' UPSTREAM)
+UPSTREAM_COMMIT := $(shell sed -n 's/^commit=//p' UPSTREAM)
+
+DOCKER = docker run --rm -v "$(WORK)":"$(WORK)" -v "$(CURDIR)":"$(CURDIR)" -w "$(WORK)" $(IMAGE)
+
+# -mtune for the A53 (Brick, RG35XX, rk3326/rk3566); plain armv8-a runs on every PortMaster aarch64 device.
+CMAKE_FLAGS = -G Ninja -DCMAKE_BUILD_TYPE=Release -DES_GLES=ON -DES_USE_VCPKG=OFF -DBUILD_TESTING=OFF \
+              -DCMAKE_CXX_FLAGS="-march=armv8-a -mtune=cortex-a53" \
+              -DCMAKE_EXE_LINKER_FLAGS="-Wl,--as-needed"
+
+.PHONY: image src patches build check-bin shell
+
+image:
+	docker build -t $(IMAGE) docker/
+
+src:
+	@test -n "$(UPSTREAM_COMMIT)" || { echo "UPSTREAM has no commit"; exit 1; }
+	@if [ ! -d "$(SRC)/.git" ]; then \
+	  git init -q "$(SRC)" && git -C "$(SRC)" remote add origin "$(UPSTREAM_REPO)"; \
+	fi
+	git -C "$(SRC)" fetch --depth 1 -q origin $(UPSTREAM_COMMIT)
+	git -C "$(SRC)" checkout -q -B portmaster $(UPSTREAM_COMMIT)
+	@if ls patches/*.patch >/dev/null 2>&1; then git -C "$(SRC)" am -q --3way "$(CURDIR)"/patches/*.patch; fi
+	git -C "$(SRC)" log --oneline -n 20 $(UPSTREAM_COMMIT)..portmaster
+
+patches:
+	rm -f patches/*.patch && mkdir -p patches
+	git -C "$(SRC)" format-patch -q --no-signature --zero-commit -o "$(CURDIR)/patches" $(UPSTREAM_COMMIT)..portmaster
+	ls patches
+
+build:
+	$(DOCKER) sh -c 'cmake -S "$(SRC)" -B "$(BUILD)" $(CMAKE_FLAGS) && cmake --build "$(BUILD)" -j$(JOBS) --target EndlessSky \
+	  && cp "$(BUILD)/endless-sky" "$(BUILD)/endlesssky.aarch64" && strip "$(BUILD)/endlesssky.aarch64"'
+	@$(MAKE) --no-print-directory check-bin
+
+check-bin:
+	@$(DOCKER) sh -c 'B="$(BUILD)/endlesssky.aarch64"; file "$$B"; ls -la "$$B"; \
+	  echo "NEEDED:"; readelf -d "$$B" | sed -n "s/.*NEEDED.*\[\(.*\)\]/  \1/p"; readelf -d "$$B" | grep -E "RPATH|RUNPATH" || true; \
+	  echo "highest GLIBC:   $$(objdump -T "$$B" | grep -o "GLIBC_[0-9.]*" | sort -uV | tail -1)"; \
+	  echo "highest GLIBCXX: $$(objdump -T "$$B" | grep -o "GLIBCXX_[0-9.]*" | sort -uV | tail -1)"; \
+	  echo "highest CXXABI:  $$(objdump -T "$$B" | grep -o "CXXABI_[0-9.]*" | sort -uV | tail -1)"'
+
+shell:
+	docker run --rm -it -v "$(WORK)":"$(WORK)" -v "$(CURDIR)":"$(CURDIR)" -w "$(WORK)" $(IMAGE) bash
