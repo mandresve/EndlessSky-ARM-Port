@@ -7,11 +7,13 @@
 #   make patches   export the commits of branch `portmaster` to patches/
 #   make build     configure and compile → $(WORK)/build/endlesssky.aarch64
 #   make check-bin show what the binary needs (NEEDED libs, highest GLIBC / GLIBCXX)
+#   make stage     assemble the port folder → $(WORK)/out/endlesssky/ (PNG images for now; KTX comes in Phase 3)
 #   make shell     shell in the build container
 
 WORK    ?= $(HOME)/dev/endlesssky-port
 SRC     ?= $(WORK)/endless-mobile
 BUILD   ?= $(WORK)/build
+OUT     ?= $(WORK)/out
 IMAGE   ?= endlesssky-build:focal-gcc10
 JOBS    ?= 6
 
@@ -30,7 +32,7 @@ CMAKE_FLAGS = -G Ninja -DCMAKE_BUILD_TYPE=Release -DES_GLES=ON -DES_USE_VCPKG=OF
               -DCMAKE_CXX_STANDARD_LIBRARIES="-logg -lz -lm" \
               -DCMAKE_SKIP_RPATH=ON
 
-.PHONY: image src patches build check-bin shell
+.PHONY: image src patches build check-bin stage shell
 
 image:
 	docker build -t $(IMAGE) docker/
@@ -64,6 +66,16 @@ check-bin:
 	  echo "highest GLIBC:   $$(objdump -T "$$B" | grep -o "GLIBC_[0-9.]*" | sort -uV | tail -1)"; \
 	  echo "highest GLIBCXX: $$(objdump -T "$$B" | grep -o "GLIBCXX_[0-9.]*" | sort -uV | tail -1)"; \
 	  echo "highest CXXABI:  $$(objdump -T "$$B" | grep -o "CXXABI_[0-9.]*" | sort -uV | tail -1)"'
+
+# Layout of PortMaster-New's ports/endlesssky/: the launch script next to the game folder of the same name.
+stage:
+	@test -f "$(BUILD)/endlesssky.aarch64" || { echo "run make build first"; exit 1; }
+	rm -rf "$(OUT)/endlesssky" && mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata"
+	cp "port/Endless Sky.sh" "$(OUT)/endlesssky/"
+	cp port/endlesssky.ini "$(BUILD)/endlesssky.aarch64" "$(OUT)/endlesssky/endlesssky/"
+	cp -R "$(SRC)/data" "$(SRC)/images" "$(SRC)/sounds" "$(SRC)/shaders" "$(SRC)/credits.txt" "$(SRC)/keys.txt" \
+	  "$(OUT)/endlesssky/endlesssky/gamedata/"
+	du -sh "$(OUT)/endlesssky"
 
 shell:
 	docker run --rm -it -v "$(WORK)":"$(WORK)" -v "$(CURDIR)":"$(CURDIR)" -w "$(WORK)" $(IMAGE) bash

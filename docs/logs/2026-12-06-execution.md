@@ -61,3 +61,15 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Wrote `docs/BUILD.md`. Next: Phase 2 (first start on the Brick) — needs the owner (device IP/password, launch
   from Ports).
 - Checked that `patches/` applies cleanly on the pinned commit and reproduces branch `portmaster` exactly.
+
+## Phase 2 — first start on the Brick Pro (started)
+
+- Read gptokeyb2's source: Start + hotkey (Select by default) quits regardless of the config
+  (`state.c: state_update`), and `-x` creates a virtual Xbox 360 pad, which would give the game a second pad.
+  So `port/endlesssky.ini` only has `[controls] overlay = clear` (no emulated keys) and the script runs
+  `$GPTOKEYB2 "$BINARY" -c "./endlesssky.ini" &` without `-x`.
+- `port/Endless Sky.sh` written from the PLAN.md Phase 7 draft (shebang, then directly the PortMaster header);
+  `shellcheck -S error` clean; committed as 644.
+- The game's shaders need no change for GLES: `Shader.cpp` prepends `#version <n> es` from the driver's
+  `GL_SHADING_LANGUAGE_VERSION`. Resources are found through `--resources` (must contain `credits.txt`).
+- New `make stage` → `~/dev/endlesssky-port/out/endlesssky/` (405 MB with the original PNG images and wav sounds).
