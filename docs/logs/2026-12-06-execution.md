@@ -98,3 +98,4 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Session ended by the owner ("let's not do more for now"). The sampler stops by itself after 20 min; its files in
   `/tmp` on the Brick go away at reboot (tmpfs) if nobody deletes them. The port stays on the SD card for the next
   test.
+- Owner: the new-game dialog asks for first and last name and nothing can be typed. `ConversationPanel.cpp` requires both; it relies on `SDL_StartTextInput()` (Android IME). Recorded as the next blocker (PLAN.md Phase 4 → Text entry); gptokeyb2 has a built-in `text_input` state that could also serve.

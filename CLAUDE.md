@@ -30,6 +30,10 @@ continue from what is in this repository alone. Read, in this order:
      Linux; fewer loader threads (`--tq-threads`); fewer preloaded landscapes. Target: `MemAvailable` > 100 MB in
      the worst moment (PLAN.md Phase 3 "Done when").
   3. Owner's note: the menu was driven with the stick; the D-Pad should work there too (Phase 4 task).
+- **Blocker found by the owner (2026-12-06):** starting a new game asks for first and last name and **nothing can
+  be typed** with the pad, so no game can start. Fix this first (PLAN.md Phase 4 → Text entry: pre-filled default
+  name in `ConversationPanel.cpp`, plus gptokeyb2's `text_input` state). The owner reported this as the session
+  ended (the "how did the game go" question above is answered: it can't start yet).
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

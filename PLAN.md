@@ -275,7 +275,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
   | Select + Start | quit (gptokeyb2) | quit |
 
   Requirement: **everything playable without sticks**, because many devices in the list (rk3326, h700) have only a D-pad or one stick. L3/R3 and Menu can't be essential.
-- [ ] **Text entry** (pilot name at the start, renaming a ship, searches). Options, in order:
+- [ ] **Text entry — BLOCKER (owner, 2026-12-06): a new game asks for first and last name and nothing can be typed**, so no game can start with the pad. `ConversationPanel.cpp` requires both names (Enter with an empty field just calls `SDL_StartTextInput()`, which on Android opens the IME and here does nothing). Planned fix: (1) pre-fill a random default name so "accept" is enough, and (2) gptokeyb2's built-in `text_input` state in `endlesssky.ini` (up/down change the letter, right/A add it, left/B delete; entered with Start + Down when only a `.gptk` is used — check that the game doesn't also act on those presses). Options, in order:
   1. Pre-fill random default names so "accept" is enough ⚠️ (check what the opening conversation's dialog does).
   2. An on-screen keyboard panel for the pad (C++, an endless-mobile `Panel` that opens when a text field wants input and there is no keyboard). A good contribution to offer back to endless-mobile.
   3. The CFW's on-screen keyboard, if any (not portable; last resort).
