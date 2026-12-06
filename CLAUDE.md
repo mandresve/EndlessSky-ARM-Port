@@ -21,11 +21,15 @@ continue from what is in this repository alone. Read, in this order:
 - **Phase 2 (first start on the Brick Pro): partly done** 2026-12-06. The binary runs on the Brick (GLES, pad
   detected) but is **killed by the kernel for lack of memory** while loading the PNG images, even with "Reduce
   large graphics = all" (PLAN.md → Phase 2 results, `docs/logs/brick-phase2-first-start.txt`).
-- **Phase 3 (memory and assets): next, started.** First experiment: `gamedata/images` from Android's prebuilt
-  `.ktx` and sounds from Android's mp3 (+ the 49 wav-only sounds), fresh `conf/`, measure. How to measure: copy
-  a sampler like the one in the Phase 2 log to `/tmp` on the Brick, keep it running through an SSH session from
-  the Mac (detached processes die when the SSH session closes), have the owner launch from Ports; afterwards save
-  the log to `docs/logs/`, kill the sampler and delete its files from `/tmp`.
+- **Phase 3 (memory and assets): in progress.** Experiment 1 (Android `.ktx` images + mp3 sounds, `make stage`,
+  now the default) **reaches the main menu** in ~10 s: 404 MB RSS, `MemAvailable` ~90 MB at the menu
+  (`docs/logs/brick-phase3-ktx-run1.txt`). The owner was about to start a game when the session ended — **ask how
+  it went** (did a game start, did it freeze or quit?). Next, in order:
+  1. Measure in flight, landed (shop) and on the map (sampler: `probe/memlog.sh`, see its header).
+  2. Lower the memory: endless-mobile's Android low-RAM default ("Reduce large graphics" when RAM < 4 GB) also on
+     Linux; fewer loader threads (`--tq-threads`); fewer preloaded landscapes. Target: `MemAvailable` > 100 MB in
+     the worst moment (PLAN.md Phase 3 "Done when").
+  3. Owner's note: the menu was driven with the stick; the D-Pad should work there too (Phase 4 task).
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

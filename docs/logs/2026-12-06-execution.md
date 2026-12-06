@@ -91,3 +91,10 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   that have no mp3, and the `compact_layout` plugin ("Alternate layouts for small screens", useful in Phase 5).
   320 MB, 4003 entries (PNG build: 405 MB, ~7000). On the SD card: 696 MB. Copied in 155 s, fresh `conf/`.
   Sampler running; waiting for the owner to launch (Phase 3, experiment 1).
+- **Phase 3, experiment 1 result:** the KTX build **reaches the main menu** (~10 s of loading). At the menu: RSS
+  404 MB (peak 427 MB), `MemAvailable` ~90 MB, CPU at 1.2 GHz. The owner drove the menu with the stick and noted
+  the D-Pad should work there too. Log: `docs/logs/brick-phase3-ktx-run1.txt` (snapshot while the owner was still
+  playing). New warnings: `about.txt is deprecated` (compact_layout plugin), a few "blurry" images with odd sizes.
+- Session ended by the owner ("let's not do more for now"). The sampler stops by itself after 20 min; its files in
+  `/tmp` on the Brick go away at reboot (tmpfs) if nobody deletes them. The port stays on the SD card for the next
+  test.

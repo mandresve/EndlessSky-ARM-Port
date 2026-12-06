@@ -233,7 +233,11 @@ endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 4
 
 ### Phase 3 — Memory and assets (2–4 days; critical)
 
-- [ ] **First experiment (from Phase 2):** images = Android's prebuilt `.ktx` (one file per sprite, 291 MB), sounds = Android's mp3 plus the 49 sounds that only exist as wav; measure peak memory. Then, if still short: apply endless-mobile's Android low-RAM default ("Reduce large graphics" when RAM < 4 GB) on Linux too, and fewer loader threads (`--tq-threads`).
+- [x] **First experiment (from Phase 2):** images = Android's prebuilt `.ktx` (one file per sprite, 291 MB), sounds = Android's mp3 plus the 49 sounds that only exist as wav; measure peak memory. Then, if still short: apply endless-mobile's Android low-RAM default ("Reduce large graphics" when RAM < 4 GB) on Linux too, and fewer loader threads (`--tq-threads`).
+  **Result (2026-12-06, `docs/logs/brick-phase3-ktx-run1.txt`): it reaches the main menu** in ~10 s; at the menu
+  the game holds 404 MB RSS (peak 427 MB) and `MemAvailable` stays at ~90 MB — below the 100 MB target before even
+  starting a game. The owner could drive the menu with the stick; the D-Pad should work there too (Phase 4).
+  Next: measure in flight / landed / map; then the low-RAM defaults and fewer loader threads below.
 - [ ] Build `texture_tool` (etc2comp) for the host (Mac or container) and generate ETC2 `.ktx` files for **all** images of the pinned tree. Quick alternative: copy the 3394 `.ktx` already generated in `android/app/src/main/assets/endless-sky-data/images/`, checking they match the same commit.
 - [ ] Sounds: use the Android build's mp3 files (3.4 MB) instead of the wav files (45 MB), if endless-mobile's desktop loader accepts them ⚠️ (libmad is linked).
 - [ ] Sprites larger than `GL_MAX_TEXTURE_SIZE` on other GPUs: split or downscale them in the asset step.
@@ -248,6 +252,7 @@ endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 4
 
 Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by PortMaster's controller mapping.
 
+- [ ] **D-Pad must move the selection in menus** (owner, 2026-12-06: the menu was driven with the stick; check whether the D-Pad works there and fix it if not).
 - [ ] Check that the Brick Pro shows up as a game controller in the game and that A is the right-hand button (🔁 0rbe's checklist; ✅ true for SDL itself in Phase 0).
 - [ ] Review endless-mobile's default pad bindings (`keys.txt` / `Command.cpp`, `controller_button` and `controller_trigger`) and set the **port's mapping** (a proposal, to be validated by playing):
 

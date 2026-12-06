@@ -1,0 +1,165 @@
+# Phase 3, experiment 1 — KTX images + mp3 sounds on the TrimUI Brick Pro (NXRedux 2.5.1), 2026-12-06
+# make stage ASSETS=ktx (commit 23f5a3b), fresh conf/. Launched from Ports by the owner. Snapshot taken while
+# the owner was still playing (at the main menu, about to start a game).
+
+## memory sampler (probe/memlog.sh)
+10:58:17 avail_kB=666196 game_pid=13352 rss_kB=125360 hwm_kB=125888 cpu_kHz=1200000 max_kHz=1200000
+10:58:17 avail_kB=651736 game_pid=13352 rss_kB=143088 hwm_kB=143088 cpu_kHz=1200000 max_kHz=1200000
+10:58:19 avail_kB=583416 game_pid=13352 rss_kB=214936 hwm_kB=222700 cpu_kHz=1200000 max_kHz=1200000
+10:58:19 avail_kB=558932 game_pid=13352 rss_kB=229880 hwm_kB=256628 cpu_kHz=1200000 max_kHz=1200000
+10:58:21 avail_kB=415848 game_pid=13352 rss_kB=287048 hwm_kB=287096 cpu_kHz=1200000 max_kHz=1200000
+10:58:21 avail_kB=362528 game_pid=13352 rss_kB=308732 hwm_kB=308808 cpu_kHz=1200000 max_kHz=1200000
+10:58:23 avail_kB=251920 game_pid=13352 rss_kB=372376 hwm_kB=372376 cpu_kHz=1200000 max_kHz=1200000
+10:58:24 avail_kB=233852 game_pid=13352 rss_kB=374164 hwm_kB=386704 cpu_kHz=1200000 max_kHz=1200000
+10:58:25 avail_kB=155204 game_pid=13352 rss_kB=388848 hwm_kB=389428 cpu_kHz=1200000 max_kHz=1200000
+10:58:26 avail_kB=117472 game_pid=13352 rss_kB=394836 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:27 avail_kB=94576 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:28 avail_kB=93860 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:29 avail_kB=93448 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:30 avail_kB=92568 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:31 avail_kB=92896 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:32 avail_kB=92928 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:33 avail_kB=92836 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:34 avail_kB=93152 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:36 avail_kB=93260 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:36 avail_kB=93432 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:38 avail_kB=93416 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:38 avail_kB=93132 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:40 avail_kB=93176 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:40 avail_kB=93496 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:42 avail_kB=93276 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:42 avail_kB=93344 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:44 avail_kB=93072 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:45 avail_kB=93244 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:46 avail_kB=93316 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:47 avail_kB=93228 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:48 avail_kB=93320 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:49 avail_kB=93468 game_pid=13352 rss_kB=402872 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:50 avail_kB=89672 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:51 avail_kB=90236 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:52 avail_kB=89636 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:53 avail_kB=89816 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:54 avail_kB=90224 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:55 avail_kB=90228 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:57 avail_kB=89864 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:57 avail_kB=89300 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:59 avail_kB=89784 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:58:59 avail_kB=89900 game_pid=13352 rss_kB=404164 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:01 avail_kB=89924 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:01 avail_kB=89964 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:03 avail_kB=90056 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:03 avail_kB=89340 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:05 avail_kB=89820 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:05 avail_kB=90180 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:07 avail_kB=90056 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:08 avail_kB=90112 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:09 avail_kB=89908 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:10 avail_kB=89896 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:11 avail_kB=89908 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:12 avail_kB=89896 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:13 avail_kB=89884 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:14 avail_kB=89808 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:15 avail_kB=89908 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:16 avail_kB=89700 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:17 avail_kB=89576 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:18 avail_kB=89988 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:20 avail_kB=90196 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:20 avail_kB=90096 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:22 avail_kB=89932 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:22 avail_kB=89924 game_pid=13352 rss_kB=404168 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:24 avail_kB=89160 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:24 avail_kB=89488 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:26 avail_kB=89736 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:26 avail_kB=89756 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:28 avail_kB=89940 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:28 avail_kB=89808 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:30 avail_kB=89760 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:31 avail_kB=89708 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:32 avail_kB=89828 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:33 avail_kB=89460 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:34 avail_kB=89348 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:35 avail_kB=89660 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:36 avail_kB=89720 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:37 avail_kB=89800 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:38 avail_kB=89752 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:39 avail_kB=89720 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:41 avail_kB=89956 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:41 avail_kB=89800 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:43 avail_kB=90048 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:43 avail_kB=89464 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:45 avail_kB=89304 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:45 avail_kB=89804 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:47 avail_kB=89944 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:47 avail_kB=89740 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:49 avail_kB=89864 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:49 avail_kB=89636 game_pid=13352 rss_kB=404264 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:51 avail_kB=88804 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:52 avail_kB=89020 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:53 avail_kB=88896 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:54 avail_kB=88744 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:55 avail_kB=88548 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:56 avail_kB=89012 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:57 avail_kB=89100 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:58 avail_kB=88376 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+10:59:59 avail_kB=89248 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+11:00:00 avail_kB=89340 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+11:00:01 avail_kB=89296 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+11:00:02 avail_kB=89264 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+11:00:04 avail_kB=89548 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+11:00:04 avail_kB=89228 game_pid=13352 rss_kB=404940 hwm_kB=427180 cpu_kHz=1200000 max_kHz=1200000
+
+## conf/errors.txt
+2026-12-06 10:58:15 | I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux 4.9.191 #912 SMP PREEMPT Sat Jul 11 03:43:07 UTC 2026.
+2026-12-06 10:58:15 | W | about.txt is deprecated. Use plugin.txt instead.
+2026-12-06 10:58:18 | W | MP3 file uses an unsupported format. Only 44100Hz mono is supported.
+2026-12-06 10:58:18 | W | Unable to load sound "ambient/machinery" from path: /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata/sounds/ambient/machinery.mp3
+2026-12-06 10:58:22 | W | Image "ship/avgi tachytia/tachytia" will be blurry since width and/or height are not even (225x500).
+2026-12-06 10:58:23 | W | Image "ship/gegno protolith" will be blurry since width and/or height are not even (175x400).
+2026-12-06 10:58:23 | W | Image "ship/heron" will be blurry since width and/or height are not even (290x365).
+
+## log.txt
+2026-12-06 10:58:15 | I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux 4.9.191 #912 SMP PREEMPT Sat Jul 11 03:43:07 UTC 2026.
+2026-12-06 10:58:15 | W | about.txt is deprecated. Use plugin.txt instead.
+sh: setterm: not found
+current_mode 1024x768
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+MALI_CreateWindow:0x55899b4330 done.
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+2026-12-06 10:58:18 | W | MP3 file uses an unsupported format. Only 44100Hz mono is supported.
+2026-12-06 10:58:18 | W | Unable to load sound "ambient/machinery" from path: /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata/sounds/ambient/machinery.mp3
+INFO: Added controller Xbox 360 Controller
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 3 /dev/input/event4
+SDL_UDEV_DEVICEADDED 1 /dev/input/event5
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+SDL_UDEV_DEVICEADDED 3 /dev/input/event4
+SDL_UDEV_DEVICEADDED 1 /dev/input/event5
+2026-12-06 10:58:22 | W | Image "ship/avgi tachytia/tachytia" will be blurry since width and/or height are not even (225x500).
+2026-12-06 10:58:23 | W | Image "ship/gegno protolith" will be blurry since width and/or height are not even (175x400).
+2026-12-06 10:58:23 | W | Image "ship/heron" will be blurry since width and/or height are not even (290x365).

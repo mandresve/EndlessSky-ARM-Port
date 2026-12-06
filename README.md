@@ -9,7 +9,8 @@ adds gamepad play, a UI zoom for small screens and ETC2-compressed textures to E
 by M.A. Vélez-Guerrero ([@mandresve](https://github.com/mandresve)).
 
 > **Status: in development — not released yet.** Phases 0–1 are done (device probe, build environment). Phase 2
-> (first start on the Brick Pro) is under way: the game starts, then runs out of memory while loading images.
+> (first start on the Brick Pro) is under way: with compressed textures the game reaches its main menu, with
+> little memory to spare.
 > See [PLAN.md](PLAN.md) for the roadmap and [Tested platforms](#tested-platforms) for what has actually run.
 
 ## Screenshots
@@ -63,7 +64,7 @@ Only what has actually run is listed. "Not tested" means nobody has tried it yet
 
 | Device | SoC / GPU | Firmware | PortMaster | Screen | Controller | Result | Date | By |
 |---|---|---|---|---|---|---|---|---|
-| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ❌ starts, then killed by the kernel (out of memory) while loading images | 2026-12-06 | developer |
+| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ⚠️ reaches the main menu (KTX build), memory very tight; gameplay not yet checked. The PNG build ran out of memory while loading | 2026-12-06 | developer |
 
 Wanted, before the PortMaster pull request (PortMaster requires several firmwares and 640×480):
 
