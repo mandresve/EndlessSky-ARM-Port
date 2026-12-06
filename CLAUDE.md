@@ -33,7 +33,12 @@ continue from what is in this repository alone. Read, in this order:
 - **Blocker found by the owner (2026-12-06):** a new game asks for first and last name and nothing could be typed
   with the pad. Fixed (not yet verified on the device) by `patches/0003` (random pre-filled name; accept with
   [ok]) and `patches/0004` (D-Pad moves the cursor in menus). Binary deployed to the Brick with a fresh `conf/`;
-  waiting for the owner to start a game. Still to do: gptokeyb2's `text_input` state for typing a custom name.
+  **Verified by the owner:** the name prompt is passed with the pre-filled name (pilot "Jaina Osborne" saved) and
+  the game reaches the planet. Next report: the shipyard help dialog's OK couldn't be selected with the pad →
+  `patches/0005` (dialog buttons registered as zones), deployed, not yet verified. Expect more panels with
+  buttons the gamepad cursor can't reach: fix each the same way (register zones in `Draw`).
+  Memory while landed: RSS ~407 MB, `MemAvailable` ~91 MB, stable.
+  Still to do: gptokeyb2's `text_input` state for typing a custom name.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

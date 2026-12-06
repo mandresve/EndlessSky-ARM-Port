@@ -1,0 +1,41 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 15:15:27 -0500
+Subject: [PATCH 5/5] DialogPanel: make the dialog buttons selectable with the
+ gamepad cursor
+
+Dialog buttons (OK, Cancel and the optional third one) only reacted to the
+mouse and the keyboard, because they were not registered as zones, so the
+gamepad cursor could not reach them (e.g. the help pop-ups shown on the
+first visit to the shipyard). Register them as zones that do the same as a
+click.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/DialogPanel.cpp | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/source/DialogPanel.cpp b/source/DialogPanel.cpp
+index 5f44b72..0dd3743 100644
+--- a/source/DialogPanel.cpp
++++ b/source/DialogPanel.cpp
+@@ -239,6 +239,19 @@ void DialogPanel::Draw()
+ 		}
+ 	}
+ 
++	// Register the buttons as zones too, so the gamepad cursor can select them.
++	// Pressing one does the same as clicking it.
++	const Point buttonSize(cancel->Width() - BUTTON_HORIZONTAL_MARGIN, cancel->Height() - BUTTON_VERTICAL_MARGIN);
++	AddZone(Rectangle(okPos, buttonSize), [this](){ activeButton = 1; DoKey(SDLK_RETURN); });
++	if(canCancel)
++	{
++		AddZone(Rectangle(cancelPos, buttonSize), [this](){ activeButton = 2; DoKey(SDLK_RETURN); });
++		if(numButtons == 3)
++			AddZone(Rectangle(thirdPos, Point(thirdButtonSprite->Width() - BUTTON_HORIZONTAL_MARGIN,
++					thirdButtonSprite->Height() - BUTTON_VERTICAL_MARGIN)),
++				[this](){ activeButton = 3; DoKey(SDLK_RETURN); });
++	}
++
+ 	// Draw the input, if any.
+ 	if(AcceptsInput())
+ 	{

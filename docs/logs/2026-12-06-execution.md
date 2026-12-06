@@ -106,3 +106,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   the two commits, so its version string still reads `64-2-…`).
 - The Brick had rebooted meanwhile (the SSH master and the sampler died with it; `/tmp` was clean). Reconnected,
   replaced the binary (md5 checked), deleted `conf/` so the name prompt appears again, sampler running.
+- Owner: got past the name (the pre-filled name worked: save `Jaina Osborne.txt`) and landed; then a "shipyard"
+  help dialog whose OK couldn't be selected. Cause: `DialogPanel` draws its buttons and handles mouse clicks, but
+  registers no zones, and the gamepad cursor only moves between zones. `patches/0005` adds the zones (same action as
+  a click). Built (full rebuild: version string now from HEAD), deployed, `conf/` kept. Memory landed: RSS
+  ~407 MB, `MemAvailable` ~91 MB, stable.
