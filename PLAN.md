@@ -184,7 +184,7 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 - [x] `docker/Dockerfile` (`arm64v8/ubuntu:20.04`, glibc 2.31): `build-essential`, **`g++-10`** as default compiler, CMake 3.31 (pip), Ninja, pkg-config, GLES/EGL headers and link stubs (`libgles-dev`, `libegl-dev`).
 - [x] **Static** dependencies, decided (option B, no vcpkg): Ubuntu 20.04 ships `.a` archives for zlib, libpng 1.6.37, libjpeg-turbo 2.0.3, libmad, FLAC/FLAC++ 1.3.3 (+ libogg), minizip 1.1 and libuuid ✅; their `.so` link symlinks are removed so the linker can only pick the archives. Built from source in the image: **SDL2 2.0.20** (shared, headers + import library only; at run time each firmware's SDL2 is used; 2.0.20 is what endless-mobile builds for Android), **openal-soft 1.23.1** static (ALSA required, SDL2 backend on, other backends loaded at run time) and **libavif 1.0.4** static without codecs (no AVIF image in the game).
 - [x] `Makefile`: `make image`, `make src`, `make patches`, `make build`, `make check-bin`, `make shell`.
-- [ ] Image built and verified.
+- [x] Image built (`make image`, 2026-12-06; first try failed on SDL2's X11 check → video backends off).
 - [ ] CMake patch (branch `portmaster`): with `ES_GLES`, link `GLESv2` (and `EGL` if used) by name instead of `OpenGL::OpenGL`/`OpenGL::EGL` (GLVND). Keep the rest of CMake untouched so rebases stay easy.
 - [ ] Flags: `-march=armv8-a -mtune=cortex-a53` (runs on every SoC in the list), `-DCMAKE_BUILD_TYPE=Release`, `-DBUILD_TESTING=OFF`, LTO (already on in Release), `-Wl,--as-needed`, `strip`.
 - [ ] Fix whatever C++20 code GCC 10 rejects, as small patches.

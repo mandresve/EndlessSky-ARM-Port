@@ -34,3 +34,4 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   output). Catalogue re-checked: 1537 ports, Endless Sky not ported.
 - Wrote `CLAUDE.md` as the hand-over document (rules, environment from scratch, commands, device access, pitfalls,
   current status).
+- Second `make image` succeeded: `endlesssky-build:focal-gcc10` (1.02 GB on disk).

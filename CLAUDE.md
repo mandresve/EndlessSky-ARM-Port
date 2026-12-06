@@ -17,8 +17,7 @@ continue from what is in this repository alone. Read, in this order:
 - **Phase 0 (device probe): done** 2026-12-06. Results in PLAN.md → Phase 0.
 - **Phase 1 (build environment): in progress.** Done: `docker/Dockerfile`, `Makefile`, `UPSTREAM` pinned.
   Next steps, in order:
-  1. `make image` until it builds (first try failed on SDL2's X11 check, fixed by turning the video backends off;
-     the rebuild was started 2026-12-06 — check `docker images endlesssky-build`).
+  1. ~~`make image`~~ — **done** 2026-12-06 (`endlesssky-build:focal-gcc10`, 1.02 GB).
   2. `make src` (clones endless-mobile at the `UPSTREAM` commit into `~/dev/endlesssky-port/endless-mobile`).
   3. CMake patch for GLES without GLVND (PLAN.md → Phase 1), then `make build`; fix what g++-10 rejects as small
      commits on branch `portmaster`; `make patches` to export them; `make check-bin` must meet Phase 1's "Done when".
