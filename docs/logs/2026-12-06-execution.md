@@ -40,3 +40,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   links GLVND's `OpenGL::OpenGL`/`OpenGL::EGL`. Both go into the first `portmaster` patch. FLAC++ comes from
   pkg-config (no static `Libs.private`, so libogg is missing) and minizip from `cmake_pkg_config` (zlib missing):
   fixed in the Makefile with `CMAKE_CXX_STANDARD_LIBRARIES="-logg -lz -lm"`; `CMAKE_SKIP_RPATH=ON` added.
+- endless-mobile fetched (1.1 GB working tree). First commit on `portmaster`: link `GLESv2` by name and skip GLEW
+  with `ES_GLES` (the game never calls EGL; SDL loads it). Exported as `patches/0001-…`.
+- First `make build` stopped at configure: libavif 1.0.4 installs `libavif-config.cmake` only for shared or vcpkg
+  builds. Fix in the Dockerfile: `-DVCPKG_TARGET_TRIPLET=arm64-linux` for libavif (it changes nothing else there).
+  Image rebuilt; build restarted.

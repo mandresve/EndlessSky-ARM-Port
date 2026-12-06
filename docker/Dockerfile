@@ -45,11 +45,13 @@ RUN curl -fsSL https://github.com/kcat/openal-soft/archive/refs/tags/${OPENAL_VE
     && rm -rf openal-soft-${OPENAL_VERSION} openal-build
 
 # libavif, static and without codecs: Endless Sky requires the library, but no image in the game is AVIF.
+# libavif installs its CMake config (which the game's find_package needs) only for shared or vcpkg builds; setting
+# VCPKG_TARGET_TRIPLET changes nothing else in libavif 1.0.4.
 ARG AVIF_VERSION=1.0.4
 RUN curl -fsSL https://github.com/AOMediaCodec/libavif/archive/refs/tags/v${AVIF_VERSION}.tar.gz | tar xz \
     && cmake -S libavif-${AVIF_VERSION} -B avif-build -G Ninja -DCMAKE_BUILD_TYPE=Release \
          -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=OFF \
-         -DAVIF_BUILD_APPS=OFF -DAVIF_BUILD_TESTS=OFF \
+         -DAVIF_BUILD_APPS=OFF -DAVIF_BUILD_TESTS=OFF -DVCPKG_TARGET_TRIPLET=arm64-linux \
     && cmake --build avif-build -j${JOBS} && cmake --install avif-build \
     && rm -rf libavif-${AVIF_VERSION} avif-build
 
