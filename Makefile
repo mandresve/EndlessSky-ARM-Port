@@ -7,13 +7,17 @@
 #   make patches   export the commits of branch `portmaster` to patches/
 #   make build     configure and compile → $(WORK)/build/endlesssky.aarch64
 #   make check-bin show what the binary needs (NEEDED libs, highest GLIBC / GLIBCXX)
-#   make stage     assemble the port folder → $(WORK)/out/endlesssky/ (PNG images for now; KTX comes in Phase 3)
+#   make stage     assemble the port folder → $(WORK)/out/endlesssky/. ASSETS=ktx (default): endless-mobile's Android
+#                  assets (ETC2 .ktx images, mp3 sounds + the sounds that only exist as wav, compact_layout plugin);
+#                  ASSETS=png: the desktop PNG images and wav sounds
 #   make shell     shell in the build container
 
 WORK    ?= $(HOME)/dev/endlesssky-port
 SRC     ?= $(WORK)/endless-mobile
 BUILD   ?= $(WORK)/build
 OUT     ?= $(WORK)/out
+ASSETS  ?= ktx
+ANDROID_ASSETS = $(SRC)/android/app/src/main/assets/endless-sky-data
 IMAGE   ?= endlesssky-build:focal-gcc10
 JOBS    ?= 6
 
@@ -73,8 +77,21 @@ stage:
 	rm -rf "$(OUT)/endlesssky" && mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata"
 	cp "port/Endless Sky.sh" "$(OUT)/endlesssky/"
 	cp port/endlesssky.ini "$(BUILD)/endlesssky.aarch64" "$(OUT)/endlesssky/endlesssky/"
-	cp -R "$(SRC)/data" "$(SRC)/images" "$(SRC)/sounds" "$(SRC)/shaders" "$(SRC)/credits.txt" "$(SRC)/keys.txt" \
+	cp -R "$(SRC)/data" "$(SRC)/shaders" "$(SRC)/credits.txt" "$(SRC)/keys.txt" "$(OUT)/endlesssky/endlesssky/gamedata/"
+ifeq ($(ASSETS),png)
+	cp -R "$(SRC)/images" "$(SRC)/sounds" "$(OUT)/endlesssky/endlesssky/gamedata/"
+else
+	cp -R "$(ANDROID_ASSETS)/images" "$(ANDROID_ASSETS)/sounds" "$(ANDROID_ASSETS)/plugins" \
 	  "$(OUT)/endlesssky/endlesssky/gamedata/"
+	@# Sounds missing from the Android set are taken from the desktop set, whatever their format.
+	cd "$(SRC)/sounds" && find . -type f | while read -r f; do \
+	  b="$${f%.*}"; ls "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$b".* >/dev/null 2>&1 || \
+	  { mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$(dirname "$$f")"; \
+	    cp "$$f" "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$f"; }; done
+endif
+	@echo "images: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/images" -type f | wc -l) files," \
+	  "sounds: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/sounds" -type f | wc -l) files," \
+	  "$$(find "$(OUT)/endlesssky" | wc -l) entries in all"
 	du -sh "$(OUT)/endlesssky"
 
 shell:

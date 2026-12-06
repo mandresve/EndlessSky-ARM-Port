@@ -87,3 +87,7 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   `docs/TESTING.md`, PLAN.md §4.0, CLAUDE.md rule 9; rewrote README.md after 0rbe's GitHub README with an explicit
   *Tested platforms* table; drafted `port/README.md` (PortMaster sections: Notes, Controls, Saves, Compatibility,
   Compile) with unverified claims marked.
+- `make stage` now defaults to `ASSETS=ktx`: Android's 3394 `.ktx` images, 198 mp3 sounds + 49 desktop sounds
+  that have no mp3, and the `compact_layout` plugin ("Alternate layouts for small screens", useful in Phase 5).
+  320 MB, 4003 entries (PNG build: 405 MB, ~7000). On the SD card: 696 MB. Copied in 155 s, fresh `conf/`.
+  Sampler running; waiting for the owner to launch (Phase 3, experiment 1).
