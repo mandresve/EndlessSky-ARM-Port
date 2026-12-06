@@ -35,3 +35,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Wrote `CLAUDE.md` as the hand-over document (rules, environment from scratch, commands, device access, pitfalls,
   current status).
 - Second `make image` succeeded: `endlesssky-build:focal-gcc10` (1.02 GB on disk).
+- Read endless-mobile's top-level `CMakeLists.txt` at the pinned commit. Findings: the binary is `endless-sky`
+  (confirmed); with `ES_GLES` it still requires GLEW (`find_package(GLEW REQUIRED)` on every non-Apple build) and
+  links GLVND's `OpenGL::OpenGL`/`OpenGL::EGL`. Both go into the first `portmaster` patch. FLAC++ comes from
+  pkg-config (no static `Libs.private`, so libogg is missing) and minizip from `cmake_pkg_config` (zlib missing):
+  fixed in the Makefile with `CMAKE_CXX_STANDARD_LIBRARIES="-logg -lz -lm"`; `CMAKE_SKIP_RPATH=ON` added.
