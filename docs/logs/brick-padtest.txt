@@ -1,0 +1,174 @@
+# Pad test on the TrimUI Brick Pro (NXRedux 2.5.1, PortMaster 2026.11.17), launched from Ports, 2026-12-06
+## Run 1: A B X Y L1 R1 L2 R2 Select Start Menu
+SDL_GAMECONTROLLERCONFIG_FILE=/mnt/SDCARD/Emus/shared/PortMaster/gamecontrollerdb.txt
+SDL_GAMECONTROLLERCONFIG=
+current_mode 1024x768
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+SDL 2.30.8
+SDL_GAMECONTROLLERCONFIG_FILE=/mnt/SDCARD/Emus/shared/PortMaster/gamecontrollerdb.txt -> 2 mappings
+SDL_GAMECONTROLLERCONFIG=(set)
+joysticks: 1
+joysticks: 1
+  [0] "Xbox 360 Controller" guid 0300a3845e0400008e02000014010000 vendor 045e product 028e version 0114 game controller: yes
+  [0] "Xbox 360 Controller" guid 0300a3845e0400008e02000014010000 vendor 045e product 028e version 0114 game controller: yes
+      mapping: 0300a3845e0400008e02000014010000,Xbox 360 Controller,a:b1,b:b0,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b3,y:b2,platform:Linux,
+      mapping: 0300a3845e0400008e02000014010000,Xbox 360 Controller,a:b1,b:b0,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b3,y:b2,platform:Linux,
+press buttons for 30 s (A, B, X, Y, L1, R1, L2, R2, Select, Start, Menu, sticks)...
+press buttons for 30 s (A, B, X, Y, L1, R1, L2, R2, Select, Start, Menu, sticks)...
+  pad button a
+  pad button a
+  joy button 1
+  joy button 1
+  pad button b
+  pad button b
+  joy button 0
+  joy button 0
+  pad button x
+  pad button x
+  joy button 3
+  joy button 3
+  pad button y
+  pad button y
+  joy button 2
+  joy button 2
+  pad button leftshoulder
+  pad button leftshoulder
+  joy button 4
+  joy button 4
+  pad button rightshoulder
+  pad button rightshoulder
+  joy button 5
+  joy button 5
+  joy axis 2 -32768
+  joy axis 2 -32768
+  pad axis lefttrigger 32767
+  pad axis lefttrigger 32767
+  joy axis 2 32767
+  joy axis 2 32767
+  joy axis 2 -32768
+  joy axis 2 -32768
+  joy axis 5 -32768
+  joy axis 5 -32768
+  pad axis righttrigger 32767
+  pad axis righttrigger 32767
+  joy axis 5 32767
+  joy axis 5 32767
+  joy axis 5 -32768
+  joy axis 5 -32768
+  pad button back
+  pad button back
+  joy button 6
+  joy button 6
+  pad button start
+  pad button start
+  joy button 7
+  joy button 7
+  joy button 15
+  joy button 15
+input test finished
+input test finished
+
+
+
+## Run 2: D-pad, L3, R3, left stick, right stick
+press buttons for 45 s (A, B, X, Y, L1, R1, L2, R2, Select, Start, Menu, sticks)...
+  pad button dpup
+  joy hat 1
+  pad button dpdown
+  joy hat 4
+  pad button dpleft
+  joy hat 8
+  pad button dpright
+  joy hat 2
+  pad button leftstick
+  joy button 9
+  pad button rightstick
+  joy button 10
+  pad axis lefty -27213
+  joy axis 1 -27213
+  pad axis lefty -31684
+  joy axis 1 -31684
+  pad axis lefty -31814
+  joy axis 1 -31814
+  pad axis lefty -31977
+  joy axis 1 -31977
+  pad axis lefty -31847
+  joy axis 1 -31847
+  pad axis lefty -31194
+  joy axis 1 -31194
+  pad axis lefty -22906
+  joy axis 1 -22906
+  pad axis lefty 22855
+  joy axis 1 22855
+  pad axis lefty 32375
+  joy axis 1 32375
+  pad axis lefty 23800
+  joy axis 1 23800
+  pad axis leftx -20982
+  joy axis 0 -20982
+  pad axis leftx -29347
+  joy axis 0 -29347
+  pad axis leftx -32560
+  joy axis 0 -32560
+  pad axis leftx -28310
+  joy axis 0 -28310
+  pad axis leftx -20379
+  joy axis 0 -20379
+  pad axis leftx 30170
+  joy axis 0 30170
+  pad axis leftx 31551
+  joy axis 0 31551
+  pad axis leftx 31793
+  joy axis 0 31793
+  pad axis leftx 31068
+  joy axis 0 31068
+  pad axis leftx 25372
+  joy axis 0 25372
+  pad axis righty -28252
+  joy axis 4 -28252
+  pad axis righty -32761
+  joy axis 4 -32761
+  pad axis righty -26737
+  joy axis 4 -26737
+  pad axis righty 27130
+  joy axis 4 27130
+  pad axis righty 32760
+  joy axis 4 32760
+  pad axis rightx -32761
+  joy axis 3 -32761
+  pad axis rightx -32033
+  joy axis 3 -32033
+  pad axis rightx 26817
+  joy axis 3 26817
+  pad axis rightx 32760
+  joy axis 3 32760
+input test finished

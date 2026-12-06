@@ -140,11 +140,11 @@ Cada fase termina en algo que se puede comprobar. Las casillas son las tareas; "
 
 Objetivo: medir en la Brick Pro lo que el plan da por supuesto, antes de elegir la toolchain.
 
-**Estado (2026-12-06):** medición en el dispositivo hecha; faltan el contacto y la prueba interactiva de botones.
+**Estado (2026-12-06):** medición en el dispositivo y prueba de botones hechas; falta el contacto.
 
 - [x] **Sondeo por SSH** (`probe/probe.sh`): `ssh root@<ip> 'cat > /tmp/es-probe.sh' < probe/probe.sh && ssh root@<ip> 'sh /tmp/es-probe.sh [--pm] </dev/null'` → `docs/logs/brick-probe.txt` y `docs/logs/brick-portmaster-env.txt`. Hay que pasar el script como fichero y no por stdin: en BusyBox, `grep -q` corre dentro del propio shell y le cierra stdout, y `control.txt` es bash.
 - [x] **`probe/glesinfo.c`** (C99, SDL2 + GLES 3.0, compilado con la `tg5040-toolchain` de 0rbe) → `docs/logs/brick-glesinfo.txt`. El binario se compila en `~/dev/endlesssky-port/bin/`: Colima solo comparte `$HOME`, no `/private/tmp`.
-- [ ] Prueba interactiva de botones: `./glesinfo 20` y pulsar cada botón, para confirmar el mapping en uso (ver los resultados).
+- [x] **Prueba de botones** desde Ports con un port temporal (`probe/padtest/ES Pad Test.sh` + `espadtest/glesinfo.aarch64`, 45 s; ya borrado de la SD) → `docs/logs/brick-padtest.txt`. Se lanza desde Ports y no por SSH porque, por SSH, el menú de NextUI sigue activo y también recibe las pulsaciones.
 - [ ] **Contacto:** preguntar en el Discord de PortMaster (`#porting` / `#testing-n-dev`) si alguien lo está portando. Escribir a thewierdnut (issue o discussion en endless-mobile) para contarle el port y preguntar por los defaults de mando y por `texture_tool`. Avisar en el Discord de Endless Sky. *(Lo publica el usuario; yo preparo los textos.)*
 - [ ] Reverificar el catálogo justo antes de la Fase 1: `./tools/verificar_catalogo.sh "endless sky"` (✅ el 2026-12-06 no está).
 
@@ -162,10 +162,24 @@ Objetivo: medir en la Brick Pro lo que el plan da por supuesto, antes de elegir 
 | Otras librerías del sistema | OpenAL Soft 1.20.1, libmad 0, FLAC 8, **libpng 1.2.56** (antigua), libjpeg 9, zlib 1.2.8, libuuid 1, ALSA; no hay PulseAudio, minizip ni avif | Se mantiene enlazar **estáticamente** todas las dependencias (otros CFW no las traen y las versiones no coinciden). OpenAL usará el backend ALSA o SDL2 |
 | RAM | 998 MB totales; **~750–770 MB disponibles** con NextUI en reposo. Sin swap ni zram (`DEVICE_HAS_SWAP=N`). CMA 64 MB | Presupuesto del juego ≈ 650 MB (CPU + texturas). Fase 3 crítica |
 | CPU | 4× Cortex-A53 (`0xd03`), frecuencias de 408 MHz a 2,0 GHz; governor `schedutil`, **tope actual de 600 MHz–1,0 GHz** (lo cambia el firmware) | Fase 6: medir la frecuencia real mientras corre el port; puede ser el cuello de botella ⚠️ |
-| Mando | Se presenta como **"Xbox 360 Controller"** (VID `045e` PID `028e`, versión `0114`; GUID `0300a3845e0400008e02000014010000`). SDL lo reconoce como game controller con mapping propio de TrimUI: **`a:b1,b:b0,x:b3,y:b2`** → el **A de SDL es la A física (derecha)** | Bien para ES: "aceptar" = A física. Falta confirmarlo pulsando |
+| Mando | Se presenta como **"Xbox 360 Controller"** (VID `045e` PID `028e`, versión `0114`; GUID `0300a3845e0400008e02000014010000`). SDL lo reconoce como game controller con mapping propio de TrimUI: **`a:b1,b:b0,x:b3,y:b2`**. **Confirmado pulsando** (ver la tabla siguiente) | "Aceptar" (SDL A) = A física, a la derecha |
 | Entorno PortMaster | `CFW_NAME=TrimUI` (NXRedux se presenta así), `ESUDO` vacío (root), **`sdl_controllerconfig` vacío**; el mapping llega por `SDL_GAMECONTROLLERCONFIG_FILE=…/gamecontrollerdb.txt`; `GPTOKEYB2` con `LD_PRELOAD=libinterpose`; `get_controls` es solo `sleep 0.5`. `control.txt` dice `ANALOG_STICKS=0` y `DEVICE_NAME=TrimUI Smart Pro`, pero `device_info_*.env` dice `ANALOG_STICKS=2` y `TrimUI Brick Pro` | **No basarse en `ANALOG_STICKS`** para decidir controles. `export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"` aquí exporta vacío (inocuo) |
 | Rutas | PortMaster en `/mnt/SDCARD/Emus/shared/PortMaster`; scripts en `Roms/Ports (PORTS)/`, carpetas de los ports en `Roms/Ports (PORTS)/.ports/`; `directory=mnt/SDCARD/.ports_temp` (lo monta el firmware al lanzar). El `mod_TrimUI.txt` de NXRedux redefine `ln` para exFAT y pone `HOME=/mnt/SDCARD/.userdata/shared/PORTS-portmaster` | `GAMEDIR="/$directory/ports/endlesssky"` funciona. Las partidas con `--config "$GAMEDIR/conf"` no dependen de `HOME` |
 | Almacenamiento | SD exFAT de 57,8 GB (39 GB libres) | Sin problema de espacio. exFAT: nada de symlinks |
+
+**Mapping del mando confirmado pulsando (2026-12-06, lanzado desde Ports con el entorno de PortMaster):**
+
+| Físico | SDL GameController | Joystick crudo | Nota |
+|---|---|---|---|
+| A (derecha) / B (abajo) / X (arriba) / Y (izquierda) | `a` / `b` / `x` / `y` | b1 / b0 / b3 / b2 | Los nombres de SDL coinciden con lo impreso en la Brick |
+| L1 / R1 | `leftshoulder` / `rightshoulder` | b4 / b5 | |
+| L2 / R2 | `lefttrigger` / `righttrigger` | ejes 2 / 5 (reposo −32768, a fondo +32767) | **Gatillos analógicos**: en endless-mobile se usan con `controller_trigger` y el umbral `AxisIsButtonPressThreshold` |
+| Select / Start | `back` / `start` | b6 / b7 | |
+| **Menu** | **ninguno** | b15 (el mapping dice `guide:b8`, que no existe) | **No asignar nada a Guide/Menu.** Además en NXRedux es el botón del menú del sistema |
+| Cruceta | `dpup` / `dpdown` / `dpleft` / `dpright` | hat 0 (1 / 4 / 8 / 2) | |
+| L3 / R3 | `leftstick` / `rightstick` | b9 / b10 | |
+| Stick izquierdo | `leftx` / `lefty` | ejes 0 / 1 | Recorrido real ≈ ±31 000–32 700, sin deriva en reposo |
+| Stick derecho | `rightx` / `righty` | ejes 3 / 4 | Igual |
 
 ### Fase 1 — Entorno de build (1–2 días)
 
@@ -222,6 +236,7 @@ Base: el `GamePad`/`GamepadCursor`/`RadialSelectionPanel` de endless-mobile, ali
   | L1 | elegir arma secundaria | pestaña anterior |
   | Select | mapa estelar | — |
   | Start | menú principal / pausa | — |
+  | Menu (Guide) | **no usar**: SDL no lo ve en la Brick (botón crudo 15 sin mapping) | — |
   | L3 / R3 | auto-pilotaje / desplegar cazas | — |
   | Select + Start | salir (gptokeyb2) | salir |
 

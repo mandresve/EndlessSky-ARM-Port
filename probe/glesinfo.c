@@ -2,7 +2,8 @@
  *
  * Creates an OpenGL ES 3.0 context the way Endless Sky does (SDL2) and prints the limits the port depends on,
  * then lists the pads SDL sees and their game controller mappings. With a number of seconds as argument it also
- * prints every button/axis event for that long, to tell which physical button SDL calls A.
+ * prints every button/axis event for that long, to tell which physical button SDL calls A. During the test the
+ * screen stays dark blue and flashes green on every button press (red on axis motion).
  *
  *   ./glesinfo            GPU + pads
  *   ./glesinfo 15         ... plus 15 s of input events
@@ -18,21 +19,25 @@
 #define GL_COMPRESSED_RGBA8_ETC2_EAC 0x9278
 #endif
 
+static SDL_Window *win;
+static SDL_GLContext ctx;
+
 static void gpu_info(void) {
     SDL_GL_SetAttribute(SDL_GL_DOUBLEBUFFER, 1);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 0);
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_ES);
-    SDL_Window *w = SDL_CreateWindow("glesinfo", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1024, 768,
+    SDL_Window *w = win = SDL_CreateWindow("glesinfo", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, 1024, 768,
                                      SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN_DESKTOP);
     if (!w) {
         printf("SDL_CreateWindow: %s\n", SDL_GetError());
         return;
     }
-    SDL_GLContext ctx = SDL_GL_CreateContext(w);
+    ctx = SDL_GL_CreateContext(w);
     if (!ctx) {
         printf("SDL_GL_CreateContext (ES 3.0): %s\n", SDL_GetError());
         SDL_DestroyWindow(w);
+        win = NULL;
         return;
     }
     int dw, dh;
@@ -93,8 +98,14 @@ static void gpu_info(void) {
     glClearColor(0.0f, 0.0f, 0.3f, 1.0f);
     glClear(GL_COLOR_BUFFER_BIT);
     SDL_GL_SwapWindow(w);
-    SDL_GL_DeleteContext(ctx);
-    SDL_DestroyWindow(w);
+}
+
+/* Background colour: flashes on input so the tester sees the press was read. */
+static void paint(float r, float g, float b) {
+    if (!ctx) return;
+    glClearColor(r, g, b, 1.0f);
+    glClear(GL_COLOR_BUFFER_BIT);
+    SDL_GL_SwapWindow(win);
 }
 
 static void pads(int seconds) {
@@ -123,10 +134,18 @@ static void pads(int seconds) {
     if (seconds <= 0) return;
     printf("press buttons for %d s (A, B, X, Y, L1, R1, L2, R2, Select, Start, Menu, sticks)...\n", seconds);
     fflush(stdout);
-    Uint32 end = SDL_GetTicks() + (Uint32)seconds * 1000u;
+    Uint32 end = SDL_GetTicks() + (Uint32)seconds * 1000u, flash = 0;
+    int kind = 0;
     while (SDL_GetTicks() < end) {
         SDL_Event e;
         while (SDL_PollEvent(&e)) {
+            if (e.type == SDL_CONTROLLERBUTTONDOWN || e.type == SDL_JOYBUTTONDOWN || e.type == SDL_JOYHATMOTION) {
+                kind = 1;
+                flash = SDL_GetTicks() + 150;
+            } else if ((e.type == SDL_CONTROLLERAXISMOTION && (e.caxis.value > 20000 || e.caxis.value < -20000))) {
+                kind = 2;
+                flash = SDL_GetTicks() + 150;
+            }
             switch (e.type) {
             case SDL_CONTROLLERBUTTONDOWN:
                 printf("  pad button %s\n", SDL_GameControllerGetStringForButton((SDL_GameControllerButton)e.cbutton.button));
@@ -145,8 +164,11 @@ static void pads(int seconds) {
             }
             fflush(stdout);
         }
+        if (SDL_GetTicks() < flash) paint(kind == 1 ? 0.0f : 0.6f, kind == 1 ? 0.6f : 0.0f, 0.0f);
+        else paint(0.0f, 0.0f, 0.3f);
         SDL_Delay(5);
     }
+    printf("input test finished\n");
 }
 
 int main(int argc, char **argv) {
@@ -160,6 +182,8 @@ int main(int argc, char **argv) {
     printf("SDL %d.%d.%d\n", v.major, v.minor, v.patch);
     gpu_info();
     pads(seconds);
+    if (ctx) SDL_GL_DeleteContext(ctx);
+    if (win) SDL_DestroyWindow(win);
     SDL_Quit();
     return 0;
 }
