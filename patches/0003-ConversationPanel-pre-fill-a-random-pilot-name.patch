@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 15:10:41 -0500
+Subject: [PATCH 3/4] ConversationPanel: pre-fill a random pilot name
+
+Starting a new game asks for a first and a last name, and both are
+required. On a handheld with only a gamepad nothing can be typed, so no
+game could be started. Pre-fill the fields with a random name from the
+game's own "human names" and "family names" phrases; the player accepts it
+with [ok]. With a keyboard the name can still be edited.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/ConversationPanel.cpp | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/source/ConversationPanel.cpp b/source/ConversationPanel.cpp
+index 9518825..d8ffdae 100644
+--- a/source/ConversationPanel.cpp
++++ b/source/ConversationPanel.cpp
+@@ -506,6 +506,17 @@ void ConversationPanel::Goto(int index, int selectedChoice)
+ 	{
+ 		node = Endpoint::DECLINE;
+ 	}
++	// A name prompt: pre-fill a random name, so that a player with only a gamepad
++	// can accept it. With a keyboard it can still be edited.
++	if(node >= 0 && choices.empty() && firstName.empty() && lastName.empty())
++	{
++		auto validName = [](string name) {
++			erase_if(name, [](char c) { return !Files::IsValidCharacter(c) || c == '~'; });
++			return name;
++		};
++		firstName = validName(GameData::Phrases().Get("human names")->Get());
++		lastName = validName(GameData::Phrases().Get("family names")->Get());
++	}
+ 	this->choice = 0;
+ }
+ 

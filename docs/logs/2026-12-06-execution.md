@@ -99,3 +99,10 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   `/tmp` on the Brick go away at reboot (tmpfs) if nobody deletes them. The port stays on the SD card for the next
   test.
 - Owner: the new-game dialog asks for first and last name and nothing can be typed. `ConversationPanel.cpp` requires both; it relies on `SDL_StartTextInput()` (Android IME). Recorded as the next blocker (PLAN.md Phase 4 → Text entry); gptokeyb2 has a built-in `text_input` state that could also serve.
+- Fixed the name blocker: `patches/0003` pre-fills a random name (`human names` + `family names` phrases; the
+  [ok] zone sends Enter, which the gamepad cursor + A can press). The D-Pad didn't move the gamepad cursor because
+  `UI::DefaultControllerButtonDown` only handled A (the stick goes through `DefaultControllerTriggerPressed`):
+  `patches/0004` makes unhandled D-Pad presses move it the same way. Built clean (the binary was built just before
+  the two commits, so its version string still reads `64-2-…`).
+- The Brick had rebooted meanwhile (the SSH master and the sampler died with it; `/tmp` was clean). Reconnected,
+  replaced the binary (md5 checked), deleted `conf/` so the name prompt appears again, sampler running.

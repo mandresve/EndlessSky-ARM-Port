@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 15:10:41 -0500
+Subject: [PATCH 4/4] UI: move the gamepad cursor with the D-Pad in menus
+
+Only the left stick moved the gamepad cursor between buttons; D-Pad
+presses that no panel handled were dropped. Treat them as a step in that
+direction, like the stick, so menus work on devices without sticks.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/UI.cpp | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/source/UI.cpp b/source/UI.cpp
+index 2c6c98d..4ec1977 100644
+--- a/source/UI.cpp
++++ b/source/UI.cpp
+@@ -645,6 +645,31 @@ bool UI::DefaultControllerButtonUp(SDL_GameControllerButton button)
+ // the top one.
+ bool UI::DefaultControllerButtonDown(SDL_GameControllerButton button)
+ {
++	// The D-Pad moves between buttons like the left stick does, for devices
++	// without sticks and for players who prefer it.
++	Point dpad;
++	if(button == SDL_CONTROLLER_BUTTON_DPAD_UP)
++		dpad = Point(0., -1.);
++	else if(button == SDL_CONTROLLER_BUTTON_DPAD_DOWN)
++		dpad = Point(0., 1.);
++	else if(button == SDL_CONTROLLER_BUTTON_DPAD_LEFT)
++		dpad = Point(-1., 0.);
++	else if(button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT)
++		dpad = Point(1., 0.);
++	if(dpad)
++	{
++		std::vector<Point> options;
++		for(const Panel::Zone *zone : GetZones())
++			options.push_back(zone->Center());
++		if(options.empty())
++			return false;
++		if(!GamepadCursor::Enabled())
++			GamepadCursor::SetPosition(options.front());
++		else
++			GamepadCursor::MoveDir(dpad, options);
++		return true;
++	}
++
+ 	if(button == SDL_CONTROLLER_BUTTON_A && GamepadCursor::Enabled())
+ 	{
+ 		for(Panel::Zone* zone: GetZones())

@@ -43,6 +43,8 @@ make build    # configure + compile + strip → ~/dev/endlesssky-port/build/endl
 
 1. `CMake: with ES_GLES, link GLESv2 directly and don't require GLEW` — handheld firmwares have no GLVND.
 2. `GameWindow: build against SDL 2.0.20 headers` — `SDL_HINT_VIDEODRIVER` (2.0.22+) only in headless mode.
+3. `ConversationPanel: pre-fill a random pilot name` — a new game needs a name and a pad can't type one.
+4. `UI: move the gamepad cursor with the D-Pad in menus` — only the left stick did.
 
 To change the game: commit on branch `portmaster` in `~/dev/endlesssky-port/endless-mobile`, then `make patches`
 and commit `patches/` here. `make src` rebuilds the clone from scratch with them.
