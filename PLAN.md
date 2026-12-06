@@ -136,16 +136,15 @@ Idioma: documentación interna en español; todo lo que va a PortMaster (script,
 
 Cada fase termina en algo que se puede comprobar. Las casillas son las tareas; "**Hecho cuando**" es el criterio de aceptación.
 
-### Fase 0 — Sondeo y contacto (½–1 día)
+### Fase 0 — Sondeo del dispositivo ✅ (hecha el 2026-12-06)
 
 Objetivo: medir en la Brick Pro lo que el plan da por supuesto, antes de elegir la toolchain.
 
-**Estado (2026-12-06):** medición en el dispositivo y prueba de botones hechas; falta el contacto.
+**Estado (2026-12-06): terminada.** Medición en el dispositivo y prueba de botones hechas. No habrá contacto previo con PortMaster ni con endless-mobile (decisión del usuario).
 
 - [x] **Sondeo por SSH** (`probe/probe.sh`): `ssh root@<ip> 'cat > /tmp/es-probe.sh' < probe/probe.sh && ssh root@<ip> 'sh /tmp/es-probe.sh [--pm] </dev/null'` → `docs/logs/brick-probe.txt` y `docs/logs/brick-portmaster-env.txt`. Hay que pasar el script como fichero y no por stdin: en BusyBox, `grep -q` corre dentro del propio shell y le cierra stdout, y `control.txt` es bash.
 - [x] **`probe/glesinfo.c`** (C99, SDL2 + GLES 3.0, compilado con la `tg5040-toolchain` de 0rbe) → `docs/logs/brick-glesinfo.txt`. El binario se compila en `~/dev/endlesssky-port/bin/`: Colima solo comparte `$HOME`, no `/private/tmp`.
 - [x] **Prueba de botones** desde Ports con un port temporal (`probe/padtest/ES Pad Test.sh` + `espadtest/glesinfo.aarch64`, 45 s; ya borrado de la SD) → `docs/logs/brick-padtest.txt`. Se lanza desde Ports y no por SSH porque, por SSH, el menú de NextUI sigue activo y también recibe las pulsaciones.
-- [ ] **Contacto:** preguntar en el Discord de PortMaster (`#porting` / `#testing-n-dev`) si alguien lo está portando. Escribir a thewierdnut (issue o discussion en endless-mobile) para contarle el port y preguntar por los defaults de mando y por `texture_tool`. Avisar en el Discord de Endless Sky. *(Lo publica el usuario; yo preparo los textos.)*
 - [ ] Reverificar el catálogo justo antes de la Fase 1: `./tools/verificar_catalogo.sh "endless sky"` (✅ el 2026-12-06 no está).
 
 #### Resultados en la Brick Pro (✅ medidos el 2026-12-06, firmware NXRedux v2.5.1, PortMaster 2026.11.17)
@@ -363,7 +362,7 @@ Parche CMake GLES sin GLVND, teclado en pantalla para mando, zoom por resolució
 | UI ilegible a 640×480 | Fase 5 | Fuentes más grandes en lugar de zoom 60 %; marcar 640×480 como "jugable con limitaciones" |
 | GLES estricto de PowerVR (shaders) | Fase 2: errores de compilación de shaders | Ajustar `precision` en los `.gles`; endless-mobile ya corre en PowerVR de móviles ⚠️ |
 | endless-mobile cambia mucho entre releases | Rebase doloroso | Rama `portmaster` con pocos commits y pequeños; patches exportados en `patches/`; fijar siempre una release |
-| Alguien lo porta antes | Respuesta en Discord (Fase 0) | Colaborar con esa persona o pasar a DDNet (siguiente en el ranking RTR) |
+| Alguien lo porta antes | Aparece en el catálogo o en los PR de PortMaster-New (`./tools/verificar_catalogo.sh` antes de la Fase 7) | Colaborar con esa persona o pasar a DDNet (siguiente en el ranking RTR) |
 | Revisores de PortMaster rechazan algo "hecho por IA" | Comentarios en el PR | Script corto copiado de un port aceptado; que el usuario entienda y pueda explicar cada línea no estándar |
 | Tamaño del paquete (~300 MB+) | Fase 3 | KTX ya ahorra; mp3 en vez de wav; comprobar que no hay assets duplicados |
 
@@ -376,7 +375,7 @@ Parche CMake GLES sin GLVND, teclado en pantalla para mando, zoom por resolució
 3. ~~Alcance~~ → **decidido:** solo la release de PortMaster, sin pak de NextUI.
 4. ~~Acceso al dispositivo~~ → **decidido:** hay SSH a la Brick. El usuario ejecuta `probe/probe.sh` o yo directamente si me da la IP. Falta saber el firmware que corre.
 5. ~~Git/GitHub~~ → **decidido:** repo público propio `mandresve/EndlessSky-ARM-Port` con `patches/`. Un fork de endless-mobile solo hará falta si se proponen mejoras al autor (Fase 9).
-6. **Contacto previo:** ¿publicas tú los mensajes en el Discord de PortMaster y en endless-mobile antes de empezar la Fase 1? (Yo los redacto.)
+6. ~~Contacto previo~~ → **decidido:** no se pregunta nada antes; se empieza directamente.
 
 ---
 
