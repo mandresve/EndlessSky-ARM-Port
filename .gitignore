@@ -1,0 +1,11 @@
+# macOS / OneDrive
+.DS_Store
+._*
+Icon?
+*.tmp
+
+# build outputs and upstream sources live outside this repo (see PLAN.md §3)
+/build/
+/out/
+/src/
+*.zip

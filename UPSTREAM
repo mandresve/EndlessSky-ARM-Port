@@ -1,0 +1,5 @@
+# Source the port is built from (endless-mobile release 64, based on Endless Sky 0.11.4).
+repo=https://github.com/thewierdnut/endless-mobile.git
+branch=android
+release=64
+commit=e97bd6d0358bf8775343ca00c81a7f48f2b3d3eb
