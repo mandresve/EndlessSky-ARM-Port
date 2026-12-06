@@ -1,0 +1,160 @@
+# Phase 2 — first starts on the TrimUI Brick Pro (NXRedux 2.5.1, PortMaster 2026.11.17), 2026-12-06
+# Port: make stage of commit 7645c5d (PNG images, wav sounds). Launched from Ports by the owner, twice.
+# Run 1: default preferences. Run 2: endless-mobile's crash_state forced 'Reduce large graphics = all'.
+
+## log.txt (run 2)
+2026-12-06 10:49:33 | I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux 4.9.191 #912 SMP PREEMPT Sat Jul 11 03:43:07 UTC 2026.
+INFO: Previous loading crashed... defaulting Reduced graphics to true
+sh: setterm: not found
+current_mode 1024x768
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 3 /dev/input/event4
+SDL_UDEV_DEVICEADDED 1 /dev/input/event5
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+MALI_CreateWindow:0x559be741c0 done.
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+2026-12-06 10:49:35 | W | MP3 file uses an unsupported format. Only 44100Hz mono is supported.
+2026-12-06 10:49:35 | W | Unable to load sound "ambient/machinery" from path: /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata/sounds/ambient/machinery.mp3
+INFO: Added controller Xbox 360 Controller
+libpng warning: iCCP: known incorrect sRGB profile
+libpng warning: iCCP: cHRM chunk does not match sRGB
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) available update failed: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+[ALSOFT] (EE) mmap commit error: Broken pipe
+/mnt/SDCARD/Roms/Ports (PORTS)/Endless Sky.sh: line 31:  8881 Killed                  ./$BINARY --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"
+
+## conf/errors.txt
+2026-12-06 10:49:33 | I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux 4.9.191 #912 SMP PREEMPT Sat Jul 11 03:43:07 UTC 2026.
+2026-12-06 10:49:35 | W | MP3 file uses an unsupported format. Only 44100Hz mono is supported.
+2026-12-06 10:49:35 | W | Unable to load sound "ambient/machinery" from path: /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata/sounds/ambient/machinery.mp3
+
+## memory sampler (/tmp/es-mem.sh, every 2 s; rows before the first start omitted)
+10:48:21 avail_kB=769872 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:23 avail_kB=769880 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:25 avail_kB=769772 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:27 avail_kB=769632 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:29 avail_kB=769516 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:31 avail_kB=741496 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1008000 max_kHz=1008000
+10:48:34 avail_kB=716264 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1008000 max_kHz=1008000
+10:48:36 avail_kB=779828 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1200000 max_kHz=1200000
+10:48:38 avail_kB=660976 game_pid=7954 rss_kB=133804 hwm_kB=133804 cpu_kHz=1200000 max_kHz=1200000
+10:48:40 avail_kB=533084 game_pid=7954 rss_kB=196152 hwm_kB=196680 cpu_kHz=1200000 max_kHz=1200000
+10:48:42 avail_kB=334668 game_pid=7954 rss_kB=273208 hwm_kB=274356 cpu_kHz=1200000 max_kHz=1200000
+10:48:44 avail_kB=133332 game_pid=7954 rss_kB=403416 hwm_kB=403680 cpu_kHz=1200000 max_kHz=1200000
+10:48:46 avail_kB=782336 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=816000 max_kHz=1008000
+10:48:48 avail_kB=757648 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1008000 max_kHz=1008000
+10:48:50 avail_kB=756152 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1008000 max_kHz=1008000
+10:48:53 avail_kB=757048 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:55 avail_kB=757148 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:57 avail_kB=756948 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:48:59 avail_kB=756716 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:01 avail_kB=756716 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:03 avail_kB=756568 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:05 avail_kB=756592 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:07 avail_kB=756616 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:10 avail_kB=756684 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:12 avail_kB=756552 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:14 avail_kB=756692 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:16 avail_kB=756660 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:18 avail_kB=756664 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:20 avail_kB=756292 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:22 avail_kB=756556 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:24 avail_kB=756332 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:26 avail_kB=756860 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:29 avail_kB=756720 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:31 avail_kB=756120 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:49:33 avail_kB=782496 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1200000 max_kHz=1200000
+10:49:35 avail_kB=693020 game_pid=8881 rss_kB=102816 hwm_kB=102816 cpu_kHz=1200000 max_kHz=1200000
+10:49:37 avail_kB=574304 game_pid=8881 rss_kB=197904 hwm_kB=215036 cpu_kHz=1200000 max_kHz=1200000
+10:49:39 avail_kB=474520 game_pid=8881 rss_kB=297048 hwm_kB=297312 cpu_kHz=1200000 max_kHz=1200000
+10:49:41 avail_kB=300916 game_pid=8881 rss_kB=432188 hwm_kB=433772 cpu_kHz=1200000 max_kHz=1200000
+10:49:43 avail_kB=329568 game_pid=8881 rss_kB=350684 hwm_kB=459648 cpu_kHz=1200000 max_kHz=1200000
+10:49:46 avail_kB=315204 game_pid=8881 rss_kB=350684 hwm_kB=459648 cpu_kHz=1200000 max_kHz=1200000
+10:49:48 avail_kB=271944 game_pid=8881 rss_kB=354336 hwm_kB=459648 cpu_kHz=1200000 max_kHz=1200000
+10:49:50 avail_kB=208512 game_pid=8881 rss_kB=377564 hwm_kB=459648 cpu_kHz=1200000 max_kHz=1200000
+10:49:52 avail_kB=74544 game_pid=8881 rss_kB=487504 hwm_kB=487768 cpu_kHz=1200000 max_kHz=1200000
+10:49:54 avail_kB=92812 game_pid=8881 rss_kB=403420 hwm_kB=490220 cpu_kHz=1200000 max_kHz=1200000
+10:52:04 avail_kB=23532 game_pid=8881 rss_kB=451468 hwm_kB= cpu_kHz=1200000 max_kHz=1200000
+10:52:06 avail_kB=767132 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1008000 max_kHz=1008000
+10:52:08 avail_kB=760440 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=1008000 max_kHz=1008000
+10:52:10 avail_kB=760184 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:52:13 avail_kB=760096 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+10:52:15 avail_kB=760048 game_pid=- rss_kB=- hwm_kB=- cpu_kHz=600000 max_kHz=600000
+
+## dmesg (OOM kills)
+[  452.334703] Out of memory: Kill process 7954 (endlesssky.aarc) score 431 or sacrifice child
+[  452.334754] Killed process 7954 (endlesssky.aarc) total-vm:1154172kB, anon-rss:442136kB, file-rss:0kB, shmem-rss:68kB
+[  452.532101] oom_reaper: reaped process 7954 (endlesssky.aarc), now anon-rss:0kB, file-rss:0kB, shmem-rss:68kB
+[  651.159756] Out of memory: Kill process 8881 (endlesssky.aarc) score 440 or sacrifice child
+[  651.159825] Killed process 8881 (endlesssky.aarc) total-vm:1045736kB, anon-rss:451400kB, file-rss:0kB, shmem-rss:68kB
+[  651.352634] oom_reaper: reaped process 8881 (endlesssky.aarc), now anon-rss:0kB, file-rss:0kB, shmem-rss:68kB

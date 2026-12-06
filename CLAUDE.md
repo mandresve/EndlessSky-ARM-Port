@@ -18,15 +18,17 @@ continue from what is in this repository alone. Read, in this order:
 - **Phase 1 (build environment): done** 2026-12-06. `make image && make src && make build` gives a 5.6 MB
   `endlesssky.aarch64` that meets the NEEDED/GLIBC/GLIBCXX criteria (docs/BUILD.md, docs/logs/build-check-bin.txt).
   Two patches in `patches/`.
-- **Phase 2 (first start on the Brick Pro): next.** Steps, in order:
-  1. ~~Assemble the port folder~~ — **done**: `make stage` → `~/dev/endlesssky-port/out/endlesssky/` (405 MB:
-     `Endless Sky.sh` + `endlesssky/{endlesssky.aarch64, endlesssky.ini, gamedata/}`). Script and ini in `port/`.
-  2. Ask the owner for the Brick's IP and password (on 2026-12-06 it no longer answered at 192.168.1.10); copy
-     `Endless Sky.sh` to `Roms/Ports (PORTS)/` and the `endlesssky/` folder to `Roms/Ports (PORTS)/.ports/` with
-     `tar -C ~/dev/endlesssky-port/out/endlesssky -cf - endlesssky | ssh … 'tar -C "/mnt/SDCARD/Roms/Ports (PORTS)/.ports" -xf -'`.
-  3. The owner launches it from Ports; read `log.txt` and `conf/errors.txt`; record load time, `VmHWM`, FPS and any
-     GLES shader error in `docs/logs/`. Remove the test copy from the SD card afterwards unless the owner wants it.
-- Phases 3–8: not started.
+- **Phase 2 (first start on the Brick Pro): partly done** 2026-12-06. The binary runs on the Brick (GLES, pad
+  detected) but is **killed by the kernel for lack of memory** while loading the PNG images, even with "Reduce
+  large graphics = all" (PLAN.md → Phase 2 results, `docs/logs/brick-phase2-first-start.txt`).
+- **Phase 3 (memory and assets): next, started.** First experiment: `gamedata/images` from Android's prebuilt
+  `.ktx` and sounds from Android's mp3 (+ the 49 wav-only sounds), fresh `conf/`, measure. How to measure: copy
+  a sampler like the one in the Phase 2 log to `/tmp` on the Brick, keep it running through an SSH session from
+  the Mac (detached processes die when the SSH session closes), have the owner launch from Ports; afterwards save
+  the log to `docs/logs/`, kill the sampler and delete its files from `/tmp`.
+- The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
+  1.1 GB); remove it when testing ends unless the owner wants to keep it.
+- Phases 4–8: not started (compatibility support, §4.0, runs across them).
 
 When you stop working, **update this section, tick PLAN.md, append to the execution log, commit and push.**
 Nothing that matters may live only in the chat or in Claude's local memory.
@@ -54,6 +56,11 @@ Nothing that matters may live only in the chat or in Claude's local memory.
 8. **Commits:** small, in English, ending with the `Co-Authored-By:` line for the assistant that wrote them. Push to
    `origin main` at the end of each step. Git identity is set locally in this repo
    (`mandresve` / `18217976+mandresve@users.noreply.github.com`); don't change the global git config.
+
+9. **Support other devices from the start** (PLAN.md §4.0, `docs/TESTING.md`): no branches on device or CFW;
+   controls must work with D-Pad + A/B/X/Y + L1/R1 + Start/Select; every screen shape (4:3, 16:9, 1:1, 3:2) is
+   considered; every device result goes into README.md → *Tested platforms* (only what actually ran) and its log
+   into `docs/logs/` (`docs/logs/testers/` for testers). Re-check every fix on the Brick Pro.
 
 ## Environment from scratch (Apple Silicon Mac)
 

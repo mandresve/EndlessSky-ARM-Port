@@ -73,3 +73,17 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - The game's shaders need no change for GLES: `Shader.cpp` prepends `#version <n> es` from the driver's
   `GL_SHADING_LANGUAGE_VERSION`. Resources are found through `--resources` (must contain `credits.txt`).
 - New `make stage` → `~/dev/endlesssky-port/out/endlesssky/` (405 MB with the original PNG images and wav sounds).
+- Copied the staged port to the Brick (229 s over Wi-Fi; 1.1 GB on the exFAT card because of 128 KB clusters).
+  `MemAvailable` before launch: ~767 MB (the owner had seen ~300 MB in the firmware's UI; the kernel figure is the
+  one that matters). Memory sampler (`probe/memlog.sh`) kept running through an SSH session.
+- **Run 1** (owner launched from Ports): GLES context on SDL's `mali` driver at 1024×768, pad detected, loading
+  screen shown, then **OOM kill** at 442 MB anon RSS; `MemAvailable` 770 → 133 MB.
+- **Run 2**: endless-mobile's `crash_state.txt` forced "Reduce large graphics = all" (halves every sprite, drops
+  every other frame of long animations). Still OOM: 451 MB RSS, the Brick thrashed for ~2 min (load 20) first.
+  Logs: `docs/logs/brick-phase2-first-start.txt`. Sampler stopped, `/tmp` cleaned.
+- Found that endless-mobile's Android assets are complete for images (3394 `.ktx`, one per sprite, all frames in
+  one file; `ImageBuffer.cpp` loads `.ktx` on every platform) and mp3 sounds cover all but 49 sounds.
+- Owner's request: plan for other devices, CFWs, screen shapes and pad mappings (0rbe's lesson). Added
+  `docs/TESTING.md`, PLAN.md §4.0, CLAUDE.md rule 9; rewrote README.md after 0rbe's GitHub README with an explicit
+  *Tested platforms* table; drafted `port/README.md` (PortMaster sections: Notes, Controls, Saves, Compatibility,
+  Compile) with unverified claims marked.

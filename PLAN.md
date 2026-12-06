@@ -95,6 +95,7 @@ Source: `~/Library/CloudStorage/OneDrive-uptc.edu.co/Documentos/R&D Personal/Tri
 | `ORBE_DEBUG_INPUT` | The same: log pad events to `log.txt` to diagnose the mapping | endless-mobile already has `GamePad::DebugEvents`; expose it through an environment variable |
 | `docs/PORTMASTER.md`, `testing-discord.md`, `readme_testing.md` | Templates for the Discord testing thread and the table of checked rules | New content; same structure |
 | 0rbe's CLAUDE.md (rules, "before saying it's done", pitfalls) | The port's `CLAUDE.md` (created in Phase 1) | Format only; own rules |
+| 0rbe's testing (Retroid Pocket 5, ROCKNIX, 1920×1080, sway, DualSense): not fullscreen on 16:9 (a viewport reset), a re-zipped archive that didn't autoinstall; other devices, CFWs, screen shapes and pad mappings break what the developer's device never shows | **Compatibility support from the start** (§4.0, `docs/TESTING.md`): startup diagnostics in the log, no device branches, a tested-platforms table in the README | Planned per phase, not only in Phase 8 |
 | Pitfalls already hit: OneDrive timestamps leaving stale binaries, a zip with an enclosing folder breaking autoinstall, the SDL viewport on 16:9 | Avoid them from the start | Sources and build live **outside OneDrive** (see §3) |
 
 **Not reused:** 0rbe's game code (C99 with the SDL renderer; Endless Sky is C++20 with OpenGL), the `tg5040-toolchain` (GCC 8.3) for the game itself, and `make port-shots` (PortMaster requires screenshots captured on the device).
@@ -136,6 +137,25 @@ Flow: changes to the game are commits on the `portmaster` branch of the local cl
 ## 4. Phases
 
 Each phase ends in something that can be checked. Checkboxes are tasks; "**Done when**" is the acceptance criterion.
+
+### 4.0 Cross-cutting — compatibility support (other devices, CFWs, screen shapes, pad mappings)
+
+Process and details: [`docs/TESTING.md`](docs/TESTING.md). The README's **Tested platforms** table is the public
+record of what has actually run; it is updated with every device result (ours or a tester's), and nothing untested
+is ever listed as working.
+
+- [ ] **Startup diagnostics patch** (Phase 2–4): one block in `log.txt` with game version, RAM total/available,
+      SDL compiled/linked version and drivers, display mode / window / drawable size and aspect, UI zoom, GL vendor /
+      renderer / version / max texture / ETC2, and every pad's name, GUID and mapping. Re-printed on window resize.
+- [ ] **`ES_DEBUG_INPUT=1`** logs every controller event (Phase 4).
+- [ ] **No device or CFW branches**, in the game or the script; capabilities are detected (screen size, GL limits,
+      RAM, pad features). The Brick's own data (e.g. `ANALOG_STICKS=0`) shows why.
+- [ ] **Controls work with the minimum pad**: D-Pad, A/B/X/Y, L1/R1, Start/Select. L2/R2 (analog or digital),
+      sticks, L3/R3 and Guide are extras. Accept/back follow SDL's `a`/`b` (Phase 4).
+- [ ] **Screen shapes**: 4:3, 16:9, 1:1 and 3:2 checked on the Mac before testers (Phase 5), including a window that
+      changes size after start (sway).
+- [ ] **Memory**: defaults that fit 1 GB without per-device switches (Phase 3); more RAM just means less culling.
+- [ ] Tester logs saved to `docs/logs/testers/`; each fix re-checked on the Brick Pro before a new test build.
 
 ### Phase 0 — Device probe ✅ (done 2026-12-06)
 
@@ -197,14 +217,23 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 ### Phase 2 — First start on the Brick Pro (1–3 days)
 
 - [x] Assemble `endlesssky/` (`make stage`) with the binary and `gamedata/` = `data/`, `images/` (original PNGs for now), `sounds/`, `shaders/`, `credits.txt` and `keys.txt` from the endless-mobile tree.
-- [ ] Launch with a minimal `.sh` (🔁 `0RBE.sh`): `./endlesssky.aarch64 --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`.
+- [x] Launch with a minimal `.sh` (🔁 `0RBE.sh`): `./endlesssky.aarch64 --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"` → `port/Endless Sky.sh`.
 - [ ] Record in `docs/logs/`: load time, peak RSS (`/proc/<pid>/status` → `VmHWM`), `conf/errors.txt`, FPS ("Toggle performance info" command, F3 in `keys.txt`; map it to a temporary button).
 - [ ] Check the log for GLES shader errors. The GE8300 is strict about `precision`.
 
 **Done when:** it reaches the main menu and a game can be started (even if it runs out of memory later). If it dies earlier, the log says why.
 
+**First starts (2026-12-06, `docs/logs/brick-phase2-first-start.txt`), PNG images + wav sounds:** the binary runs
+(GLES context on the `mali` SDL driver at 1024×768, pad detected as "Xbox 360 Controller", no shader error), shows
+the loading screen, then **the kernel kills it for lack of memory** while it loads images: run 1 at 442 MB anon RSS
+with `MemAvailable` down from 770 MB to 133 MB (the rest is GPU/driver memory outside the RSS); run 2, with
+endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 451 MB and the system thrashed for
+~2 minutes (load 20) before the kill. 1.1 GB on the exFAT SD (128 KB clusters, ~7000 files). → Phase 3 now; the
+"Done when" above is retried with KTX images.
+
 ### Phase 3 — Memory and assets (2–4 days; critical)
 
+- [ ] **First experiment (from Phase 2):** images = Android's prebuilt `.ktx` (one file per sprite, 291 MB), sounds = Android's mp3 plus the 49 sounds that only exist as wav; measure peak memory. Then, if still short: apply endless-mobile's Android low-RAM default ("Reduce large graphics" when RAM < 4 GB) on Linux too, and fewer loader threads (`--tq-threads`).
 - [ ] Build `texture_tool` (etc2comp) for the host (Mac or container) and generate ETC2 `.ktx` files for **all** images of the pinned tree. Quick alternative: copy the 3394 `.ktx` already generated in `android/app/src/main/assets/endless-sky-data/images/`, checking they match the same commit.
 - [ ] Sounds: use the Android build's mp3 files (3.4 MB) instead of the wav files (45 MB), if endless-mobile's desktop loader accepts them ⚠️ (libmad is linked).
 - [ ] Sprites larger than `GL_MAX_TEXTURE_SIZE` on other GPUs: split or downscale them in the asset step.
