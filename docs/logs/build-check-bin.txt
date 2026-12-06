@@ -1,0 +1,15 @@
+~/dev/endlesssky-port/build/endlesssky.aarch64: ELF 64-bit LSB shared object, ARM aarch64, version 1 (GNU/Linux), dynamically linked, interpreter /lib/ld-linux-aarch64.so.1, BuildID[sha1]=1b7c0f4238c885683c1ab20dda49db2a6c1007d7, for GNU/Linux 3.7.0, stripped
+-rwxr-xr-x 1 root root 5618872 Dec  6 15:35 ~/dev/endlesssky-port/build/endlesssky.aarch64
+NEEDED:
+  libpthread.so.0
+  libSDL2-2.0.so.0
+  libdl.so.2
+  libm.so.6
+  libstdc++.so.6
+  libgcc_s.so.1
+  libc.so.6
+  ld-linux-aarch64.so.1
+  libGLESv2.so.2
+highest GLIBC:   GLIBC_2.29
+highest GLIBCXX: GLIBCXX_3.4.26
+highest CXXABI:  CXXABI_1.3.9

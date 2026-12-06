@@ -52,3 +52,12 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   host-owned checkout. Fixes: `make src` also fetches the release tag (`release=` in UPSTREAM); the image sets
   `safe.directory '*'`. Now `git describe --tags` = `64-2-g…`.
 - Third build runs with `ninja -k 0` to list every g++-10 error at once.
+- The keep-going build compiled **all 234 objects with no error**: g++-10 accepts endless-mobile's C++20 as is.
+  Only one upstream warning (`PreferencesPanel.cpp: unused variable 'isConflicted'`).
+- The version string was still `0.11.4-`: CMake's `git describe` runs in CMake's working directory, which was
+  `~/dev/endlesssky-port`. `make build` now `cd`s into the sources → `0.11.4-64-2-g60b1fe2`.
+- `make check-bin` → `docs/logs/build-check-bin.txt`: only allowed system libraries; GLIBC_2.29, GLIBCXX_3.4.26,
+  CXXABI_1.3.9; 5.6 MB. All 81 imported SDL functions exist in SDL 2.0.20; OpenAL is static. **Phase 1 done.**
+- Wrote `docs/BUILD.md`. Next: Phase 2 (first start on the Brick) — needs the owner (device IP/password, launch
+  from Ports).
+- Checked that `patches/` applies cleanly on the pinned commit and reproduces branch `portmaster` exactly.

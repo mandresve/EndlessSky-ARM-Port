@@ -179,18 +179,20 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 | Left stick | `leftx` / `lefty` | axes 0 / 1 | Real travel ≈ ±31 000–32 700, no drift at rest |
 | Right stick | `rightx` / `righty` | axes 3 / 4 | Same |
 
-### Phase 1 — Build environment (1–2 days)
+### Phase 1 — Build environment ✅ (done 2026-12-06)
 
 - [x] `docker/Dockerfile` (`arm64v8/ubuntu:20.04`, glibc 2.31): `build-essential`, **`g++-10`** as default compiler, CMake 3.31 (pip), Ninja, pkg-config, GLES/EGL headers and link stubs (`libgles-dev`, `libegl-dev`).
 - [x] **Static** dependencies, decided (option B, no vcpkg): Ubuntu 20.04 ships `.a` archives for zlib, libpng 1.6.37, libjpeg-turbo 2.0.3, libmad, FLAC/FLAC++ 1.3.3 (+ libogg), minizip 1.1 and libuuid ✅; their `.so` link symlinks are removed so the linker can only pick the archives. Built from source in the image: **SDL2 2.0.20** (shared, headers + import library only; at run time each firmware's SDL2 is used; 2.0.20 is what endless-mobile builds for Android), **openal-soft 1.23.1** static (ALSA required, SDL2 backend on, other backends loaded at run time) and **libavif 1.0.4** static without codecs (no AVIF image in the game).
 - [x] `Makefile`: `make image`, `make src`, `make patches`, `make build`, `make check-bin`, `make shell`.
 - [x] Image built (`make image`, 2026-12-06; first try failed on SDL2's X11 check → video backends off).
-- [ ] CMake patch (branch `portmaster`): with `ES_GLES`, link `GLESv2` (and `EGL` if used) by name instead of `OpenGL::OpenGL`/`OpenGL::EGL` (GLVND). Keep the rest of CMake untouched so rebases stay easy.
-- [ ] Flags: `-march=armv8-a -mtune=cortex-a53` (runs on every SoC in the list), `-DCMAKE_BUILD_TYPE=Release`, `-DBUILD_TESTING=OFF`, LTO (already on in Release), `-Wl,--as-needed`, `strip`.
-- [ ] Fix whatever C++20 code GCC 10 rejects, as small patches.
-- [ ] The port's `CLAUDE.md` (rules, commands, pitfalls) and `docs/BUILD.md`.
+- [x] CMake patch (branch `portmaster`, `patches/0001`): with `ES_GLES`, link `GLESv2` by name instead of `OpenGL::OpenGL`/`OpenGL::EGL` (GLVND), and don't require GLEW. The game never calls EGL (SDL loads it).
+- [x] Flags: `-march=armv8-a -mtune=cortex-a53` (runs on every SoC in the list), `-DCMAKE_BUILD_TYPE=Release`, `-DBUILD_TESTING=OFF`, LTO (already on in Release), `-Wl,--as-needed`, `strip`.
+- [x] Fix whatever GCC 10 rejects: **nothing** in C++20. The only error was `SDL_HINT_VIDEODRIVER` (SDL ≥ 2.0.22) → `patches/0002`, keeping SDL 2.0.20 as the API baseline.
+- [x] The port's `CLAUDE.md` (rules, commands, pitfalls) and `docs/BUILD.md`.
 
 **Done when:** `make build` produces `endlesssky.aarch64` and `readelf -d` lists as `NEEDED` **only** `libSDL2-2.0.so.0`, `libGLESv2.so.2`, `libEGL.so.1`, `libstdc++.so.6`, `libm.so.6`, `libgcc_s.so.1`, `libc.so.6` (+ `libpthread`/`libdl` if glibc asks for them). Also, `make check-bin` reports the highest `GLIBC_` (the `min_glibc`, target ≤ 2.31) and `GLIBCXX_` ≤ 3.4.28.
+
+**Result (2026-12-06, `docs/logs/build-check-bin.txt`):** NEEDED = `libSDL2-2.0.so.0`, `libGLESv2.so.2`, `libstdc++.so.6`, `libm.so.6`, `libgcc_s.so.1`, `libc.so.6`, `libpthread.so.0`, `libdl.so.2`, `ld-linux-aarch64.so.1`. Highest `GLIBC_2.29` (→ `min_glibc` 2.29), `GLIBCXX_3.4.26`, `CXXABI_1.3.9`. 5.6 MB stripped. Version string `0.11.4-64-2-g…`. ✅ Met.
 
 ### Phase 2 — First start on the Brick Pro (1–3 days)
 

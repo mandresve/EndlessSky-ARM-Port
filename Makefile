@@ -53,7 +53,8 @@ patches:
 	ls patches
 
 build:
-	$(DOCKER) sh -c 'cmake -S "$(SRC)" -B "$(BUILD)" $(CMAKE_FLAGS) && cmake --build "$(BUILD)" -j$(JOBS) --target EndlessSky \
+	@# cd into the sources: CMake takes the version from `git describe --tags` run in its working directory.
+	$(DOCKER) sh -c 'cd "$(SRC)" && cmake -S "$(SRC)" -B "$(BUILD)" $(CMAKE_FLAGS) && cmake --build "$(BUILD)" -j$(JOBS) --target EndlessSky \
 	  && cp "$(BUILD)/endless-sky" "$(BUILD)/endlesssky.aarch64" && strip "$(BUILD)/endlesssky.aarch64"'
 	@$(MAKE) --no-print-directory check-bin
 

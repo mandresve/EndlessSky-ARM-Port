@@ -15,14 +15,17 @@ continue from what is in this repository alone. Read, in this order:
 ## Current status — keep this section up to date
 
 - **Phase 0 (device probe): done** 2026-12-06. Results in PLAN.md → Phase 0.
-- **Phase 1 (build environment): in progress.** Done: `docker/Dockerfile`, `Makefile`, `UPSTREAM` pinned.
-  Next steps, in order:
-  1. ~~`make image`~~ — **done** 2026-12-06 (`endlesssky-build:focal-gcc10`, 1.02 GB).
-  2. `make src` (clones endless-mobile at the `UPSTREAM` commit into `~/dev/endlesssky-port/endless-mobile`).
-  3. CMake patch for GLES without GLVND (PLAN.md → Phase 1), then `make build`; fix what g++-10 rejects as small
-     commits on branch `portmaster`; `make patches` to export them; `make check-bin` must meet Phase 1's "Done when".
-  4. Write `docs/BUILD.md`.
-- Phases 2–8: not started.
+- **Phase 1 (build environment): done** 2026-12-06. `make image && make src && make build` gives a 5.6 MB
+  `endlesssky.aarch64` that meets the NEEDED/GLIBC/GLIBCXX criteria (docs/BUILD.md, docs/logs/build-check-bin.txt).
+  Two patches in `patches/`.
+- **Phase 2 (first start on the Brick Pro): next.** Steps, in order:
+  1. Assemble `~/dev/endlesssky-port/out/endlesssky/` by hand: the binary + `gamedata/` (`data/`, `images/`,
+     `sounds/`, `shaders/`, `credits.txt`, `keys.txt` from the endless-mobile tree) + a minimal launch `.sh`
+     (PLAN.md Phase 7 draft; nothing before the PortMaster header).
+  2. Ask the owner for the Brick's IP and password; copy it to `Roms/Ports (PORTS)/` + `.ports/endlesssky/`.
+  3. The owner launches it from Ports; read `log.txt` and `conf/errors.txt`; record load time, `VmHWM`, FPS and any
+     GLES shader error in `docs/logs/`. Remove the test copy from the SD card afterwards unless the owner wants it.
+- Phases 3–8: not started.
 
 When you stop working, **update this section, tick PLAN.md, append to the execution log, commit and push.**
 Nothing that matters may live only in the chat or in Claude's local memory.
