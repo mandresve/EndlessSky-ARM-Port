@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 10:29:04 -0500
+Subject: [PATCH] CMake: with ES_GLES, link GLESv2 directly and don't require
+ GLEW
+
+Handheld Linux firmwares (e.g. TrimUI's) ship libGLESv2.so.2 and libEGL.so.1
+without GLVND, so linking OpenGL::OpenGL fails to load there. The game
+doesn't call EGL itself (SDL loads it) and GLEW is only used for desktop GL.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ CMakeLists.txt | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 9337c97..e06fef8 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -103,7 +103,7 @@ endif()
+ find_package(PNG REQUIRED)
+ find_package(JPEG REQUIRED)
+ find_package(libavif REQUIRED)
+-if(NOT APPLE)
++if(NOT APPLE AND NOT ES_GLES)
+ 	find_package(GLEW REQUIRED)
+ endif()
+ 
+@@ -236,8 +236,9 @@ endif()
+ 
+ # Link with OpenGL or OpenGL ES.
+ if(ES_GLES)
+-	find_package(OpenGL REQUIRED OpenGL EGL)
+-	target_link_libraries(ExternalLibraries INTERFACE OpenGL::OpenGL OpenGL::EGL)
++	# Link libGLESv2 by name: handheld firmwares ship it without GLVND (libOpenGL). SDL loads EGL itself.
++	find_library(GLESV2_LIBRARY GLESv2 REQUIRED)
++	target_link_libraries(ExternalLibraries INTERFACE "${GLESV2_LIBRARY}")
+ 	target_compile_definitions(EndlessSkyLib PUBLIC ES_GLES)
+ else()
+ 	# The Steam runtime can't rely on GLVND being available, so link against the legacy interface.
