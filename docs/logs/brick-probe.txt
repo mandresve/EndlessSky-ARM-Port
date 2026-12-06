@@ -1,0 +1,278 @@
+
+===== system =====
+Sun Dec  6 10:00:24 -05 2026
+Linux TinaLinux 4.9.191 #912 SMP PREEMPT Sat Jul 11 03:43:07 UTC 2026 aarch64 GNU/Linux
+PATH=/usr/bin:/bin:/usr/sbin:/sbin
+LD_LIBRARY_PATH=
+uid=0(root) gid=0(root) groups=0(root)
+/mnt/SDCARD/.system
+/mnt/SDCARD/.tmp_update
+/mnt/SDCARD/Emus
+/mnt/SDCARD/Roms
+/usr/trimui
+
+===== cpu =====
+      4 CPU part	: 0xd03
+      4 Features	: fp asimd aes pmull sha1 sha2 crc32
+      1 processor	: 0
+      1 processor	: 1
+      1 processor	: 2
+      1 processor	: 3
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_governor: schedutil
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq: 600000
+/sys/devices/system/cpu/cpu0/cpufreq/scaling_available_frequencies: 408000 600000 816000 1008000 1200000 1416000 1608000 1800000 2000000 
+
+===== memory =====
+             total       used       free     shared    buffers     cached
+Mem:        998316     726640     271676       1428     168464      87456
+-/+ buffers/cache:     470720     527596
+Swap:            0          0          0
+MemTotal:         998316 kB
+MemFree:          271676 kB
+MemAvailable:     766864 kB
+Cached:            87456 kB
+SwapCached:            0 kB
+SwapTotal:             0 kB
+SwapFree:              0 kB
+CmaTotal:          65536 kB
+CmaFree:           63168 kB
+Filename				Type		Size	Used	Priority
+0
+60
+
+===== storage =====
+Filesystem                Size      Used Available Use% Mounted on
+/dev/root               525.3M    436.4M     78.1M  85% /rom
+devtmpfs                455.2M         0    455.2M   0% /dev
+tmpfs                   487.5M      1.4M    486.1M   0% /tmp
+/dev/by-name/rootfs_data
+                          1.9G     24.6M      1.9G   1% /overlay
+overlayfs:/overlay        1.9G     24.6M      1.9G   1% /
+/dev/by-name/UDISK        4.5G      9.3M      4.4G   0% /mnt/UDISK
+/dev/mmcblk1p1           57.8G     18.3G     39.4G  32% /mnt/SDCARD
+overlay                 487.5M      1.4M    486.1M   0% /usr/trimui/osd
+/dev/mmcblk1p1 on /mnt/SDCARD type exfat (rw,relatime,fmask=0022,dmask=0022,iocharset=utf8,errors=remount-ro)
+
+===== gpu / display =====
+crw-------    1 root     root       29,   0 Dec  6 09:57 /dev/fb0
+
+/dev/dri:
+drwxr-xr-x    3 root     root           120 Dec  6 09:57 .
+drwxr-xr-x   14 root     root          4400 Dec  6 09:57 ..
+drwxr-xr-x    2 root     root           100 Dec  6 09:57 by-path
+crw-------    1 root     root      226,   0 Dec  6 09:57 card0
+crw-------    1 root     root      226,  64 Dec  6 09:57 controlD64
+crw-rw-rw-    1 root     root      226, 128 Dec  6 09:57 renderD128
+1024,16384
+32
+Driver Version: Rogue_DDK_Linux rogueddk 1.19@6345021 (rogue) (release) build options: 0x00000010 sunxi_linux
+
+Device Name: sunxi
+Device ID: 0:128
+GPU variant BVNC: 22.102.54.38 (HW)
+Firmware Version: 1.19 @ 6345021 (release) build options: 0x80000010 sunxi_linux
+[    4.573031] pvrsrvkm gpu: set gpu core rate:350000000 freq:399000000-950000uV dfs:0x40000000
+[    4.573035] pvrsrvkm gpu: sunxi_decide_pll: give us an error freq:399000000
+[    4.573038] pvrsrvkm gpu: set gpu core rate:233333000 freq:228000000-950000uV dfs:0x00000002
+[    4.573042] pvrsrvkm gpu: sunxi_decide_pll: give us an error freq:228000000
+[    4.573276] pvrsrvkm gpu: idle:1 dvfs:0 power:0 No mode:1 volt:0 core:702000000
+[    4.573487] PVR_K:  1215: Read BVNC 22.102.54.38 from HW device registers
+[    4.573513] PVR_K:  1215: RGX Device registered with BVNC 22.102.54.38
+[    4.576527] [drm] Initialized pvr 1.19.6345021 20170530 on minor 0
+[    9.204886] PVR_K:  2308: RGX Firmware image 'rgx.fw.22.102.54.38' loaded
+[    9.218976] PVR_K:  2308: Shader binary image 'rgx.sh.22.102.54.38' loaded
+
+===== glibc =====
+lrwxrwxrwx    1 root     root            10 Jul 10 22:42 /lib/ld-linux-aarch64.so.1 -> ld-2.33.so
+-rwxrwx---    1 root     root       1429688 Jul 10 22:42 /lib/libc-2.33.so
+lrwxrwxrwx    1 root     root            12 Jul 10 22:42 /lib/libc.so.6 -> libc-2.33.so
+GNU C Library (GNU) release release version 2.33.
+
+===== libstdc++ (GLIBCXX / CXXABI max) =====
+/usr/lib/libstdc++.so.6 -> /usr/lib/libstdc++.so.6.0.28
+  GLIBCXX_3.4.26
+  GLIBCXX_3.4.27
+  GLIBCXX_3.4.28
+  CXXABI_1.3.11
+  CXXABI_1.3.12
+/usr/lib/libstdc++.so.6.0.28 -> /usr/lib/libstdc++.so.6.0.28
+  GLIBCXX_3.4.26
+  GLIBCXX_3.4.27
+  GLIBCXX_3.4.28
+  CXXABI_1.3.11
+  CXXABI_1.3.12
+/usr/lib/libstdc++.so.6.0.28-gdb.py -> /usr/lib/libstdc++.so.6.0.28-gdb.py
+/usr/lib64/libstdc++.so.6 -> /usr/lib/libstdc++.so.6.0.28
+  GLIBCXX_3.4.26
+  GLIBCXX_3.4.27
+  GLIBCXX_3.4.28
+  CXXABI_1.3.11
+  CXXABI_1.3.12
+/usr/lib64/libstdc++.so.6.0.28 -> /usr/lib/libstdc++.so.6.0.28
+  GLIBCXX_3.4.26
+  GLIBCXX_3.4.27
+  GLIBCXX_3.4.28
+  CXXABI_1.3.11
+  CXXABI_1.3.12
+/usr/lib64/libstdc++.so.6.0.28-gdb.py -> /usr/lib/libstdc++.so.6.0.28-gdb.py
+/lib/libgcc_s.so.1
+GCC_4.7.0
+GCC_7.0.0
+/lib64/libgcc_s.so.1
+GCC_4.7.0
+GCC_7.0.0
+
+===== libraries Endless Sky needs (present? version?) =====
+lrwxrwxrwx    1 root     root            23 Jul 10 22:42 /usr/trimui/lib/libSDL2-2.0.so.0 -> libSDL2-2.0.so.0.3000.8
+-rwxr-xr-x    1 root     root       1672472 Jul 10 22:42 /usr/trimui/lib/libSDL2-2.0.so.0.3000.8
+lrwxrwxrwx    1 root     root            26 Jul 10 22:42 /usr/trimui/lib/libSDL2_image-2.0.so.0 -> libSDL2_image-2.0.so.0.2.3
+-rwxr-xr-x    1 root     root        119704 Jul 10 22:42 /usr/trimui/lib/libSDL2_image-2.0.so.0.2.3
+lrwxrwxrwx    1 root     root            26 Jul 10 22:42 /usr/trimui/lib/libSDL2_mixer-2.0.so.0 -> libSDL2_mixer-2.0.so.0.0.1
+-rwxr-xr-x    1 root     root        194488 Jul 10 22:42 /usr/trimui/lib/libSDL2_mixer-2.0.so.0.0.1
+lrwxrwxrwx    1 root     root            25 Jul 10 22:42 /usr/trimui/lib/libSDL2_ttf-2.0.so.0 -> libSDL2_ttf-2.0.so.0.14.1
+-rwxr-xr-x    1 root     root         48936 Jul 10 22:42 /usr/trimui/lib/libSDL2_ttf-2.0.so.0.14.1
+-rwxrwxr-x    1 root     root          9064 Jul 10 22:42 /usr/lib/libEGL.so
+lrwxrwxrwx    1 root     root             9 Jul 10 22:42 /usr/lib/libEGL.so.1 -> libEGL.so
+-rwxrwxr-x    1 root     root          9064 Jul 10 22:42 /usr/lib64/libEGL.so
+lrwxrwxrwx    1 root     root             9 Jul 10 22:42 /usr/lib64/libEGL.so.1 -> libEGL.so
+-rwxrwxr-x    1 root     root       1374960 Jul 10 22:42 /usr/lib/libGLESv2.so
+lrwxrwxrwx    1 root     root            12 Jul 10 22:42 /usr/lib/libGLESv2.so.2 -> libGLESv2.so
+-rwxrwxr-x    1 root     root       1374960 Jul 10 22:42 /usr/lib64/libGLESv2.so
+lrwxrwxrwx    1 root     root            12 Jul 10 22:42 /usr/lib64/libGLESv2.so.2 -> libGLESv2.so
+lrwxrwxrwx    1 root     root            14 Jul 10 22:42 /usr/lib/libopenal.so -> libopenal.so.1
+-rwxrwx---    1 root     root       1118600 Jul 10 22:42 /usr/lib/libopenal.so.1
+lrwxrwxrwx    1 root     root            14 Jul 10 22:42 /usr/lib64/libopenal.so -> libopenal.so.1
+-rwxrwx---    1 root     root       1118600 Jul 10 22:42 /usr/lib64/libopenal.so.1
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libpng.so.3 -> libpng.so.3.56.0
+-rwxr-xr-x    1 root     root        194288 Jul 10 22:42 /usr/lib/libpng.so.3.56.0
+lrwxrwxrwx    1 root     root            18 Jul 10 22:42 /usr/lib/libpng12.so.0 -> libpng12.so.0.56.0
+-rwxr-xr-x    1 root     root        182136 Jul 10 22:42 /usr/lib/libpng12.so.0.56.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libpng.so.3 -> libpng.so.3.56.0
+-rwxr-xr-x    1 root     root        194288 Jul 10 22:42 /usr/lib64/libpng.so.3.56.0
+lrwxrwxrwx    1 root     root            18 Jul 10 22:42 /usr/lib64/libpng12.so.0 -> libpng12.so.0.56.0
+-rwxr-xr-x    1 root     root        182136 Jul 10 22:42 /usr/lib64/libpng12.so.0.56.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libjpeg.so.9 -> libjpeg.so.9.1.0
+-rwxr-xr-x    1 root     root        339648 Jul 10 22:42 /usr/lib/libjpeg.so.9.1.0
+-rwxr-xr-x    1 root     root         22264 Jul 10 22:42 /usr/lib/libjpegdecode.so
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libjpeg.so.9 -> libjpeg.so.9.1.0
+-rwxr-xr-x    1 root     root        339648 Jul 10 22:42 /usr/lib64/libjpeg.so.9.1.0
+-rwxr-xr-x    1 root     root         22264 Jul 10 22:42 /usr/lib64/libjpegdecode.so
+lrwxrwxrwx    1 root     root            15 Jul 10 22:42 /lib/libmad.so.0 -> libmad.so.0.2.1
+-rwxr-xr-x    1 root     root        136888 Jul 10 22:42 /lib/libmad.so.0.2.1
+lrwxrwxrwx    1 root     root            15 Jul 10 22:42 /lib64/libmad.so.0 -> libmad.so.0.2.1
+-rwxr-xr-x    1 root     root        136888 Jul 10 22:42 /lib64/libmad.so.0.2.1
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libFLAC.so -> libFLAC.so.8.3.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libFLAC.so.8 -> libFLAC.so.8.3.0
+-rwxr-xr-x    1 root     root        364208 Jul 10 22:42 /usr/lib/libFLAC.so.8.3.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libFLAC.so -> libFLAC.so.8.3.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libFLAC.so.8 -> libFLAC.so.8.3.0
+-rwxr-xr-x    1 root     root        364208 Jul 10 22:42 /usr/lib64/libFLAC.so.8.3.0
+lrwxrwxrwx    1 root     root            13 Jul 10 22:42 /usr/lib/libz.so -> libz.so.1.2.8
+lrwxrwxrwx    1 root     root            13 Jul 10 22:42 /usr/lib/libz.so.1 -> libz.so.1.2.8
+-rwxr-xr-x    1 root     root        121432 Jul 10 22:42 /usr/lib/libz.so.1.2.8
+lrwxrwxrwx    1 root     root            13 Jul 10 22:42 /usr/lib64/libz.so -> libz.so.1.2.8
+lrwxrwxrwx    1 root     root            13 Jul 10 22:42 /usr/lib64/libz.so.1 -> libz.so.1.2.8
+-rwxr-xr-x    1 root     root        121432 Jul 10 22:42 /usr/lib64/libz.so.1.2.8
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libuuid.so -> libuuid.so.1.3.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libuuid.so.1 -> libuuid.so.1.3.0
+-rwxr-xr-x    1 root     root         19904 Jul 10 22:42 /usr/lib/libuuid.so.1.3.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libuuid.so -> libuuid.so.1.3.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libuuid.so.1 -> libuuid.so.1.3.0
+-rwxr-xr-x    1 root     root         19904 Jul 10 22:42 /usr/lib64/libuuid.so.1.3.0
+lrwxrwxrwx    1 root     root            18 Jul 10 22:42 /usr/lib/libasound.so.2 -> libasound.so.2.0.0
+-rwxr-xr-x    1 root     root       1053152 Jul 10 22:42 /usr/lib/libasound.so.2.0.0
+lrwxrwxrwx    1 root     root            18 Jul 10 22:42 /usr/lib64/libasound.so.2 -> libasound.so.2.0.0
+-rwxr-xr-x    1 root     root       1053152 Jul 10 22:42 /usr/lib64/libasound.so.2.0.0
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libudev.so -> libudev.so.1.6.3
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib/libudev.so.1 -> libudev.so.1.6.3
+-rwxr-xr-x    1 root     root        188272 Jul 10 22:42 /usr/lib/libudev.so.1.6.3
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libudev.so -> libudev.so.1.6.3
+lrwxrwxrwx    1 root     root            16 Jul 10 22:42 /usr/lib64/libudev.so.1 -> libudev.so.1.6.3
+-rwxr-xr-x    1 root     root        188272 Jul 10 22:42 /usr/lib64/libudev.so.1.6.3
+
+===== SDL2 version strings =====
+/usr/trimui/lib/libSDL2-2.0.so.0 -> /usr/trimui/lib/libSDL2-2.0.so.0.3000.8
+
+===== input devices =====
+N: Name="sunxi-keyboard"
+H: Handlers=kbd event0 
+N: Name="axp2202-pek"
+H: Handlers=kbd event1 
+N: Name="audiocodec sunxi Audio Jack"
+H: Handlers=kbd event2 
+N: Name="TRIMUI Player1"
+H: Handlers=kbd js0 event3 
+drwxr-xr-x    3 root     root           160 Dec  6 09:57 .
+drwxr-xr-x   14 root     root          4400 Dec  6 09:57 ..
+drwxr-xr-x    2 root     root            80 Dec  6 09:57 by-path
+crw-------    1 root     root       13,  64 Dec  6 09:57 event0
+crw-------    1 root     root       13,  65 Dec  6 09:57 event1
+crw-------    1 root     root       13,  66 Dec  6 09:57 event2
+crw-------    1 root     root       13,  67 Dec  6 09:57 event3
+crw-rw-r--    1 root     root       13,   0 Dec  6 09:57 js0
+
+===== audio =====
+ 0 [audiocodec     ]: audiocodec - audiocodec
+                      audiocodec
+by-path
+controlC0
+pcmC0D0c
+pcmC0D0p
+seq
+timer
+
+===== PortMaster install =====
+found: /mnt/SDCARD/Emus/shared/PortMaster
+7zzs.aarch64
+7zzs.armhf
+7zzs.x86_64
+PortMaster.sh
+PortMasterDialog.txt
+astcenc.aarch64
+autoinstall
+batocera
+bin
+config
+control.txt
+device_info.txt
+device_info_trimui_trimui_brick_pro.env
+disable_python_function.py
+exlibs
+files
+funcs.txt
+gamecontrollerdb.txt
+gameinfo.xml
+gptokeyb
+gptokeyb.armhf
+gptokeyb.x86_64
+gptokeyb2
+gptokeyb2.armhf
+gptokeyb2.x86_64
+harbourmaster
+innoextract.aarch64
+innoextract.armhf
+innoextract.x86_64
+knulli
+lib
+libgl_Batocera.txt
+libgl_EmuELEC.txt
+libgl_JELOS.txt
+libgl_Miyoo.txt
+libgl_REGLinux.txt
+libgl_ROCKNIX.txt
+libgl_UnofficialOS.txt
+libgl_default.txt
+libgl_knulli.txt
+/mnt/SDCARD/Emus/shared/PortMaster/control.txt
+/mnt/SDCARD/Emus/shared/PortMaster/trimui/control.txt
+/mnt/SDCARD/Emus/shared/PortMaster/knulli/control.txt
+/mnt/SDCARD/Emus/shared/PortMaster/batocera/control.txt
+/mnt/SDCARD/Emus/shared/PortMaster/muos/control.txt
+/mnt/SDCARD/Emus/shared/PortMaster/gptokeyb2
+/mnt/SDCARD/Emus/shared/PortMaster/gptokeyb2.x86_64
+/mnt/SDCARD/Emus/shared/PortMaster/gptokeyb2.armhf
+/mnt/SDCARD/Roms/Ports (PORTS)/SDLPoP.sh
+/mnt/SDCARD/Roms/Ports (PORTS)/0RBE.sh
+/mnt/SDCARD/Roms/Ports (PORTS)/OldBits Hub.sh
+
+===== done =====

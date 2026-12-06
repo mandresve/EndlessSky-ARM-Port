@@ -51,8 +51,9 @@ for d in $LIBDIRS; do
   for f in "$d"/libstdc++.so.6*; do
     [ -f "$f" ] || continue
     echo "$f -> $(readlink -f "$f" 2>/dev/null)"
-    grep -a -o 'GLIBCXX_3\.4\.[0-9]*' "$f" | sort -u -t. -k3,3n | tail -2
-    grep -a -o 'CXXABI_1\.3\.[0-9]*' "$f" | sort -u -t. -k3,3n | tail -1
+    # BusyBox: no version sort, and an in-shell `grep -q` closes stdout. Test each version (GCC 9..13 = GLIBCXX 3.4.26..3.4.31)
+    for v in 26 27 28 29 30 31; do grep -a "GLIBCXX_3.4.$v" "$f" >/dev/null 2>&1 && echo "  GLIBCXX_3.4.$v"; done
+    for v in 11 12 13 14; do grep -a "CXXABI_1.3.$v" "$f" >/dev/null 2>&1 && echo "  CXXABI_1.3.$v"; done
   done
 done
 for d in $LIBDIRS; do
@@ -83,29 +84,41 @@ ls /dev/snd 2>/dev/null
 pidof pulseaudio pipewire 2>/dev/null && echo "sound server running"
 
 section "PortMaster install"
-for d in /mnt/SDCARD/Apps/PortMaster/PortMaster /mnt/SDCARD/Apps/PortMaster /opt/system/Tools/PortMaster /opt/tools/PortMaster \
+for d in /mnt/SDCARD/Emus/shared/PortMaster /mnt/SDCARD/Apps/PortMaster/PortMaster /mnt/SDCARD/Apps/PortMaster /opt/system/Tools/PortMaster /opt/tools/PortMaster \
          "$HOME/.local/share/PortMaster" /roms/ports/PortMaster /mnt/SDCARD/Roms/PORTS/PortMaster /mnt/SDCARD/Data/ports/PortMaster; do
   [ -d "$d" ] && { echo "found: $d"; ls "$d" | head -40; }
 done
-find / -xdev -name control.txt -path '*PortMaster*' 2>/dev/null | head -5
+find / /mnt/SDCARD -maxdepth 6 -name control.txt -path '*PortMaster*' 2>/dev/null | head -5
 find /mnt/SDCARD -maxdepth 4 -name 'gptokeyb2*' 2>/dev/null | head -5
 find /mnt/SDCARD -maxdepth 3 -iname '*.sh' -path '*orts*' 2>/dev/null | head -10
 
 if [ "$1" = "--pm" ]; then
   section "PortMaster environment (control.txt + get_controls)"
-  CTRL=$(find / -xdev -name control.txt -path '*PortMaster*' 2>/dev/null | head -1)
+  CTRL=""
+  for c in /mnt/SDCARD/Emus/shared/PortMaster/control.txt /mnt/SDCARD/Apps/PortMaster/PortMaster/control.txt \
+           /opt/system/Tools/PortMaster/control.txt /opt/tools/PortMaster/control.txt \
+           "$HOME/.local/share/PortMaster/control.txt" /roms/ports/PortMaster/control.txt; do
+    [ -f "$c" ] && { CTRL="$c"; break; }
+  done
+  [ -n "$CTRL" ] || CTRL=$(find / /mnt/SDCARD -maxdepth 6 -name control.txt -path '*PortMaster*' 2>/dev/null | head -1)
   if [ -n "$CTRL" ]; then
-    ( controlfolder=$(dirname "$CTRL")
-      # shellcheck disable=SC1090
-      . "$CTRL" >/dev/null 2>&1
-      [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && . "${controlfolder}/mod_${CFW_NAME}.txt" >/dev/null 2>&1
-      get_controls >/dev/null 2>&1
-      for v in CFW_NAME CFW_VERSION DEVICE_NAME DEVICE_ARCH DEVICE_CPU DEVICE_RAM DISPLAY_WIDTH DISPLAY_HEIGHT \
-               ASPECT_X ASPECT_Y ANALOG_STICKS ESUDO GPTOKEYB GPTOKEYB2 directory controlfolder; do
-        eval "echo $v=\"\$$v\""
-      done
-      echo "sdl_controllerconfig=$sdl_controllerconfig"
-      echo "LD_LIBRARY_PATH=$LD_LIBRARY_PATH" )
+    # control.txt is bash, and on some firmwares it swallows stdout: run it in bash and write to a file.
+    OUT=/tmp/es-probe-pm.txt
+    CONTROLFOLDER=$(dirname "$CTRL") OUT=$OUT bash -c '
+      controlfolder=$CONTROLFOLDER
+      source "$controlfolder/control.txt"
+      [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
+      get_controls
+      { for v in CFW_NAME CFW_VERSION DEVICE_NAME DEVICE_ARCH DEVICE_CPU DEVICE_RAM DISPLAY_WIDTH DISPLAY_HEIGHT \
+                 ASPECT_X ASPECT_Y ANALOG_STICKS ESUDO GPTOKEYB GPTOKEYB2 directory controlfolder LD_LIBRARY_PATH \
+                 SDL_GAMECONTROLLERCONFIG_FILE; do
+          echo "$v=${!v}"
+        done
+        echo "sdl_controllerconfig=$sdl_controllerconfig"
+        for f in "$controlfolder"/device_info_*.env; do [ -f "$f" ] && { echo "--- $f"; cat "$f"; }; done
+      } > "$OUT" 2>&1' >/dev/null 2>&1
+    cat "$OUT" 2>/dev/null || echo "no output from control.txt"
+    rm -f "$OUT"
   else
     echo "control.txt not found"
   fi

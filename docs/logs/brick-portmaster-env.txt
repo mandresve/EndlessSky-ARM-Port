@@ -1,0 +1,68 @@
+CFW_NAME=TrimUI
+CFW_VERSION=1.1.1
+DEVICE_NAME=TrimUI Smart Pro
+DEVICE_ARCH=aarch64
+DEVICE_CPU=a133plus
+DEVICE_RAM=1
+DISPLAY_WIDTH=1024
+DISPLAY_HEIGHT=768
+ASPECT_X=4
+ASPECT_Y=3
+ANALOG_STICKS=0
+ESUDO=
+GPTOKEYB= /mnt/SDCARD/Emus/shared/PortMaster/gptokeyb -1
+GPTOKEYB2= env LD_PRELOAD=/mnt/SDCARD/Emus/shared/PortMaster/libinterpose.aarch64.so /mnt/SDCARD/Emus/shared/PortMaster/gptokeyb2 -1
+directory=mnt/SDCARD/.ports_temp
+controlfolder=/mnt/SDCARD/Emus/shared/PortMaster
+LD_LIBRARY_PATH=/mnt/SDCARD/Emus/shared/PortMaster/libs.aarch64:/mnt/SDCARD/Emus/shared/PortMaster/libs.armhf
+SDL_GAMECONTROLLERCONFIG_FILE=/mnt/SDCARD/Emus/shared/PortMaster/gamecontrollerdb.txt
+sdl_controllerconfig=
+--- mod files:
+/mnt/SDCARD/Emus/shared/PortMaster/mod_.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_ArkOS wuMMLe.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_ArkOS.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_Batocera.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_EmuELEC.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_JELOS.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_Miyoo.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_REGLinux.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_ROCKNIX.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_TrimUI.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_UnofficialOS.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_dArkOS.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_dArkOSRE.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_knulli.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_muOS.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_nuubOS.txt
+/mnt/SDCARD/Emus/shared/PortMaster/mod_spruce.txt
+--- device_info env:
+DEVICE_INFO_VERSION="0.2.8"
+PM_VERSION="2026.11.17-0700"
+CFW_NAME="TrimUI"
+CFW_VERSION="1.1.1"
+CFW_GLIBC="233"
+DEVICE_KERNEL_VERSION="4.9.191"
+DEVICE_NAME="TrimUI Brick Pro"
+DEVICE_CPU="a133plus"
+DEVICE_ARCH="aarch64"
+GPU_DRIVER="powervr"
+GPU_DRIVER_VERSION="Unknown"
+DEVICE_RAM="1"
+DEVICE_RAM_MB="1024"
+DEVICE_HAS_SWAP="N"
+DEVICE_HAS_ZRAM="N"
+DEVICE_HAS_ARMHF="N"
+DEVICE_HAS_AARCH64="Y"
+DEVICE_HAS_X86="N"
+DEVICE_HAS_X86_64="N"
+DISPLAY_WIDTH="1024"
+DISPLAY_HEIGHT="768"
+DISPLAY_ORIENTATION="0"
+DEVICE_REFRESH_RATE="60"
+ASPECT_X="4"
+ASPECT_Y="3"
+ANALOG_STICKS="2"
+ANALOG_TRIGGERS="N"
+DEVICE_TOUCH="N"
+DEVICE_HAS_RUMBLE="Y"
+DEVICE_CAPABILITIES="1024x768 1gb 4:3 aarch64 analog_0 analog_1 analog_2 hires power restore rumble vulkan"

@@ -11,7 +11,7 @@ Leyenda: ✅ verificado (código, repo o catálogo, 2026-12-06) · ⚠️ por ve
 ## 0. Resumen en 10 líneas
 
 1. **Base de código: el fork `thewierdnut/endless-mobile` (rama `android`, fijado a la release `64`)**, no upstream. Trae gamepad, cursor de mando, menú radial, zoom de UI por debajo del 100 % y texturas comprimidas ETC2 (`.ktx`). Upstream rechazó la integración de gamepad (PRs #7132 y #12016 cerrados sin fusionar).
-2. **Compilación:** Docker arm64 nativo en Colima (🔁 como 0rbe), pero con **imagen Ubuntu 20.04 + GCC ≥ 10**, no la `tg5040-toolchain` (GCC 8.3 no compila C++20, que Endless Sky exige).
+2. **Compilación:** Docker arm64 nativo en Colima (🔁 como 0rbe), pero con **imagen Ubuntu 20.04 + `g++-10`** (la Brick llega hasta GLIBCXX_3.4.28, medido en la Fase 0), no la `tg5040-toolchain` (GCC 8.3 no compila C++20, que Endless Sky exige).
 3. **Gráficos:** `ES_GLES=ON` (contexto GLES 3.0). Hay que parchear el CMake para enlazar `libGLESv2`/`libEGL` por SONAME en vez de GLVND (`libOpenGL`).
 4. **Dependencias de terceros enlazadas estáticamente** (png, jpeg, mad, flac, minizip, avif, uuid, openal-soft). Solo SDL2, GLES/EGL y libc/libstdc++ quedan dinámicas, como exige PortMaster.
 5. **Memoria (1 GB compartida CPU/GPU):** imágenes en ETC2 (4× menos VRAM que RGBA) + carga diferida de imágenes activada por defecto. Se mide en la Fase 3.
@@ -19,7 +19,7 @@ Leyenda: ✅ verificado (código, repo o catálogo, 2026-12-06) · ⚠️ por ve
 7. **Controles:** API GameController de SDL con el `SDL_GAMECONTROLLERCONFIG` de PortMaster, y gptokeyb2 solo para salir. Todo jugable con cruceta (hay dispositivos sin sticks).
 8. **Carpeta del port:** `endlesssky/`, binario `endlesssky.aarch64`, datos en `gamedata/`, partidas en `conf/` mediante `--config` (sin symlinks).
 9. **De 0rbe se reutiliza** la infraestructura: Colima/Docker, la estructura del `Makefile`, el script de lanzamiento, `port.json`, `gameinfo.xml`, `tools/port_zip.py`, las comprobaciones de empaquetado, la plantilla del hilo de testing y los datos del hardware.
-10. **Primer hito:** un sondeo por SSH (`probe/probe.sh`) que mide en la Brick Pro lo que hoy no sabemos (versión de libstdc++, GLES, límites de texturas, librerías presentes).
+10. **Fase 0 medida (2026-12-06):** libstdc++ hasta GCC 10, GLES 3.2, texturas de hasta 8192 px, ETC2 y ASTC disponibles, unos 750 MB libres y el A de SDL = A física. Resultados en la Fase 0.
 
 ---
 
@@ -68,7 +68,7 @@ Leyenda: ✅ verificado (código, repo o catálogo, 2026-12-06) · ⚠️ por ve
 ### 1.4 Hardware objetivo (de 0rbe, verificado en el dispositivo el 2026-11-15) 🔁
 
 - Brick Pro: Allwinner **A133P** (4× A53 @ 1,8 GHz), **PowerVR GE8300** (GLES 3.2), **1 GB** compartido CPU/GPU, 1024×768 @ 60 Hz, dos sticks (L3/R3), L1/L2/R1/R2, motor de vibración.
-- Firmware de stock (TinaLinux 4.9.191): **glibc 2.33** (`ld-2.33.so`), **SDL2 2.30.8** en `/usr/trimui/lib` (también SDL2_image/mixer/ttf). No se sabe qué versión de **libstdc++** trae ⚠️, ni si hay **OpenAL** ⚠️.
+- Firmware de stock (TinaLinux 4.9.191): **glibc 2.33** (`ld-2.33.so`), **SDL2 2.30.8** en `/usr/trimui/lib` (también SDL2_image/mixer/ttf). libstdc++ hasta **GLIBCXX_3.4.28** (GCC 10) y OpenAL Soft 1.20.1 en NXRedux ✅ (detalle en los resultados de la Fase 0).
 - Botones en crudo (NextUI `platform.h`): A=1 B=0 X=3 Y=2 L1=4 R1=5 SELECT=6 START=7 MENU=8 L3=9 R3=10 MENU_ALT=15; L2/R2 son los ejes 2/5; sticks en los ejes 0/1 y 3/4; cruceta = hat 0.
 
 ---
@@ -140,27 +140,36 @@ Cada fase termina en algo que se puede comprobar. Las casillas son las tareas; "
 
 Objetivo: medir en la Brick Pro lo que el plan da por supuesto, antes de elegir la toolchain.
 
-- [ ] **Sondeo por SSH** (`probe/probe.sh`, a partir de los comandos de diagnóstico de `src/pak/launch.sh` de 0rbe): `ssh root@<ip> 'sh -s' < probe/probe.sh > docs/logs/brick-probe.txt`. Con `-- --pm` carga además `control.txt` de PortMaster y ejecuta `get_controls`. El volcado incluye:
-  - `strings /usr/lib/libstdc++.so.6* /usr/trimui/lib/libstdc++.so.6* | grep GLIBCXX_3 | sort -V | tail -3` (¿hasta qué GCC se puede llegar?)
-  - `ls -la` de `libEGL*`, `libGLESv2*`, `libOpenGL*`, `libGLdispatch*`, `libopenal*`, `libpng*`, `libjpeg*`, `libmad*`, `libFLAC*`, `libminizip*`, `libz*`, `libuuid*`, `libasound*`, `libpulse*` en `/usr/lib`, `/lib` y `/usr/trimui/lib`
-  - `free -m`, `cat /proc/meminfo`, `cat /proc/swaps`, `zramctl` si existe; espacio libre en la SD
-- [ ] **Binario `glesinfo`** (C, SDL2 + GLES 3.0, compilado con la `tg5040-toolchain` de 0rbe tal cual, porque es C99): crear un contexto ES 3.0 e imprimir `GL_VERSION`, `GL_RENDERER`, `GL_SHADING_LANGUAGE_VERSION`, `GL_MAX_TEXTURE_SIZE`, `GL_MAX_ARRAY_TEXTURE_LAYERS`, `GL_NUM_COMPRESSED_TEXTURE_FORMATS` (¿está `0x9278` ETC2 RGBA?), las extensiones (`_swap_control_tear`) y el tamaño del framebuffer.
-- [ ] En el mismo log, las variables del entorno de PortMaster: `CFW_NAME`, `DEVICE_ARCH`, `DISPLAY_WIDTH/HEIGHT`, `$sdl_controllerconfig`, `$GPTOKEYB2` y el `LD_LIBRARY_PATH` que pone PortMaster.
+**Estado (2026-12-06):** medición en el dispositivo hecha; faltan el contacto y la prueba interactiva de botones.
+
+- [x] **Sondeo por SSH** (`probe/probe.sh`): `ssh root@<ip> 'cat > /tmp/es-probe.sh' < probe/probe.sh && ssh root@<ip> 'sh /tmp/es-probe.sh [--pm] </dev/null'` → `docs/logs/brick-probe.txt` y `docs/logs/brick-portmaster-env.txt`. Hay que pasar el script como fichero y no por stdin: en BusyBox, `grep -q` corre dentro del propio shell y le cierra stdout, y `control.txt` es bash.
+- [x] **`probe/glesinfo.c`** (C99, SDL2 + GLES 3.0, compilado con la `tg5040-toolchain` de 0rbe) → `docs/logs/brick-glesinfo.txt`. El binario se compila en `~/dev/endlesssky-port/bin/`: Colima solo comparte `$HOME`, no `/private/tmp`.
+- [ ] Prueba interactiva de botones: `./glesinfo 20` y pulsar cada botón, para confirmar el mapping en uso (ver los resultados).
 - [ ] **Contacto:** preguntar en el Discord de PortMaster (`#porting` / `#testing-n-dev`) si alguien lo está portando. Escribir a thewierdnut (issue o discussion en endless-mobile) para contarle el port y preguntar por los defaults de mando y por `texture_tool`. Avisar en el Discord de Endless Sky. *(Lo publica el usuario; yo preparo los textos.)*
-- [ ] Reverificar el catálogo: `./tools/verificar_catalogo.sh "endless sky"`.
+- [ ] Reverificar el catálogo justo antes de la Fase 1: `./tools/verificar_catalogo.sh "endless sky"` (✅ el 2026-12-06 no está).
 
-**Hecho cuando:** `docs/logs/2026-12-XX-brickpro-probe.txt` contiene las cifras anteriores, y se ha decidido la versión máxima de GCC (ver la tabla siguiente) y si `GL_MAX_TEXTURE_SIZE` ≥ 8000.
+#### Resultados en la Brick Pro (✅ medidos el 2026-12-06, firmware NXRedux v2.5.1, PortMaster 2026.11.17)
 
-| Resultado de la sonda | Decisión |
-|---|---|
-| libstdc++ ≥ `GLIBCXX_3.4.29` (GCC 11) | Ubuntu 20.04 + `g++-11` (PPA `ubuntu-toolchain-r/test` ⚠️) |
-| solo `GLIBCXX_3.4.28` (GCC 10) | Ubuntu 20.04 + `g++-10` (repos oficiales de focal); parchear lo que GCC 10 no compile |
-| < 3.4.28 | Plan B: bundlear `libstdc++.so.6` en `libs.aarch64` justificándolo en el PR (va contra AGENTS.md: consultar antes en Discord), o quitar a la Brick de stock de los objetivos |
-| `GL_MAX_TEXTURE_SIZE` < 8000 | Partir o reescalar los sprites que lo superen en el paso de assets (Fase 3) |
+| Qué | Resultado | Consecuencia |
+|---|---|---|
+| libstdc++ | `libstdc++.so.6.0.28`: **hasta `GLIBCXX_3.4.28`** (GCC 10), `CXXABI_1.3.12`. No hay 3.4.29. `libgcc_s` hasta `GCC_7.0.0` | **Decidido: Ubuntu 20.04 + `g++-10`.** GCC 11 o superior pediría `GLIBCXX_3.4.29` y no arrancaría aquí. Hay que parchear lo que GCC 10 no compile de C++20 |
+| glibc | 2.33 (`CFW_GLIBC=233`) | Ubuntu 20.04 (2.31) vale |
+| GPU | PowerVR Rogue GE8300, **OpenGL ES 3.2** (DDK 1.19), driver de vídeo SDL `mali` (propio de TrimUI), drawable 1024×768 | El contexto ES 3.0 de ES funciona |
+| `GL_MAX_TEXTURE_SIZE` | **8192**; `GL_MAX_ARRAY_TEXTURE_LAYERS` 2048; textura 2D-array de 42×8000 creada sin error | El sprite más alto (42×8000) entra; no hace falta partir sprites en la Brick ⚠️ (otros GPU de la lista pueden tener 4096) |
+| Texturas comprimidas | **ETC2 RGBA8 (`0x9278`) sí**; también ETC1, PVRTC y **ASTC** (`0x93b0`–`0x93dd`) | Los `.ktx` ETC2 de endless-mobile sirven. ASTC queda como opción (PortMaster trae `astcenc.aarch64`) |
+| VSync adaptativo | `SDL_GL_SetSwapInterval(-1)` falla | Usar VSync normal (1) |
+| Librerías GL | `libGLESv2.so.2` y `libEGL.so.1` en `/usr/lib` (no hay GLVND: ni `libOpenGL` ni `libGLdispatch`) | Confirma el parche CMake de la Fase 1 (enlazar `GLESv2`/`EGL` por SONAME) |
+| Otras librerías del sistema | OpenAL Soft 1.20.1, libmad 0, FLAC 8, **libpng 1.2.56** (antigua), libjpeg 9, zlib 1.2.8, libuuid 1, ALSA; no hay PulseAudio, minizip ni avif | Se mantiene enlazar **estáticamente** todas las dependencias (otros CFW no las traen y las versiones no coinciden). OpenAL usará el backend ALSA o SDL2 |
+| RAM | 998 MB totales; **~750–770 MB disponibles** con NextUI en reposo. Sin swap ni zram (`DEVICE_HAS_SWAP=N`). CMA 64 MB | Presupuesto del juego ≈ 650 MB (CPU + texturas). Fase 3 crítica |
+| CPU | 4× Cortex-A53 (`0xd03`), frecuencias de 408 MHz a 2,0 GHz; governor `schedutil`, **tope actual de 600 MHz–1,0 GHz** (lo cambia el firmware) | Fase 6: medir la frecuencia real mientras corre el port; puede ser el cuello de botella ⚠️ |
+| Mando | Se presenta como **"Xbox 360 Controller"** (VID `045e` PID `028e`, versión `0114`; GUID `0300a3845e0400008e02000014010000`). SDL lo reconoce como game controller con mapping propio de TrimUI: **`a:b1,b:b0,x:b3,y:b2`** → el **A de SDL es la A física (derecha)** | Bien para ES: "aceptar" = A física. Falta confirmarlo pulsando |
+| Entorno PortMaster | `CFW_NAME=TrimUI` (NXRedux se presenta así), `ESUDO` vacío (root), **`sdl_controllerconfig` vacío**; el mapping llega por `SDL_GAMECONTROLLERCONFIG_FILE=…/gamecontrollerdb.txt`; `GPTOKEYB2` con `LD_PRELOAD=libinterpose`; `get_controls` es solo `sleep 0.5`. `control.txt` dice `ANALOG_STICKS=0` y `DEVICE_NAME=TrimUI Smart Pro`, pero `device_info_*.env` dice `ANALOG_STICKS=2` y `TrimUI Brick Pro` | **No basarse en `ANALOG_STICKS`** para decidir controles. `export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"` aquí exporta vacío (inocuo) |
+| Rutas | PortMaster en `/mnt/SDCARD/Emus/shared/PortMaster`; scripts en `Roms/Ports (PORTS)/`, carpetas de los ports en `Roms/Ports (PORTS)/.ports/`; `directory=mnt/SDCARD/.ports_temp` (lo monta el firmware al lanzar). El `mod_TrimUI.txt` de NXRedux redefine `ln` para exFAT y pone `HOME=/mnt/SDCARD/.userdata/shared/PORTS-portmaster` | `GAMEDIR="/$directory/ports/endlesssky"` funciona. Las partidas con `--config "$GAMEDIR/conf"` no dependen de `HOME` |
+| Almacenamiento | SD exFAT de 57,8 GB (39 GB libres) | Sin problema de espacio. exFAT: nada de symlinks |
 
 ### Fase 1 — Entorno de build (1–2 días)
 
-- [ ] `docker/Dockerfile` (`arm64v8/ubuntu:20.04`, glibc 2.31): `build-essential`, `g++-1X` (según la Fase 0), `cmake` ≥ 3.21 (desde pip o Kitware), `ninja-build`, `git`, `pkg-config`, `nasm`, cabeceras de SDL2 (**compilar SDL2 2.0.x desde las fuentes solo para cabeceras e import lib**; en ejecución se usa el SDL2 del CFW), cabeceras de GLES/EGL (`libgles2-mesa-dev`, `libegl1-mesa-dev`: solo cabeceras y stubs de enlace).
+- [ ] `docker/Dockerfile` (`arm64v8/ubuntu:20.04`, glibc 2.31): `build-essential`, **`g++-10`** (decidido en la Fase 0: la Brick llega hasta `GLIBCXX_3.4.28`; además hay que verificar con `objdump -T` que el binario no pida nada por encima), `cmake` ≥ 3.21 (desde pip o Kitware), `ninja-build`, `git`, `pkg-config`, `nasm`, cabeceras de SDL2 (**compilar SDL2 2.0.x desde las fuentes solo para cabeceras e import lib**; en ejecución se usa el SDL2 del CFW), cabeceras de GLES/EGL (`libgles2-mesa-dev`, `libegl1-mesa-dev`: solo cabeceras y stubs de enlace).
 - [ ] Dependencias **estáticas** (`-fPIC`, `.a`): zlib, libpng, libjpeg-turbo, libmad, FLAC/FLAC++, minizip, libuuid, openal-soft (backends ALSA, PulseAudio y **SDL2** ⚠️; preferir el de SDL2 para usar el audio del CFW) y libavif (sin códecs, o quitarlo con un parche si no hay assets avif: ✅ hoy no hay ninguno). Dos opciones:
   - **A (recomendada):** vcpkg con un triplet `arm64-linux-portmaster` (`VCPKG_LIBRARY_LINKAGE static`, `VCPKG_CRT_LINKAGE dynamic`), reutilizando el `vcpkg.json` del repo con `ES_USE_VCPKG=ON`. Es el camino del CI oficial (`linux-gles-ci`).
   - **B:** compilar cada librería a mano en el Dockerfile (más control y menos tiempo de build).
@@ -241,6 +250,7 @@ Base: el `GamePad`/`GamepadCursor`/`RadialSelectionPanel` de endless-mobile, ali
 
 - [ ] Medir los FPS en la Brick Pro: sistema vacío, combate con más de 10 naves, nebulosas y muchos proyectiles.
 - [ ] Palancas, de menos a más invasiva: quitar el fondo animado del menú, reducir la densidad de estrellas/polvo, bajar la calidad de efectos (preferencias existentes), limitar el zoom de la vista, usar `--tq-threads` (hilos de la TaskQueue) según los núcleos.
+- [ ] Leer `scaling_max_freq` mientras corre el port: en reposo NXRedux limita la CPU a 600 MHz–1,0 GHz (de 2,0 GHz posibles). Ver si PortMaster o el firmware la suben, o si el port debe pedirlo (y cómo hacerlo sin ramas por CFW).
 - [ ] Objetivo: ≥ 50 FPS en vuelo normal y ≥ 30 FPS en combates grandes en la A133P. ES escala con la velocidad de la lógica: si va lento, el juego se ralentiza (no se salta frames).
 
 **Hecho cuando:** los FPS de los cuatro escenarios están en `docs/logs/` y se cumplen los objetivos o hay una decisión documentada.
@@ -331,7 +341,7 @@ Parche CMake GLES sin GLVND, teclado en pantalla para mando, zoom por resolució
 
 | Riesgo | Señal temprana | Plan B |
 |---|---|---|
-| libstdc++ del CFW demasiado vieja para C++20 | Fase 0: `GLIBCXX` < 3.4.28 | Bundlear `libstdc++.so.6` justificándolo (consultar en Discord); o excluir ese CFW |
+| libstdc++ del CFW demasiado vieja para C++20 | ✅ Brick: 3.4.28 → `g++-10`. Otros CFW (AmberELEC, dArkOS) pueden tener menos ⚠️ | Si algún CFW de la lista tiene < 3.4.28: consultar en Discord si se acepta bundlear `libstdc++.so.6` para él |
 | OOM con 1 GB | Fase 3: `MemAvailable` < 100 MB | Bajar los paisajes precargados, culling más agresivo, reducir la resolución de los sprites grandes en el paso de assets (½ en `land`/`scene`) |
 | Sprites > `GL_MAX_TEXTURE_SIZE` | Fase 0 | Partir o reescalar en `make assets` |
 | Rendimiento en la GE8300 o el A53 | Fase 6: < 30 FPS en combate | Bajar efectos y densidad; si no alcanza, documentarlo como limitación |

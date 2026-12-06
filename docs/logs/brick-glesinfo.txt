@@ -1,0 +1,28 @@
+current_mode 1024x768
+SDL 2.30.8
+SDL2: set EGL_OPENGL_ES3_BIT_KHR
+MALI_CreateWindow:0x371b9c70 done.
+video driver: mali, drawable 1024x768
+GL_VENDOR: Imagination Technologies
+GL_RENDERER: PowerVR Rogue GE8300
+GL_VERSION: OpenGL ES 3.2 build 1.19@6345021
+GL_SHADING_LANGUAGE_VERSION: OpenGL ES GLSL ES 3.20 build 1.19@6345021
+GL_MAX_TEXTURE_SIZE: 8192
+GL_MAX_ARRAY_TEXTURE_LAYERS: 2048
+GL_MAX_3D_TEXTURE_SIZE: 2048
+GL_MAX_RENDERBUFFER_SIZE: 8192
+GL_MAX_TEXTURE_IMAGE_UNITS: 16
+GL_MAX_VERTEX_ATTRIBS: 16
+GL_MAX_FRAGMENT_UNIFORM_VECTORS: 1024
+GL_MAX_VERTEX_UNIFORM_VECTORS: 1024
+GL_MAX_VARYING_VECTORS: 15
+compressed formats (51): 0x8c01 0x8c03 0x8c00 0x8c02 0x9137 0x9138 0x8a54 0x8a55 0x8a56 0x8a57 0x93f0 0x93f1 0x8d64 0x9274 0x9275 0x9278 0x9279 0x9276 0x9277 0x9271 0x9270 0x9273 0x9272 0x93b0 0x93b1 0x93b2 0x93b3 0x93b4 0x93b5 0x93b6 0x93b7 0x93b8 0x93b9 0x93ba 0x93bb 0x93bc 0x93bd 0x93d0 0x93d1 0x93d2 0x93d3 0x93d4 0x93d5 0x93d6 0x93d7 0x93d8 0x93d9 0x93da 0x93db 0x93dc 0x93dd
+ETC2 RGBA8 (0x9278): yes
+robustness GL_KHR_texture_compression_astc_ldr GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth24 GL_OES_depth_texture GL_OES_depth_texture_cube_map GL_OES_draw_buffers_indexed GL_OES_draw_elements_base_vertex GL_OES_EGL_image GL_OES_EGL_sync GL_OES_element_index_uint GL_OES_fragment_precision_high GL_OES_geometry_point_size GL_OES_geometry_shader GL_OES_get_program_binary GL_OES_gpu_shader5 GL_OES_mapbuffer GL_OES_packed_depth_stencil GL_OES_required_internalformat GL_OES_rgb8_rgba8 GL_OES_sample_shading GL_OES_sample_variables GL_OES_shader_image_atomic GL_OES_shader_io_blocks GL_OES_shader_multisample_interpolation GL_OES_standard_derivatives GL_OES_surfaceless_context GL_OES_tessellation_point_size GL_OES_tessellation_shader GL_OES_texture_3D GL_OES_texture_border_clamp GL_OES_texture_buffer GL_OES_texture_cube_map_array GL_OES_texture_float GL_OES_texture_half_float GL_OES_texture_npot GL_OES_texture_stencil8 GL_OES_texture_storage_multisample_2d_array GL_OES_vertex_array_object GL_OES_vertex_half_float
+2D array texture 42x8000x1 RGBA8: ok (0x0000)
+swap interval -1 (adaptive vsync): no
+SDL_GAMECONTROLLERCONFIG_FILE=/mnt/SDCARD/Emus/shared/PortMaster/gamecontrollerdb.txt -> 2 mappings
+SDL_GAMECONTROLLERCONFIG=(unset)
+joysticks: 1
+  [0] "Xbox 360 Controller" guid 0300a3845e0400008e02000014010000 vendor 045e product 028e version 0114 game controller: yes
+      mapping: 0300a3845e0400008e02000014010000,Xbox 360 Controller,a:b1,b:b0,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b3,y:b2,platform:Linux,
