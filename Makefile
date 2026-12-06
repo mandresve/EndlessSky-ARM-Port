@@ -17,6 +17,7 @@ JOBS    ?= 6
 
 UPSTREAM_REPO   := $(shell sed -n 's/^repo=//p' UPSTREAM)
 UPSTREAM_COMMIT := $(shell sed -n 's/^commit=//p' UPSTREAM)
+UPSTREAM_TAG    := $(shell sed -n 's/^release=//p' UPSTREAM)
 
 DOCKER = docker run --rm -v "$(WORK)":"$(WORK)" -v "$(CURDIR)":"$(CURDIR)" -w "$(WORK)" $(IMAGE)
 
@@ -40,6 +41,8 @@ src:
 	  git init -q "$(SRC)" && git -C "$(SRC)" remote add origin "$(UPSTREAM_REPO)"; \
 	fi
 	git -C "$(SRC)" fetch --depth 1 -q origin $(UPSTREAM_COMMIT)
+	@# The release tag gives the game its version string (CMake runs `git describe --tags`).
+	git -C "$(SRC)" fetch --depth 1 -q origin tag $(UPSTREAM_TAG)
 	git -C "$(SRC)" checkout -q -B portmaster $(UPSTREAM_COMMIT)
 	@if ls patches/*.patch >/dev/null 2>&1; then git -C "$(SRC)" am -q --3way "$(CURDIR)"/patches/*.patch; fi
 	git -C "$(SRC)" log --oneline -n 20 $(UPSTREAM_COMMIT)..portmaster

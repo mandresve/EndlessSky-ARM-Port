@@ -59,4 +59,7 @@ RUN curl -fsSL https://github.com/AOMediaCodec/libavif/archive/refs/tags/v${AVIF
 RUN cd /usr/lib/aarch64-linux-gnu \
     && rm -f libz.so libpng.so libpng16.so libjpeg.so libmad.so libFLAC.so libFLAC++.so libogg.so libminizip.so libuuid.so
 
+# The sources are mounted from the host with another owner; let git (`git describe` in CMake) read them.
+RUN git config --system --add safe.directory '*'
+
 WORKDIR /work

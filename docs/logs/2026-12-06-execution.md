@@ -45,3 +45,10 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - First `make build` stopped at configure: libavif 1.0.4 installs `libavif-config.cmake` only for shared or vcpkg
   builds. Fix in the Dockerfile: `-DVCPKG_TARGET_TRIPLET=arm64-linux` for libavif (it changes nothing else there).
   Image rebuilt; build restarted.
+- Second `make build` compiled 68 of 235 objects, then `GameWindow.cpp` failed: `SDL_HINT_VIDEODRIVER` exists only
+  since SDL 2.0.22. Patch 0002 guards it with `SDL_VERSION_ATLEAST(2, 0, 22)` (headless mode only; the `setenv`
+  above already covers Linux), keeping SDL 2.0.20 as the API baseline for older firmwares.
+- The version string was `0.11.4-` because the shallow clone had no tags and git in the container refused the
+  host-owned checkout. Fixes: `make src` also fetches the release tag (`release=` in UPSTREAM); the image sets
+  `safe.directory '*'`. Now `git describe --tags` = `64-2-g…`.
+- Third build runs with `ninja -k 0` to list every g++-10 error at once.

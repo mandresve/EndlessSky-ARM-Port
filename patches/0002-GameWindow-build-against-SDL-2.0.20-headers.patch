@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Sun, 6 Dec 2026 10:32:59 -0500
+Subject: [PATCH 2/2] GameWindow: build against SDL 2.0.20 headers
+
+SDL_HINT_VIDEODRIVER only exists since SDL 2.0.22. It is used in headless
+mode only, where setenv("SDL_VIDEODRIVER") above already does the job on
+Linux. Keeping 2.0.20 as the API baseline lets the binary run on firmwares
+with an older SDL2.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/GameWindow.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/source/GameWindow.cpp b/source/GameWindow.cpp
+index 88445ab..0845ef2 100644
+--- a/source/GameWindow.cpp
++++ b/source/GameWindow.cpp
+@@ -128,7 +128,7 @@ bool GameWindow::Init(bool headless)
+ #if defined(__linux__)
+ 		setenv("SDL_VIDEODRIVER", "dummy", true);
+ #endif
+-#ifndef __ANDROID__
++#if !defined(__ANDROID__) && SDL_VERSION_ATLEAST(2, 0, 22)
+ 		SDL_SetHint(SDL_HINT_VIDEODRIVER, "dummy");
+ #endif
+ 	}
