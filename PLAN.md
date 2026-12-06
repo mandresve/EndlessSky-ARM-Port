@@ -196,7 +196,7 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 
 ### Phase 2 — First start on the Brick Pro (1–3 days)
 
-- [ ] Assemble `endlesssky/` by hand with the binary and `gamedata/` = `data/`, `images/` (original PNGs for now), `sounds/`, `shaders/`, `credits.txt` and `keys.txt` from the endless-mobile tree.
+- [x] Assemble `endlesssky/` (`make stage`) with the binary and `gamedata/` = `data/`, `images/` (original PNGs for now), `sounds/`, `shaders/`, `credits.txt` and `keys.txt` from the endless-mobile tree.
 - [ ] Launch with a minimal `.sh` (🔁 `0RBE.sh`): `./endlesssky.aarch64 --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`.
 - [ ] Record in `docs/logs/`: load time, peak RSS (`/proc/<pid>/status` → `VmHWM`), `conf/errors.txt`, FPS ("Toggle performance info" command, F3 in `keys.txt`; map it to a temporary button).
 - [ ] Check the log for GLES shader errors. The GE8300 is strict about `precision`.

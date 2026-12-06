@@ -19,10 +19,11 @@ continue from what is in this repository alone. Read, in this order:
   `endlesssky.aarch64` that meets the NEEDED/GLIBC/GLIBCXX criteria (docs/BUILD.md, docs/logs/build-check-bin.txt).
   Two patches in `patches/`.
 - **Phase 2 (first start on the Brick Pro): next.** Steps, in order:
-  1. Assemble `~/dev/endlesssky-port/out/endlesssky/` by hand: the binary + `gamedata/` (`data/`, `images/`,
-     `sounds/`, `shaders/`, `credits.txt`, `keys.txt` from the endless-mobile tree) + a minimal launch `.sh`
-     (PLAN.md Phase 7 draft; nothing before the PortMaster header).
-  2. Ask the owner for the Brick's IP and password; copy it to `Roms/Ports (PORTS)/` + `.ports/endlesssky/`.
+  1. ~~Assemble the port folder~~ — **done**: `make stage` → `~/dev/endlesssky-port/out/endlesssky/` (405 MB:
+     `Endless Sky.sh` + `endlesssky/{endlesssky.aarch64, endlesssky.ini, gamedata/}`). Script and ini in `port/`.
+  2. Ask the owner for the Brick's IP and password (on 2026-12-06 it no longer answered at 192.168.1.10); copy
+     `Endless Sky.sh` to `Roms/Ports (PORTS)/` and the `endlesssky/` folder to `Roms/Ports (PORTS)/.ports/` with
+     `tar -C ~/dev/endlesssky-port/out/endlesssky -cf - endlesssky | ssh … 'tar -C "/mnt/SDCARD/Roms/Ports (PORTS)/.ports" -xf -'`.
   3. The owner launches it from Ports; read `log.txt` and `conf/errors.txt`; record load time, `VmHWM`, FPS and any
      GLES shader error in `docs/logs/`. Remove the test copy from the SD card afterwards unless the owner wants it.
 - Phases 3–8: not started.
