@@ -1,16 +1,23 @@
 #!/bin/sh
-# Run the aarch64 game binary headless (Xvfb + Mesa llvmpipe, image endlesssky-preview:jammy from docker/preview) and
-# take screenshots after a scripted sequence of key presses. Development only (PLAN.md Phase 5): PortMaster's
-# screenshots must be captured on a real device.
+# Run the aarch64 game binary headless (Xvfb + Mesa llvmpipe, image endlesssky-preview:jammy from docker/preview),
+# drive it with a virtual game controller only (tools/vpad.py, through the Colima VM's /dev/uinput) and take
+# screenshots. Development only (PLAN.md Phase 5): PortMaster's screenshots must be captured on a real device.
+#
+# Owner's rule (2026-12-08): no mouse and no keyboard in tests. The game must be fully playable with the pad.
 #
 #   tools/preview.sh [-s WxH] [-z ZOOM] [-c CONFDIR] NAME [STEP ...]
 #
-# A STEP is either `key:<xdotool key>` (e.g. key:p, key:Escape), `click:X,Y` (window pixels), `wheel:N` (scroll N notches
-# down, negative: up), `wait:SECONDS` or
-# `shot:NAME` (saves $WORK/preview/shots/NAME.png). The game starts with a fresh config unless -c names a config
-# directory under $WORK (kept between runs, so a saved pilot can be reused). -z sets the UI zoom (default: the game's).
+# STEPs:
+#   pad:BUTTON[:SECONDS]       press a button: a b x y lb rb back start ls rs up down left right (D-Pad)
+#   stick:AXIS:VALUE[:SECONDS] push a stick or trigger: lx ly rx ry (-1..1, ly/ry -1 = up), lt rt (0..1)
+#   wait:SECONDS
+#   shot:NAME                  saves $WORK/preview/shots/NAME.png
+#
+# The game starts with a fresh config unless -c names a config directory under $WORK (kept between runs, so a
+# saved pilot can be reused). -z sets the UI zoom (default: the game's).
 set -eu
 WORK=${WORK:-$HOME/dev/endlesssky-port}
+TOOLS=$(cd "$(dirname "$0")" && pwd)
 SIZE=1024x768
 ZOOM=
 CONF=
@@ -23,7 +30,7 @@ while getopts s:z:c: opt; do
 	esac
 done
 shift $((OPTIND - 1))
-[ $# -ge 1 ] || { sed -n '2,10p' "$0"; exit 2; }
+[ $# -ge 1 ] || { sed -n '2,17p' "$0"; exit 2; }
 NAME=$1; shift
 
 mkdir -p "$WORK/preview/shots"
@@ -41,11 +48,18 @@ fi
 W=${SIZE%x*}
 H=${SIZE#*x}
 STEPS=$*
-docker run --rm -v "$WORK":"$WORK" -e WORK="$WORK" -e W="$W" -e H="$H" -e CONF="$CONF" -e STEPS="$STEPS" \
-	-e NAME="$NAME" -e ES_ONSCREEN_KEYBOARD="${ES_ONSCREEN_KEYBOARD:-}" endlesssky-preview:jammy sh -c '
+# Containers only see $HOME through Colima; the repo may live elsewhere, so copy the pad emulator.
+cp "$TOOLS/vpad.py" "$WORK/preview/vpad.py"
+docker run --rm --privileged -v /dev/input:/dev/input --device /dev/uinput -v "$WORK":"$WORK" \
+	-e WORK="$WORK" -e W="$W" -e H="$H" -e CONF="$CONF" -e STEPS="$STEPS" -e NAME="$NAME" \
+	endlesssky-preview:jammy sh -c '
 	GAME="$WORK/out/endlesssky/endlesssky"
+	FIFO=/tmp/vpad.fifo
+	mkfifo "$FIFO"
+	python3 "$WORK/preview/vpad.py" "$FIFO" > "$WORK/preview/$NAME.vpad.log" 2>&1 &
+	sleep 1
 	Xvfb :1 -screen 0 "${W}x${H}x24" >/dev/null 2>&1 &
-	export DISPLAY=:1 SDL_VIDEO_X11_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1
+	export DISPLAY=:1 SDL_VIDEO_X11_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1 SDL_JOYSTICK_DISABLE_UDEV=1 SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1
 	sleep 1
 	"$GAME/endlesssky.aarch64" --resources "$GAME/gamedata" --config "$CONF" > "$WORK/preview/$NAME.log" 2>&1 &
 	PID=$!
@@ -54,15 +68,19 @@ docker run --rm -v "$WORK":"$WORK" -e WORK="$WORK" -e W="$W" -e H="$H" -e CONF="
 	[ -n "$WIN" ] || { echo "no window"; tail -20 "$WORK/preview/$NAME.log"; exit 1; }
 	xdotool windowmove "$WIN" 0 0 windowsize "$WIN" "$W" "$H" 2>/dev/null || true
 	sleep 2
+	exec 3>"$FIFO"
 	for step in $STEPS; do
 		case $step in
-			key:*) xdotool key --window "$WIN" "${step#key:}"; sleep 1 ;;
-			click:*) xy=${step#click:}; xdotool mousemove --window "$WIN" "${xy%,*}" "${xy#*,}" click 1; sleep 1 ;;
-			wheel:*) n=${step#wheel:}; b=5; [ "$n" -lt 0 ] && { b=4; n=$((-n)); }
-				xdotool mousemove --window "$WIN" $((W / 2)) $((H / 2)) click --repeat "$n" --delay 50 "$b"; sleep 1 ;;
+			pad:*) rest=${step#pad:}; b=${rest%%:*}; t=0.1; [ "$rest" != "$b" ] && t=${rest#*:}
+				echo "press $b $t" >&3; sleep 0.6 ;;
+			stick:*) rest=${step#stick:}; a=${rest%%:*}; rest=${rest#*:}; v=${rest%%:*}; t=0.3
+				[ "$rest" != "$v" ] && t=${rest#*:}
+				echo "axis $a $v $t" >&3; sleep 0.6 ;;
 			wait:*) sleep "${step#wait:}" ;;
-			shot:*) import -window root "$WORK/preview/shots/${step#shot:}.png"; echo "shot ${step#shot:}" ;;
+			shot:*) sleep 0.4; import -window root "$WORK/preview/shots/${step#shot:}.png"; echo "shot ${step#shot:}" ;;
+			*) echo "unknown step $step (mouse and keyboard steps are not allowed)"; exit 2 ;;
 		esac
 	done
+	echo quit >&3
 	kill $PID 2>/dev/null; wait $PID 2>/dev/null || true
 '

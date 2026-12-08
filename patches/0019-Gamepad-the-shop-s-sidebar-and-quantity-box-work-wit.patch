@@ -1,0 +1,229 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:35:23 -0500
+Subject: [PATCH 19/19] Gamepad: the shop's sidebar and quantity box work with
+ the D-Pad and A
+
+- UI: the D-Pad goes to the panel's own navigation before its flight
+  command reaches KeyDown (the shop accepted every key and swallowed it);
+  A on a zone under the cursor activates the zone for the same reason.
+- GamepadCursor: if nothing lies within 45 degrees, move to the closest
+  zone up to ~70 degrees off, so diagonal zones (the quantity box below
+  the Sell button) can be reached.
+- ShopPanel: the sidebar uses the D-Pad's direction when the stick is
+  centred; entering the sidebar snaps the cursor to the nearest button
+  (it fell on the "Quantity:" label, where A did nothing).
+- OnScreenKeyboard: keeps the cursor on its keys (TrapGamepadCursor).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/GamepadCursor.cpp    | 24 ++++++++++++++++++++++++
+ source/OnScreenKeyboard.cpp | 15 +++++++++++++++
+ source/OnScreenKeyboard.h   |  2 ++
+ source/Panel.h              |  3 +++
+ source/ShopPanel.cpp        | 32 +++++++++++++++++++++++++++++---
+ source/UI.cpp               | 24 ++++++++++++++++++++++--
+ 6 files changed, 95 insertions(+), 5 deletions(-)
+
+diff --git a/source/GamepadCursor.cpp b/source/GamepadCursor.cpp
+index 6baebae..ac9b825 100644
+--- a/source/GamepadCursor.cpp
++++ b/source/GamepadCursor.cpp
+@@ -153,6 +153,30 @@ int GamepadCursor::MoveDir(const Point& dir, const std::vector<Point>& options)
+ 		}
+ 	}
+ 
++	// Nothing within 45 degrees: take the closest option that still lies in
++	// that direction (up to about 70 degrees off), so that every zone can be
++	// reached with the D-Pad, e.g. a text box diagonally below a button.
++	if(best_idx >= options.size())
++	{
++		double bestScore = -1.;
++		for(size_t i = 0; i < options.size(); ++i)
++		{
++			const Point offset = options[i] - GamepadCursor::Position();
++			const double length = offset.Length();
++			if(length < 1.)
++				continue;
++			const double dot = direction.Dot(offset / length);
++			if(dot < .34)
++				continue;
++			const double score = length * (2. - dot);
++			if(bestScore < 0. || score < bestScore)
++			{
++				bestScore = score;
++				best_idx = i;
++			}
++		}
++	}
++
+ 	if(best_idx < options.size())
+ 	{
+ 		SetPosition(options[best_idx]);
+diff --git a/source/OnScreenKeyboard.cpp b/source/OnScreenKeyboard.cpp
+index 11ce9bd..8dd76c8 100644
+--- a/source/OnScreenKeyboard.cpp
++++ b/source/OnScreenKeyboard.cpp
+@@ -20,6 +20,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "text/Font.h"
+ #include "text/FontSet.h"
+ #include "GameData.h"
++#include "GamepadCursor.h"
+ #include "Point.h"
+ #include "Rectangle.h"
+ #include "Screen.h"
+@@ -163,6 +164,20 @@ void OnScreenKeyboard::Draw()
+ 
+ 
+ 
++// The left stick and the D-Pad move between the keys only: the panel below
++// (a shop with its own navigation) must not take the cursor away.
++bool OnScreenKeyboard::ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive)
++{
++	if(axis != SDL_CONTROLLER_AXIS_LEFTX && axis != SDL_CONTROLLER_AXIS_LEFTY)
++		return false;
++	const double sign = positive ? 1. : -1.;
++	GamepadCursor::MoveDir(axis == SDL_CONTROLLER_AXIS_LEFTX ? Point(sign, 0.) : Point(0., sign),
++		GetUI().ZonePositions());
++	return true;
++}
++
++
++
+ bool OnScreenKeyboard::ControllerButtonDown(SDL_GameControllerButton button)
+ {
+ 	if(button == SDL_CONTROLLER_BUTTON_B)
+diff --git a/source/OnScreenKeyboard.h b/source/OnScreenKeyboard.h
+index 46ad56c..e60ef3d 100644
+--- a/source/OnScreenKeyboard.h
++++ b/source/OnScreenKeyboard.h
+@@ -33,6 +33,7 @@ class UI;
+ // B = backspace, Y = space, X = shift, Start = enter.
+ class OnScreenKeyboard : public Panel {
+ public:
++	bool TrapGamepadCursor() const override { return true; }
+ 	// Start text input and, if a game controller is connected, show the
+ 	// keyboard on the given UI. Call this where Android would pop up its IME.
+ 	static void Show(UI &ui);
+@@ -46,6 +47,7 @@ public:
+ 
+ protected:
+ 	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
++	virtual bool ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive) override;
+ 
+ 
+ private:
+diff --git a/source/Panel.h b/source/Panel.h
+index bf62f91..0b92b62 100644
+--- a/source/Panel.h
++++ b/source/Panel.h
+@@ -73,6 +73,9 @@ public:
+ 	// Return true if, when this panel is on the stack, no events should be
+ 	// passed to any panel under it. By default, all panels do this.
+ 	bool TrapAllEvents() const noexcept;
++	// The gamepad cursor stays on this panel's zones (an on-screen keyboard
++	// that lets events through but must keep the cursor).
++	virtual bool TrapGamepadCursor() const { return false; }
+ 	// Check if this panel can be "interrupted" to return to the main menu.
+ 	bool IsInterruptible() const noexcept;
+ 
+diff --git a/source/ShopPanel.cpp b/source/ShopPanel.cpp
+index 563a838..ac13a6f 100644
+--- a/source/ShopPanel.cpp
++++ b/source/ShopPanel.cpp
+@@ -574,7 +574,13 @@ bool ShopPanel::ControllerTriggerPressed(SDL_GameControllerAxis axis, bool posit
+ 					options.push_back(z.Center());
+ 			}
+ 			Point oldPos = GamepadCursor::Position();
+-			GamepadCursor::MoveDir(GamePad::LeftStick(), options);
++			// The D-Pad arrives here as well (with the stick centred): use the
++			// direction of the event when the stick isn't pushed.
++			Point dir = GamePad::LeftStick();
++			if(!dir)
++				dir = (axis == SDL_CONTROLLER_AXIS_LEFTX) ? Point(positive ? 1. : -1., 0.)
++					: Point(0., positive ? 1. : -1.);
++			GamepadCursor::MoveDir(dir, options);
+ 
+ 			if(isDraggingShip)
+ 			{
+@@ -630,7 +636,17 @@ bool ShopPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ 			// switch to the sidebar, and highlight the buy button
+ 			// TODO: need a better way to find this.
+ 			const Point buyCenter = Screen::BottomRight() - Point(210, 25);
+-			GamepadCursor::SetPosition(buyCenter);
++			// Snap to the nearest selectable zone (the Buy button): the guess
++			// above falls on the "Quantity:" label, where A did nothing.
++			Point target = buyCenter;
++			double best = -1.;
++			for(const Point &zone : GetUI().ZonePositions())
++				if(zone.X() > Screen::Right() - SIDEBAR_WIDTH && (best < 0. || zone.DistanceSquared(buyCenter) < best))
++				{
++					best = zone.DistanceSquared(buyCenter);
++					target = zone;
++				}
++			GamepadCursor::SetPosition(target);
+ 			return true;
+ 		}
+ 	}
+@@ -645,8 +661,18 @@ bool ShopPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ 
+ 		if(button == SDL_CONTROLLER_BUTTON_A)
+ 		{
+-			// Act like a short click
++			// The cursor is on a regular zone (a button, the quantity box):
++			// let the UI activate it.
+ 			const Point& p = GamepadCursor::Position();
++			bool onShipZone = false;
++			for(const auto &zone : shipZones)
++				if(zone.Center().X() == p.X() && zone.Center().Y() == p.Y())
++					onShipZone = true;
++			if(!onShipZone)
++				for(const Point &zone : GetUI().ZonePositions())
++					if(zone.X() == p.X() && zone.Y() == p.Y())
++						return false;
++			// Act like a short click
+ 			bool ret = Click(p.X(), p.Y(), MouseButton::LEFT, 1);
+ 			Release(p.X(), p.Y(), MouseButton::LEFT);
+ 			return ret;
+diff --git a/source/UI.cpp b/source/UI.cpp
+index 72fae95..dfbe38e 100644
+--- a/source/UI.cpp
++++ b/source/UI.cpp
+@@ -211,7 +211,27 @@ bool UI::Handle(const SDL_Event &event)
+ 		}
+ 		else if(event.type == SDL_CONTROLLERBUTTONDOWN)
+ 		{
+-			handled = (*it)->ControllerButtonDown(static_cast<SDL_GameControllerButton>(event.cbutton.button));
++			const auto button = static_cast<SDL_GameControllerButton>(event.cbutton.button);
++			handled = (*it)->ControllerButtonDown(button);
++			// The D-Pad drives the panel's own list navigation (the left stick's)
++			// before its flight command can reach KeyDown: some panels (shops)
++			// accept every key and would swallow it.
++			if(!handled && button >= SDL_CONTROLLER_BUTTON_DPAD_UP && button <= SDL_CONTROLLER_BUTTON_DPAD_RIGHT)
++			{
++				const bool horizontal = button == SDL_CONTROLLER_BUTTON_DPAD_LEFT || button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT;
++				handled = (*it)->ControllerTriggerPressed(horizontal ? SDL_CONTROLLER_AXIS_LEFTX : SDL_CONTROLLER_AXIS_LEFTY,
++					button == SDL_CONTROLLER_BUTTON_DPAD_DOWN || button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
++			}
++			// A on a zone under the gamepad cursor activates the zone (below),
++			// even if this panel's KeyDown would accept every key.
++			bool onZone = false;
++			if(!handled && button == SDL_CONTROLLER_BUTTON_A && GamepadCursor::Enabled())
++				for(const Panel::Zone *zone : GetZones())
++					if(zone->Center().X() == GamepadCursor::Position().X()
++							&& zone->Center().Y() == GamepadCursor::Position().Y())
++						onZone = true;
++			if(onZone)
++				break;
+ 			if(!handled)
+ 			{
+ 				Command command = Command::FromButton(event.cbutton.button);
+@@ -747,7 +767,7 @@ std::vector<Panel::Zone*> UI::GetZones() const
+ 		addZones(**it);
+ 
+ 		// Don't consider anything beneath a modal panel
+-		if((*it)->TrapAllEvents())
++		if((*it)->TrapAllEvents() || (*it)->TrapGamepadCursor())
+ 			break;
+ 	}
+ 	return zones;

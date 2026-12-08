@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:09:19 -0500
+Subject: [PATCH 17/19] UI: the gamepad cursor also reaches child panels' zones
+
+Zones of child panels (the shop's quantity box, text fields, dropdowns)
+were only reachable with the mouse: UI::GetZones() collected the stack's
+panels only. It now includes their children (drawn on top first), and
+DrawAll() clears the children's zones every frame like their parents'.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/UI.cpp | 25 +++++++++++++++++++++++--
+ 1 file changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/source/UI.cpp b/source/UI.cpp
+index 7a7e805..bfc03b7 100644
+--- a/source/UI.cpp
++++ b/source/UI.cpp
+@@ -35,6 +35,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ 
+ #include <SDL2/SDL_log.h>
+ #include <algorithm>
++#include <functional>
+ 
+ using namespace std;
+ 
+@@ -277,6 +278,18 @@ void UI::DrawAll()
+ 	// course of drawing the screen.
+ 	for(const shared_ptr<Panel> &it : stack)
+ 		it->ClearZones();
++	// Child panels (text fields, dropdowns) add zones as well; clear theirs too,
++	// since the gamepad cursor now considers them (see GetZones()).
++	std::function<void(Panel &)> clearChildren = [&clearChildren](Panel &panel)
++	{
++		for(const shared_ptr<Panel> &child : panel.children)
++		{
++			child->zones.clear();
++			clearChildren(*child);
++		}
++	};
++	for(const shared_ptr<Panel> &it : stack)
++		clearChildren(*it);
+ 
+ 	// Find the topmost full-screen panel. Nothing below that needs to be drawn.
+ 	vector<shared_ptr<Panel>>::const_iterator it = stack.end();
+@@ -708,8 +721,16 @@ std::vector<Panel::Zone*> UI::GetZones() const
+ 		if(count(toPop.begin(), toPop.end(), it->get()))
+ 			continue;
+ 
+-		for(Panel::Zone& zone: (*it)->zones)
+-			zones.push_back(&zone);
++		// Include the zones of child panels (e.g. the shop's quantity box),
++		// which are drawn on top of their parent.
++		std::function<void(Panel &)> addZones = [&zones, &addZones](Panel &panel)
++		{
++			for(auto child = panel.children.rbegin(); child != panel.children.rend(); ++child)
++				addZones(**child);
++			for(Panel::Zone &zone : panel.zones)
++				zones.push_back(&zone);
++		};
++		addZones(**it);
+ 
+ 		// Don't consider anything beneath a modal panel
+ 		if((*it)->TrapAllEvents())

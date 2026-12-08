@@ -183,3 +183,14 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - "Lazy texts" idea measured: 1.62 M words in data/, ~740 000 of them prose (backquoted lines); 2 347 missions,
   1 881 conversations. Deferred, reasons in PLAN.md.
 - Deployed md5 bde0d800…; the game was running, `conf/keys.txt` deleted (to delete again after the owner quits).
+- Owner (2026-12-08): Start/Select and Info in the radial OK; the outfitter's Quantity box can't be selected.
+  Cause: 0015 was tested with the mouse. Owner's rule: no mouse in tests, every screen must work with the pad.
+- `tools/vpad.py`: a virtual Xbox 360 pad (python3-evdev, uinput in the Colima VM; container run with
+  `--privileged --device /dev/uinput`; SDL needs `SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS=1` because Xvfb has no
+  window manager to focus the window). `tools/preview.sh` now accepts only pad steps.
+- Pad-only audit, fixes: 0017 child-panel zones in `UI::GetZones`; 0018 the D-Pad drives the panels' own
+  left-stick navigation (the job board list ignored it); 0019 the shop swallowed the D-Pad and A in `KeyDown`
+  (accepts every key), the sidebar read the real stick (zero for the D-Pad), the cursor started on the
+  "Quantity:" label, and zones off the 45-degree cone (the box below Sell) were unreachable; the on-screen
+  keyboard now keeps the cursor on its keys. Previewed pad-only: accept a job; outfitter select → Quantity →
+  type → Start. Deployed md5 43700b88….

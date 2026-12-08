@@ -1,0 +1,59 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:19:48 -0500
+Subject: [PATCH 18/19] Gamepad: the D-Pad drives the panels' own list
+ navigation
+
+Panels with their own left-stick navigation (the job board's mission
+lists, shops, the map) now get the D-Pad as that stick first; the
+mission panel no longer swallows the D-Pad while a list has focus.
+Before, the job board's missions could only be picked with the stick
+or the mouse.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/MissionPanel.cpp |  5 +++++
+ source/UI.cpp           | 14 ++++++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/source/MissionPanel.cpp b/source/MissionPanel.cpp
+index 8d758ef..628060c 100644
+--- a/source/MissionPanel.cpp
++++ b/source/MissionPanel.cpp
+@@ -800,6 +800,11 @@ bool MissionPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ {
+ 	if(controllerFocus == FOCUS_DETAIL)
+ 	{
++		// The D-Pad moves through the lists like the left stick.
++		if(button == SDL_CONTROLLER_BUTTON_DPAD_UP || button == SDL_CONTROLLER_BUTTON_DPAD_DOWN)
++			return ControllerTriggerPressed(SDL_CONTROLLER_AXIS_LEFTY, button == SDL_CONTROLLER_BUTTON_DPAD_DOWN);
++		if(button == SDL_CONTROLLER_BUTTON_DPAD_LEFT || button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT)
++			return ControllerTriggerPressed(SDL_CONTROLLER_AXIS_LEFTX, button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
+ 		if(button == SDL_CONTROLLER_BUTTON_A)
+ 		{
+ 			// Switch to the buttons, defaulting to the Accept button.
+diff --git a/source/UI.cpp b/source/UI.cpp
+index bfc03b7..72fae95 100644
+--- a/source/UI.cpp
++++ b/source/UI.cpp
+@@ -680,6 +680,20 @@ bool UI::DefaultControllerButtonDown(SDL_GameControllerButton button)
+ 		dpad = Point(1., 0.);
+ 	if(dpad)
+ 	{
++		// Panels with their own left-stick navigation (mission lists, shops,
++		// the map) get the D-Pad as that stick first.
++		SDL_GameControllerAxis axis = dpad.X() ? SDL_CONTROLLER_AXIS_LEFTX : SDL_CONTROLLER_AXIS_LEFTY;
++		bool positive = dpad.X() > 0. || dpad.Y() > 0.;
++		for(auto it = stack.rbegin(); it != stack.rend(); ++it)
++		{
++			if(count(toPop.begin(), toPop.end(), it->get()))
++				continue;
++			if((*it)->ControllerTriggerPressed(axis, positive))
++				return true;
++			if((*it)->TrapAllEvents())
++				break;
++		}
++
+ 		std::vector<Point> options;
+ 		for(const Panel::Zone *zone : GetZones())
+ 			options.push_back(zone->Center());

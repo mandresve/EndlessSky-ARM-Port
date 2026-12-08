@@ -82,7 +82,15 @@ continue from what is in this repository alone. Read, in this order:
   Owner's idea "lazy texts" (a plugin that shortens the game's text): ~740 000 words of prose in 2 347 missions
   and 1 881 conversations; a data plugin can only replace whole missions, so it would fork the game's logic and
   break with every upstream update. Recommended against for now (PLAN.md → Decisions). Not yet verified on the
-  device: 0015, 0016.
+  device: 0015, 0016. **Owner verified:** Start = game menu, Select = map, Info in the L1 radial. The quantity box
+  wasn't reachable with the pad (0015 had only been tried with the mouse in the preview) → **new rule 10: no
+  mouse or keyboard in tests**. `tools/vpad.py` (virtual Xbox 360 pad through the Colima VM's `/dev/uinput`) now
+  drives `tools/preview.sh` (steps `pad:`, `stick:`; mouse/key steps removed). Pad-only audit found and fixed:
+  `0017` (cursor reaches child panels' zones), `0018` (D-Pad moves through the job board's mission lists),
+  `0019` (shop: D-Pad in the sidebar, A on zones, diagonal moves, cursor snaps to Buy; the keyboard keeps the
+  cursor). Previewed pad-only: job board → accept a mission; outfitter → select an outfit → Quantity → type →
+  Start. Deployed md5 43700b88…, not yet verified on the device. Still to audit pad-only: player/ship info,
+  boarding, logbook, hiring, bank, trading, map detail, spaceport, conversation choices, B as "back" in menus.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).
@@ -119,6 +127,10 @@ Nothing that matters may live only in the chat or in Claude's local memory.
    decision, 2026-12-08: too many actions for less; L3/R3 and Guide stay optional); every screen shape (4:3, 16:9, 1:1, 3:2) is
    considered; every device result goes into README.md → *Tested platforms* (only what actually ran) and its log
    into `docs/logs/` (`docs/logs/testers/` for testers). Re-check every fix on the Brick Pro.
+
+10. **No mouse or keyboard in tests** (owner, 2026-12-08). Everything must work with the handheld's pad alone;
+    preview tests use only `tools/vpad.py` (`tools/preview.sh` steps `pad:` / `stick:`). Any screen that needs
+    the mouse is a bug to fix.
 
 ## Environment from scratch (Apple Silicon Mac)
 
