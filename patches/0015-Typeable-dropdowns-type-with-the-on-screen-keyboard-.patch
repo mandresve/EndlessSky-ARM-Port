@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: mandresve <18217976+mandresve@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 11:00:49 -0500
-Subject: [PATCH 15/30] Typeable dropdowns: type with the on-screen keyboard;
+Subject: [PATCH 15/31] Typeable dropdowns: type with the on-screen keyboard;
  Enter leaves the field
 
 - Edit::OnFocus shows the on-screen keyboard (gamepad in use).

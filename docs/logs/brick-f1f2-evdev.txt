@@ -1,0 +1,36 @@
+# F1 / F2 on the TrimUI Brick Pro (NXRedux 2.5.1), 2026-12-08
+# Raw evdev capture of /dev/input/event3 ("TRIMUI Player1") and event0 ("sunxi-keyboard") while the owner
+# pressed F1 x3 then F2 x3 (plus a few A/B presses). Columns: type code value (EV_KEY only).
+# KEY bitmap of event3 (from /proc/bus/input/devices): KEY=7cdb000000000000 0 100000000000 c000000000000 1800000000000000
+#   -> BTN_A B X Y TL TR SELECT START MODE THUMBL THUMBR (raw b0..b10), KEY_F1 (b11), KEY_F2 (b12),
+#      KEY_VOLUMEDOWN (b13), KEY_VOLUMEUP (b14), KEY_HOMEPAGE (b15, Menu)
+== event3
+1 305 1   # BTN_B (A on the pad label)
+1 305 0
+1 59 1    # KEY_F1
+1 59 0
+1 59 1
+1 59 0
+1 59 1
+1 59 0
+1 60 1    # KEY_F2
+1 60 0
+1 60 1
+1 60 0
+1 60 1
+1 60 0
+1 305 1
+1 305 0
+1 305 1
+1 305 0
+1 304 1   # BTN_A
+1 304 0
+1 304 1
+1 304 0
+1 304 1
+1 304 0
+== event0
+(nothing)
+# Conclusion: F2 is KEY_F2 on the pad device = raw button 12, as "controller extras.txt" says. The game's log showed
+# the mapping "...paddle1:b11,paddle2:b12crc:84a3": the added fields had no closing comma, so SDL's crc field ran
+# into paddle2 and the game dropped it -> fixed by patches/0031.

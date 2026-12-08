@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 15:09:18 -0500
+Subject: [PATCH 31/31] Controller extras: end the added mapping fields with a
+ comma
+
+SDL appends its own fields (crc:...) to the mapping it returns; without the comma the last extra field
+(paddle2:b12) ran into it and was dropped from the game's button list, so F2 couldn't be bound.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/GamePad.cpp | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/source/GamePad.cpp b/source/GamePad.cpp
+index ec189e6..c7fc4e6 100644
+--- a/source/GamePad.cpp
++++ b/source/GamePad.cpp
+@@ -144,6 +144,9 @@ namespace {
+ 			if(mapping.back() != ',')
+ 				mapping += ',';
+ 			mapping += fields;
++			// End with a comma: SDL appends its own fields (crc:…) after the mapping it returns.
++			if(mapping.back() != ',')
++				mapping += ',';
+ 			if(SDL_GameControllerAddMapping(mapping.c_str()) >= 0)
+ 				SDL_Log("Controller extras for %s: %s", guid, fields.c_str());
+ 			return;

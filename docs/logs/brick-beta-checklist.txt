@@ -1,0 +1,23 @@
+# Beta checklist (docs/TESTING.md §7) on the TrimUI Brick Pro, NXRedux 2.5.1, PortMaster 2026.11.17, 2026-12-08
+
+## Owner's run (zip with binary md5 58b965ba..., patches up to 0030)
+Everything on the checklist works, except:
+- Fleet orders (L1 radial > Fleet, sub-menu with A): not tried (needs escorts).
+- F1 can be assigned; F2 was not recognised -> patch 0031 (see brick-f1f2-evdev.txt).
+- Memory and screenshot: not run by the owner (done below).
+Audio fine. No freezes or slowdowns seen.
+
+## Re-install with patch 0031 (binary md5 299ce0a7ec622e6005e2e91ba1cbfe1a)
+The old test copy (conf/ backed up to ~/dev/endlesssky-port/backup/brick-conf-2026-12-08b/ on the Mac) was
+deleted; the staged package (Endless Sky.sh + endlesssky/, 3892 files, 699 MB) was copied into Ports by hand at
+the owner's request; no conf/ (first start).
+- Owner: F2 can now be assigned in Preferences > Controls.
+- Screenshot in flight via `kill -USR1` -> conf/screenshot-1.bmp (1024x768x32), scaled to 640x480 and quantised
+  to 256 colours with Pillow: port/screenshot.png, 61 364 bytes. BMP deleted from the device.
+
+## Memory, one reading in flight (15:23:48, a few minutes after a fresh start, system Rutilicus)
+VmHWM:	  427756 kB
+VmRSS:	  417044 kB
+MemTotal:         998316 kB
+MemFree:           23420 kB
+MemAvailable:      70736 kB

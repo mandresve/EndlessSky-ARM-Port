@@ -140,6 +140,14 @@ continue from what is in this repository alone. Read, in this order:
   `patches/0030`: left stick = map, D-Pad = mission lists, A acts on the last one used (system → its first
   mission; mission → accept / abort), cursor shown on Accept/Abort; previewed pad-only (accept, B). Deployed;
   not yet verified on the device.
+- **Beta checklist passed on the Brick (2026-12-08,** `docs/logs/brick-beta-checklist.txt`): everything works but
+  *Fleet orders* (not tried, needs escorts). F2 wasn't recognised: the extra mapping fields lacked a closing comma
+  and SDL's `crc:` ran into `paddle2` → `patches/0031`, **verified** (F2 assignable). Test copy deleted (conf
+  backed up in `~/dev/endlesssky-port/backup/brick-conf-2026-12-08b/`) and the fresh package copied into Ports by
+  hand (binary md5 299ce0a7…; the owner prefers manual installs over autoinstall). `port/screenshot.png` captured
+  on the device in flight (61 KB). Memory in flight: RSS 417 MB, `MemAvailable` 71 MB. **Remaining before the
+  Discord thread:** a place to host the zip (GitHub release? ask the owner — outward-facing). Remember:
+  `make port` doesn't re-stage — after `make build` run `make stage port`.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

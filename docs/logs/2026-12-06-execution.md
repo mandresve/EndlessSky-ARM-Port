@@ -224,3 +224,11 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   `make port`, zip 96 MB. Docs rewritten for the beta; beta checklist in docs/TESTING.md §7.
 - Owner: job board hard to use with the stick (map vs Accept vs list). Patch 0030: stick = map, D-Pad = lists,
   A on the last one used. Previewed with the virtual pad; deployed.
+- 2026-12-08, beta checklist on the Brick (docs/logs/brick-beta-checklist.txt). Owner: everything works except
+  Fleet orders (not tried) and F2 (not recognised). Evdev capture on the pad device: F2 sends KEY_F2 = raw
+  button 12, as assumed. The log showed the mapping ending in `paddle2:b12crc:84a3`: the extra fields had no
+  closing comma and SDL appends `crc:` to the mapping it returns, so the game's own parse dropped paddle2 →
+  patch 0031. Lesson: `make port` doesn't re-stage; after `make build` run `make stage port`. Test copy deleted
+  (conf backed up on the Mac), fresh package copied by hand (owner preferred that over autoinstall); F2 verified
+  by the owner. Screenshot captured on the device in flight (USR1), 640×480, 61 KB → port/screenshot.png. One
+  memory reading in flight: RSS 417 MB, MemAvailable 71 MB (above the beta's 50 MB, below Phase 3's 100 MB).

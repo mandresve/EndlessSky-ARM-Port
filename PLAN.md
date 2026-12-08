@@ -389,7 +389,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 - [x] Files > 90 MB: check `gamedata/` (none; `make port` checks it). The `.ktx` files are separate files (none over 90 MB ⚠️), so `build_data.py` shouldn't be needed.
 - [x] `make port` (🔁, 2026-12-08; `shellcheck` and image-size checks still to add): assembles `out/endlesssky/`, validates (CRLF, JSON, **the first non-empty line after the shebang starts with `XDG_DATA_HOME=`**, `shellcheck -S error`, `find -type l`, image sizes, files > 90 MB, `readelf` NEEDED) and writes `out/endlesssky.zip` with `tools/port_zip.py`.
 - [ ] Run the official checks on a PortMaster-New clone (🔁 as in 0rbe): `python3 tools/build_release.py --do-check` and `--quick-build endlesssky`, and `build_gameinfo.py`.
-- [ ] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB (`pngquant`).
+- [x] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB (`pngquant`). Done 2026-12-08: in flight, 61 KB.
 
 **Done when:** `build_release.py --do-check` is clean, and the zip installed through `autoinstall` on the Brick Pro starts, saves and quits with Select+Start.
 
