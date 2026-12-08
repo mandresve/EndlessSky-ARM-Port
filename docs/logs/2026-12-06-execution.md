@@ -292,3 +292,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   lists are now copied word for word from PortsMaster/PortMaster-New's .github/PULL_REQUEST_TEMPLATE.md (read
   2026-12-08), ticked only for "Higher resolutions" (the Brick Pro, 1024x768). The Discord first-post draft's
   checkboxes follow the same list.
+- Owner: add what was tested on their console to the PR lists as extra items: NXRedux (TrimUI Brick Pro) under
+  CFW Tests, 1024x768 under Resolution Tests, both ticked.
