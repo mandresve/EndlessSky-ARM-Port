@@ -84,6 +84,9 @@ Nothing that matters may live only in the chat or in Claude's local memory.
     preview tests use only `tools/vpad.py` (`tools/preview.sh` steps `pad:` / `stick:`). Any screen that needs
     the mouse is a bug to fix.
 
+11. **`docs/TEST-MATRIX.md` holds marks only** (owner, 2026-12-08): no footnotes, notes or explanatory text under
+    or inside its tables. Details go in the tester logs (`docs/logs/testers/`), README, PLAN.md or this file.
+
 ## Environment from scratch (Apple Silicon Mac)
 
 ```sh
