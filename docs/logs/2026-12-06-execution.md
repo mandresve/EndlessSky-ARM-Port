@@ -301,3 +301,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   list; README row and tester log updated.
 - RP5 tester: "it worked well i can read it saved" → row 1-5 ✅, 6 partly (sound not mentioned); no more
   questions for them.
+- Owner: the screen-size table is for any source (preview, the Brick, testers), ticked as sizes get tested →
+  "3. Screen sizes", no preview/device labels, columns from smallest to largest.

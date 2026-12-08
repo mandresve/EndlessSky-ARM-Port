@@ -62,21 +62,21 @@ your screen, GPU, memory and controller, so we can usually tell what happened fr
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
 | Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | ⬜ | tester, Discord thread, 2026-12-08: "it worked well i can read it saved" (sound not mentioned) |
 
-## 3. Screen sizes (preview on the Mac)
+## 3. Screen sizes
 
-| Panel | 640×480 (80 %) | 720×720 (90 %) | 1024×768 (120 %) | 1280×720 (120 %) | 1920×1080 | 480×320 |
+| Panel | 480×320 | 640×480 (80 %) | 720×720 (90 %) | 1024×768 (120 %) | 1280×720 (120 %) | 1920×1080 |
 |---|---|---|---|---|---|---|
-| Main menu | ✅ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
-| Planet | ⚠️ ¹ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
-| Job Board | ✅ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
-| Outfitter | ✅ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
-| Shipyard, Trading, Bank, Hire Crew, Spaceport | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
-| Map | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
-| Player info | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
-| Conversation | ⬜ | ⬜ | ⚠️ device ² | ⬜ | ⬜ | ⬜ |
-| Preferences (Controls) | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
-| On-screen keyboard | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
-| Flight HUD | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
+| Main menu | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| Planet | ⬜ | ⚠️ ¹ | ✅ | ✅ | ✅ | ⬜ |
+| Job Board | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| Outfitter | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ |
+| Shipyard, Trading, Bank, Hire Crew, Spaceport | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| Map | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| Player info | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| Conversation | ⬜ | ⬜ | ⬜ | ⚠️ ² | ⬜ | ⬜ |
+| Preferences (Controls) | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| On-screen keyboard | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| Flight HUD | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
 
 1. The HUD's "no target" label shows under the planet's Bank button.
 2. The panel sits left of centre and its name labels overlap the fields.
