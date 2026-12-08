@@ -139,7 +139,7 @@ carry no time estimates.
 
 Process and details: [`docs/TESTING.md`](docs/TESTING.md). The README's **Tested platforms** table is the public
 record of what has actually run; it is updated with every device result (ours or a tester's), and nothing untested
-is ever listed as working.
+is ever listed as working. What is still left to test: [`docs/TEST-MATRIX.md`](docs/TEST-MATRIX.md).
 
 - [x] **Startup diagnostics** (`patches/0026`, `0028`): controller name / GUID / raw buttons / mapping; SDL version
       and video driver, display / window / drawable size, UI zoom, GL vendor / renderer / version / max texture, RAM.

@@ -4,7 +4,7 @@ The port is developed on one device (TrimUI Brick Pro), but PortMaster players u
 other firmwares (CFWs), 4:3, 16:9, 1:1 and 3:2 screens, and controllers whose buttons are laid out and mapped
 differently, and each breaks something the developer's device never shows (0rbe: not fullscreen on a 16:9
 ROCKNIX device; a re-zipped archive that didn't autoinstall). This document covers how the port prepares for that
-and how tester reports are handled.
+and how tester reports are handled. What is still left to test: [`TEST-MATRIX.md`](TEST-MATRIX.md).
 
 ## 1. What varies, and what the port must do about it
 
@@ -53,7 +53,8 @@ button did what.
 
 1. **Record it as received**: save the tester's log to `docs/logs/testers/<date>-<device>-<cfw>.txt` (no personal
    data: no names other than the public handle they chose, no IPs) and add or update its row in README.md →
-   *Tested platforms* (result ✅ works / ⚠️ works with problems / ❌ fails, with the problem in a few words).
+   *Tested platforms* (result ✅ works / ⚠️ works with problems / ❌ fails, with the problem in a few words), and mark the cells it
+   covers in [`TEST-MATRIX.md`](TEST-MATRIX.md).
 2. **Classify it** with the table below; reproduce what can be reproduced on the Mac (screen sizes) or the Brick.
 3. **Fix it generally** (a capability check, a layout rule), as a small commit on `portmaster` or in `port/`.
 4. **Re-check on the Brick Pro**, then publish a new test build and ask the tester to retest. Keep the row as

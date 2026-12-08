@@ -24,7 +24,9 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
-  *Tested platforms*), fix, re-check on the Brick, release `beta2` and announce it in the same thread.
+  *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
+  the Brick, release the next beta and announce it in the same thread. Untested on beta 2 itself: a fresh install
+  through `autoinstall` (no `conf/`).
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
   name, on-screen keyboard), planet screens and shops at 120 % zoom, job board, flight with D-Pad and sticks, map,
   L1 radial menu, Start/Select, B = back, pad-only Controls page, F1/F2, audio, quitting and saves.

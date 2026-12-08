@@ -261,3 +261,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   post point at beta 2; the update post for the thread is in docs/testing-discord.md.
 - Owner: drop time estimates (days / weeks per phase) from the docs: the port is developed and maintained over the
   long term. Removed from PLAN.md's phase headings; PLAN.md §4 now says phases are an order, not a schedule.
+- Owner: a testing matrix, so it is clear what still needs testing now that beta 2 is out → `docs/TEST-MATRIX.md`:
+  platforms × first-session checks, game features on the Brick Pro (pad only), panels × screen sizes in the
+  preview, controller variants. Filled only from recorded results (beta checklist, PLAN.md Phase 5 notes, the
+  beta 2 update run); beta 2 itself has not been installed through `autoinstall` or started without a `conf/`.
+  Linked from README, PLAN.md §4.0, docs/TESTING.md and CLAUDE.md.

@@ -108,7 +108,8 @@ and leaves 70–90 MB free (large battles not yet measured).
 
 ### Tested platforms
 
-Only what has actually run is listed. "Not tested" means nobody has tried it yet, not that it fails.
+Only what has actually run is listed. "Not tested" means nobody has tried it yet, not that it fails. What is still
+left to test, per device, feature and screen size: [`docs/TEST-MATRIX.md`](docs/TEST-MATRIX.md).
 
 | Device | SoC / GPU | Firmware | PortMaster | Screen | Controller | Result | Date | By |
 |---|---|---|---|---|---|---|---|---|
