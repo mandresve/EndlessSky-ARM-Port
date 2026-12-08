@@ -146,7 +146,9 @@ continue from what is in this repository alone. Read, in this order:
   backed up in `~/dev/endlesssky-port/backup/brick-conf-2026-12-08b/`) and the fresh package copied into Ports by
   hand (binary md5 299ce0a7…; the owner prefers manual installs over autoinstall). `port/screenshot.png` captured
   on the device in flight (61 KB). Memory in flight: RSS 417 MB, `MemAvailable` 71 MB. **Remaining before the
-  Discord thread:** a place to host the zip (GitHub release? ask the owner — outward-facing). Remember:
+  Discord thread:** ~~a place to host the zip~~ done: GitHub pre-release `beta1`
+  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1, zip SHA-256 c25c9b98…, binary
+  md5 b7302ef6…, with patches up to 0032). Next: the owner opens the thread with `docs/testing-discord.md`. Remember:
   `make port` doesn't re-stage — after `make build` run `make stage port`.
   Owner: default UI font 16 px instead of 18 → `patches/0032`; deployed to the Brick (md5 b7302ef6…; the Brick's
   `conf/preferences.txt` already had `"font size" 1` = 16). The beta checklist section was removed from

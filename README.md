@@ -37,8 +37,9 @@ In flight on the TrimUI Brick Pro (captured on the device, scaled to 640×480).
 
 ## Downloads & Installation
 
-The beta is the standard PortMaster package, `endlesssky.zip` (about 96 MB), shared in the PortMaster Discord
-testing thread:
+The beta is the standard PortMaster package, `endlesssky.zip` (about 96 MB), from the
+[beta 1 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1) (a testing build for
+the PortMaster Discord testing thread, not yet in PortMaster's catalogue):
 
 1. Copy `endlesssky.zip` as is (don't unzip and re-zip it) into PortMaster's `autoinstall` folder.
 2. Open PortMaster; it installs the game.

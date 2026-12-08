@@ -235,3 +235,6 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: default UI font 16 px, not 18 → patch 0032 (`fontSizeIndex` 2 → 1). Deployed (binary replaced by
   rename while the game ran). Owner: drop the beta checklist from docs/TESTING.md → moved into
   docs/logs/brick-beta-checklist.txt.
+- Owner: release the zip for the Discord testing thread → GitHub pre-release `beta1` (tag on main, asset
+  `endlesssky.zip`, 96 051 977 bytes, SHA-256 c25c9b98…; public download checked: HTTP 200). README and
+  docs/testing-discord.md now link it.

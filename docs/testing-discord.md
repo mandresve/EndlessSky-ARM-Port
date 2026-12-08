@@ -1,7 +1,7 @@
 # Discord testing thread — draft
 
-For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). The owner opens the thread; fill in the two links
-first. Everything below must stay true: update it when the port changes.
+For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). The owner opens the thread; the links point at the
+`beta1` GitHub release. Everything below must stay true: update it when the port changes.
 
 ---
 
@@ -9,8 +9,8 @@ first. Everything below must stay true: update it when the port changes.
 
 Instructions to install the testing zip:
 Drop `endlesssky.zip` into your PortMaster `autoinstall` folder and run PortMaster (don't unzip and re-zip it).
-Or via ssh: `harbourmaster install "<zip url>"`
-Download: <link to endlesssky.zip, about 96 MB>
+Or via ssh: `harbourmaster install "https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta1/endlesssky.zip"`
+Download: https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta1/endlesssky.zip (about 96 MB)
 
 **Game information**
 Title: Endless Sky (free, open source, GPL-3.0)
