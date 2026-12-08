@@ -148,7 +148,9 @@ continue from what is in this repository alone. Read, in this order:
   on the device in flight (61 KB). Memory in flight: RSS 417 MB, `MemAvailable` 71 MB. **Remaining before the
   Discord thread:** ~~a place to host the zip~~ done: GitHub pre-release `beta1`
   (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1, zip SHA-256 c25c9b98…, binary
-  md5 b7302ef6…, with patches up to 0032). Next: the owner opens the thread with `docs/testing-discord.md`. Remember:
+  md5 b7302ef6…, with patches up to 0032). **Testing thread opened** by the owner (2026-12-08):
+  https://discord.com/channels/1122861252088172575/1579960924767523017 (`#testing-n-dev`). Next: read testers' reports
+  (the owner relays them; logs into `docs/logs/testers/`), fix, re-check on the Brick, release `beta2`. Remember:
   `make port` doesn't re-stage — after `make build` run `make stage port`.
   Owner: default UI font 16 px instead of 18 → `patches/0032`; deployed to the Brick (md5 b7302ef6…; the Brick's
   `conf/preferences.txt` already had `"font size" 1` = 16). The beta checklist section was removed from

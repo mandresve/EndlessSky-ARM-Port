@@ -396,7 +396,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 ### Phase 8 — Multi-CFW testing and PR (1–3 weeks, depends on testers)
 
 - [ ] Test on the Brick Pro with PortMaster on the firmwares the owner has (TrimUI stock, Knulli, muOS…). Never present as tested what hasn't been.
-- [ ] Testing thread in `#testing-n-dev` (🔁 `testing-discord.md` template), asking explicitly for: rk3326 (640×480, Mali G31 GLES: **is 1 GB of RAM enough?**), h700 (RG35XX: 640×480, Mali G31), rk3566 (Mali G52, Panfrost and Libmali), sd865 (ROCKNIX, Adreno/Wayland) and square 720×720 screens. PortMaster requires this before accepting the PR.
+- [x] Testing thread in `#testing-n-dev` (🔁 `testing-discord.md` template), asking explicitly for: rk3326 (640×480, Mali G31 GLES: **is 1 GB of RAM enough?**), h700 (RG35XX: 640×480, Mali G31), rk3566 (Mali G52, Panfrost and Libmali), sd865 (ROCKNIX, Adreno/Wayland) and square 720×720 screens. PortMaster requires this before accepting the PR. Opened 2026-12-08 by the owner with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017
 - [ ] Decide from the results whether the port needs a restriction in `port.json`'s `reqs` (e.g. minimum RAM ⚠️ check whether PortMaster supports that) or a note in the README.
 - [ ] Fork `PortsMaster/PortMaster-New`, branch `endlesssky`, copy the folder, open the PR with the template, honestly marking which parts an AI wrote. **The owner opens it** (or I do, with explicit permission).
 - [ ] Maintain the PR: fixes go to the same PR; never close and reopen.

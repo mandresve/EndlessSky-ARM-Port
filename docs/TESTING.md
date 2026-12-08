@@ -84,7 +84,7 @@ start, as sway does.
 
 ## 5. Report template for testers
 
-To paste in the Discord testing thread (Phase 8) and in the README:
+To paste in the [Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017) (Phase 8) and in the README:
 
 ```
 Device:            (e.g. Anbernic RG35XX H)

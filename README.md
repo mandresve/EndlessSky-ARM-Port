@@ -28,6 +28,9 @@ layouts, and help texts and hints that name the controller's buttons.
 > **Status: first beta.** Playable on the TrimUI Brick Pro with the controller alone: creating a pilot, the
 > planet's screens, the shops and flying. Other devices and firmwares are not tested yet: that is what the beta is
 > for. See [Tested platforms](#tested-platforms) and [PLAN.md](PLAN.md) for the roadmap.
+>
+> **Testing thread:** [Endless Sky on the PortMaster Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) (`#testing-n-dev`; join the
+> [PortMaster Discord](https://discord.gg/portmaster) first if the link doesn't open). Reports welcome!
 
 ## Screenshots
 
@@ -39,7 +42,7 @@ In flight on the TrimUI Brick Pro (captured on the device, scaled to 640×480).
 
 The beta is the standard PortMaster package, `endlesssky.zip` (about 96 MB), from the
 [beta 1 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1) (a testing build for
-the PortMaster Discord testing thread, not yet in PortMaster's catalogue):
+the [PortMaster Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017), not yet in PortMaster's catalogue):
 
 1. Copy `endlesssky.zip` as is (don't unzip and re-zip it) into PortMaster's `autoinstall` folder.
 2. Open PortMaster; it installs the game.
@@ -165,6 +168,7 @@ Details: [docs/BUILD.md](docs/BUILD.md).
 
 ## Testing & Feedback
 
+Please report in the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) (or open a GitHub issue).
 When reporting a result, please include:
 
 - device, firmware (and version), screen resolution;

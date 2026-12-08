@@ -1,6 +1,8 @@
 # Discord testing thread — draft
 
-For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). The owner opens the thread; the links point at the
+For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). **Posted 2026-12-08 (beta 1):**
+https://discord.com/channels/1122861252088172575/1579960924767523017
+For a new beta, post an update in the same thread. The owner posts; the links point at the
 `beta1` GitHub release. Everything below must stay true: update it when the port changes.
 
 Discord cuts a message at 2000 characters, so the post is in **two parts**: paste part 1 as the thread's first

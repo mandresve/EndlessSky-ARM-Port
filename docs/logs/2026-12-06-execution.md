@@ -238,3 +238,6 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: release the zip for the Discord testing thread → GitHub pre-release `beta1` (tag on main, asset
   `endlesssky.zip`, 96 051 977 bytes, SHA-256 c25c9b98…; public download checked: HTTP 200). README and
   docs/testing-discord.md now link it.
+- Owner opened the PortMaster Discord testing thread with beta 1:
+  https://discord.com/channels/1122861252088172575/1579960924767523017 — linked from README (status, downloads,
+  feedback), PLAN.md Phase 8, docs/TESTING.md and docs/testing-discord.md.
