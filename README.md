@@ -1,4 +1,4 @@
-# Endless Sky
+# Endless Sky ARM Handhelds Port
 
 Explore other star systems. Earn money by trading, carrying passengers, or completing missions. Use your earnings to
 buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates. Take sides in a civil
@@ -12,8 +12,6 @@ merchant or bounty hunter or explorer.
 
 See the [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual) for more information, or
 the [home page](https://endless-sky.github.io/) for screenshots and the occasional blog post.
-
-*(Introduction from [Endless Sky's README](https://github.com/endless-sky/endless-sky#readme).)*
 
 ## About this port (EndlessSky-ARM-Port)
 
