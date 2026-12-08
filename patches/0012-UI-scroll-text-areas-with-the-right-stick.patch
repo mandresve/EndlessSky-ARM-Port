@@ -1,0 +1,78 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:37:20 -0500
+Subject: [PATCH 12/14] UI: scroll text areas with the right stick
+
+The right stick sent Scroll() only to the top panel, and text areas
+(start scenario and planet descriptions) scroll only with the mouse over
+them. If the panel doesn't scroll, the event now goes to its text areas
+too, without the hover requirement.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/ScrollArea.cpp | 6 +++++-
+ source/ScrollArea.h   | 4 ++++
+ source/UI.cpp         | 9 +++++++++
+ 3 files changed, 18 insertions(+), 1 deletion(-)
+
+diff --git a/source/ScrollArea.cpp b/source/ScrollArea.cpp
+index 4bc9317..4f07868 100644
+--- a/source/ScrollArea.cpp
++++ b/source/ScrollArea.cpp
+@@ -199,9 +199,13 @@ bool ScrollArea::Hover(int x, int y)
+ 
+ 
+ 
++bool ScrollArea::scrollWithoutHover = false;
++
++
++
+ bool ScrollArea::Scroll(double dx, double dy)
+ {
+-	if(hovering)
++	if(hovering || scrollWithoutHover)
+ 	{
+ 		scroll.Scroll(-dy * Preferences::ScrollSpeed());
+ 		bufferIsValid = false;
+diff --git a/source/ScrollArea.h b/source/ScrollArea.h
+index 90cc65b..146a73c 100644
+--- a/source/ScrollArea.h
++++ b/source/ScrollArea.h
+@@ -34,6 +34,10 @@ class RenderBuffer;
+ class ScrollArea : public Panel
+ {
+ public:
++	// While set, Scroll() works without the mouse over the area: the right
++	// stick of a game controller scrolls text the player can't point at.
++	static bool scrollWithoutHover;
++
+ 	ScrollArea();
+ 	explicit ScrollArea(const Rectangle &r);
+ 	virtual ~ScrollArea() override;
+diff --git a/source/UI.cpp b/source/UI.cpp
+index 4ec1977..7a7e805 100644
+--- a/source/UI.cpp
++++ b/source/UI.cpp
+@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "Panel.h"
+ #include "shader/PointerShader.h"
+ #include "Screen.h"
++#include "ScrollArea.h"
+ #include "TouchScreen.h"
+ 
+ #include "SDL.h"
+@@ -185,6 +186,14 @@ bool UI::Handle(const SDL_Event &event)
+ 									handled = (*it)->Scroll(0, activeAxisIsPositive ? -1 : 1);
+ 								else if(activeAxis == SDL_CONTROLLER_AXIS_RIGHTX)
+ 									handled = (*it)->Scroll(activeAxisIsPositive ? -1 : 1, 0);
++								// If the panel itself doesn't scroll, scroll its text
++								// areas (descriptions), which otherwise need the mouse.
++								if(!handled && activeAxis == SDL_CONTROLLER_AXIS_RIGHTY)
++								{
++									ScrollArea::scrollWithoutHover = true;
++									handled = (*it)->DoScroll(0, activeAxisIsPositive ? -1 : 1);
++									ScrollArea::scrollWithoutHover = false;
++								}
+ 							}
+ 						}
+ 						axisTriggered = activeAxis;

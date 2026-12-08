@@ -19,6 +19,7 @@ OUT     ?= $(WORK)/out
 ASSETS  ?= ktx
 ANDROID_ASSETS = $(SRC)/android/app/src/main/assets/endless-sky-data
 IMAGE   ?= endlesssky-build:focal-gcc10
+PREVIEW_IMAGE ?= endlesssky-preview:jammy
 JOBS    ?= 6
 
 UPSTREAM_REPO   := $(shell sed -n 's/^repo=//p' UPSTREAM)
@@ -90,6 +91,10 @@ else
 	    cp "$$f" "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$f"; }; done
 endif
 	python3 tools/make_layout.py "$(SRC)" "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout"
+	@# 16 px UI font: the 18 px atlas (98 glyphs of 36x36) scaled to 32x32 glyphs (patch "Gamepad: …16 px font").
+	mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font"
+	docker run --rm -v "$(WORK)":"$(WORK)" $(PREVIEW_IMAGE) convert "$(SRC)/images/font/ubuntu18r.png" \
+	  -filter Lanczos -resize 3136x32! -define png:color-type=6 "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font/ubuntu16r.png"
 	@echo "images: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/images" -type f | wc -l) files," \
 	  "sounds: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/sounds" -type f | wc -l) files," \
 	  "$$(find "$(OUT)/endlesssky" | wc -l) entries in all"

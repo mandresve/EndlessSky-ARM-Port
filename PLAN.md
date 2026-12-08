@@ -18,7 +18,7 @@ Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verif
 4. **Third-party libraries linked statically** (png, jpeg, mad, flac, minizip, avif, uuid, openal-soft). Only SDL2, GLES/EGL and libc/libstdc++ stay dynamic, as PortMaster requires.
 5. **Memory (1 GB shared by CPU and GPU):** ETC2 images (4× less VRAM than RGBA) + deferred image loading on by default. Measured in Phase 3.
 6. **Small screens:** endless-mobile's UI zoom goes down to 50 %, so 640×480 and 1280×720 fit (small text). Upstream now only **warns** when the screen is smaller than 1024×768; it no longer refuses to start.
-7. **Controls:** SDL's GameController API with PortMaster's controller mapping, gptokeyb2 only for the exit hotkey. Everything playable with the D-pad (some devices have no sticks).
+7. **Controls:** SDL's GameController API with PortMaster's controller mapping, gptokeyb2 only for the exit hotkey. Minimum pad: the Brick Pro's, with two analog sticks (owner, 2026-12-08); the D-pad also flies the ship.
 8. **Port folder:** `endlesssky/`, binary `endlesssky.aarch64`, data in `gamedata/`, saves in `conf/` through `--config` (no symlinks).
 9. **Reused from 0rbe:** the infrastructure — Colima/Docker, the `Makefile` structure, the launch script, `port.json`, `gameinfo.xml`, `tools/port_zip.py`, the packaging checks, the testing-thread template and the hardware facts.
 10. **Phase 0 measured (2026-12-06):** libstdc++ up to GCC 10, GLES 3.2, textures up to 8192 px, ETC2 and ASTC available, ~750 MB free RAM, SDL's A = the physical A button. Results in Phase 0.
@@ -150,8 +150,7 @@ is ever listed as working.
 - [ ] **`ES_DEBUG_INPUT=1`** logs every controller event (Phase 4).
 - [ ] **No device or CFW branches**, in the game or the script; capabilities are detected (screen size, GL limits,
       RAM, pad features). The Brick's own data (e.g. `ANALOG_STICKS=0`) shows why.
-- [ ] **Controls work with the minimum pad**: D-Pad, A/B/X/Y, L1/R1, Start/Select. L2/R2 (analog or digital),
-      sticks, L3/R3 and Guide are extras. Accept/back follow SDL's `a`/`b` (Phase 4).
+- [ ] **Controls work with the minimum pad, the Brick Pro's**: D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog sticks** (owner, 2026-12-08: the game has too many actions for less). L3/R3 and Guide are extras. Accept/back follow SDL's `a`/`b` (Phase 4).
 - [ ] **Screen shapes**: 4:3, 16:9, 1:1 and 3:2 checked on the Mac before testers (Phase 5), including a window that
       changes size after start (sway).
 - [ ] **Memory**: defaults that fit 1 GB without per-device switches (Phase 3); more RAM just means less culling.
@@ -275,7 +274,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
   | L3 / R3 | autopilot / deploy fighters | — |
   | Select + Start | quit (gptokeyb2) | quit |
 
-  Requirement: **everything playable without sticks**, because many devices in the list (rk3326, h700) have only a D-pad or one stick. L3/R3 and Menu can't be essential.
+  Requirement (changed by the owner, 2026-12-08): **the minimum pad is the Brick Pro's, with two analog sticks** — the game has too many actions for a D-pad-only device. L3/R3 and Menu still can't be essential. Done: D-pad flies (`patches/0013`), B boards, L1 radial menu (fleet, fighters, hail, cloak, fast-forward); right stick scrolls text (`0012`); L1/R1 page through conversations (`0014`).
 - [ ] **Text entry — (1) done in `patches/0003` (random pre-filled name from the game's `human names` / `family names` phrases; ✅ verified on the Brick 2026-12-06), (2) replaced by an in-game on-screen keyboard (`patches/0011`, 2026-12-08; previewed, not yet verified on the device; `Edit` fields still to cover). Original report — BLOCKER (owner, 2026-12-06): a new game asks for first and last name and nothing can be typed**, so no game can start with the pad. `ConversationPanel.cpp` requires both names (Enter with an empty field just calls `SDL_StartTextInput()`, which on Android opens the IME and here does nothing). Planned fix: (1) pre-fill a random default name so "accept" is enough, and (2) gptokeyb2's built-in `text_input` state in `endlesssky.ini` (up/down change the letter, right/A add it, left/B delete; entered with Start + Down when only a `.gptk` is used — check that the game doesn't also act on those presses). Options, in order:
   1. Pre-fill random default names so "accept" is enough ⚠️ (check what the opening conversation's dialog does).
   2. An on-screen keyboard panel for the pad (C++, an endless-mobile `Panel` that opens when a text field wants input and there is no keyboard). A good contribution to offer back to endless-mobile.
@@ -285,7 +284,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 - [ ] Debugging: an `ES_DEBUG_INPUT=1` variable that dumps `GamePad::DebugEvents` to the log (🔁 `ORBE_DEBUG_INPUT`).
 - [ ] Hide the system mouse cursor while the pad is in use.
 
-**Done when:** the game's first mission (from creating the pilot to collecting the reward) is completed on the Brick Pro **with the D-pad and buttons only**, no keyboard or mouse, and once more using the sticks.
+**Done when:** the game's first mission (from creating the pilot to collecting the reward) is completed on the Brick Pro **with the pad only** (no keyboard or mouse).
 
 ### Phase 5 — Resolutions and scaling (1–2 days)
 

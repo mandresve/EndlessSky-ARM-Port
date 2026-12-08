@@ -1,0 +1,144 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:52:36 -0500
+Subject: [PATCH 14/14] UI font size 14/16/18; conversations scroll by the
+ player only
+
+- A 16 px font joins the "UI font size" setting (the port's plugin ships
+  it; 18 px stays the default). A saved index beyond the list is clamped.
+- Drop the automatic scroll to the pilot name fields: the player scrolls,
+  with the right stick or, new, L1 / R1 by most of a screen.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/ConversationPanel.cpp | 21 +++++++++++++--------
+ source/ConversationPanel.h   |  3 +--
+ source/GameData.cpp          |  7 +++++++
+ source/Preferences.cpp       |  8 ++++----
+ 4 files changed, 25 insertions(+), 14 deletions(-)
+
+diff --git a/source/ConversationPanel.cpp b/source/ConversationPanel.cpp
+index e277277..94719bf 100644
+--- a/source/ConversationPanel.cpp
++++ b/source/ConversationPanel.cpp
+@@ -261,14 +261,6 @@ void ConversationPanel::Draw()
+ 	}
+ 	// Store the total height of the text.
+ 	maxScroll = min(0., Screen::Top() - (point.Y() - scroll) + font.Height() + 15.);
+-	// When the name fields show up, scroll down to them once: with a large font
+-	// they can be below the screen, and a gamepad has no wheel to get there.
+-	if(node >= 0 && choices.empty() && !scrolledToNames)
+-	{
+-		// Keep the text before the fields in view as well.
+-		scroll = min(0., maxScroll + Screen::Height() - 2. * MARGIN - 4. * font.Height());
+-		scrolledToNames = true;
+-	}
+ 
+ 	// Reset the hover flag. If the mouse is still moving than the flag will be set in the next frame.
+ 	isHovering = false;
+@@ -427,6 +419,19 @@ bool ConversationPanel::Scroll(double dx, double dy)
+ 
+ 
+ 
++// L1 / R1 scroll up / down by most of a screen, for game controllers without
++// a right stick (which scrolls like the mouse wheel).
++bool ConversationPanel::ControllerButtonDown(SDL_GameControllerButton button)
++{
++	if(button == SDL_CONTROLLER_BUTTON_LEFTSHOULDER)
++		return Drag(0., .75 * Screen::Height());
++	if(button == SDL_CONTROLLER_BUTTON_RIGHTSHOULDER)
++		return Drag(0., -.75 * Screen::Height());
++	return false;
++}
++
++
++
+ // Handle selecting choices by hovering with the mouse.
+ bool ConversationPanel::Hover(int x, int y)
+ {
+diff --git a/source/ConversationPanel.h b/source/ConversationPanel.h
+index aff49dd..954d727 100644
+--- a/source/ConversationPanel.h
++++ b/source/ConversationPanel.h
+@@ -65,6 +65,7 @@ protected:
+ 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
+ 	virtual bool Drag(double dx, double dy) override;
+ 	virtual bool Scroll(double dx, double dy) override;
++	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
+ 	virtual bool Hover(int x, int y) override;
+ 
+ 
+@@ -150,8 +151,6 @@ private:
+ 
+ 	// Maximum scroll amount.
+ 	double maxScroll = 0.;
+-	// Whether the view was already scrolled down to the name fields.
+-	bool scrolledToNames = false;
+ 
+ 	// If specified, this is a star system to display with a special big pointer
+ 	// when the player brings up the map. (Typically a mission destination.)
+diff --git a/source/GameData.cpp b/source/GameData.cpp
+index 781dbf2..c164728 100644
+--- a/source/GameData.cpp
++++ b/source/GameData.cpp
+@@ -150,6 +150,8 @@ namespace {
+ 
+ 	const char *const FONT_14_NAME = "font/ubuntu14r";
+ 	const char *const FONT_18_NAME = "font/ubuntu18r";
++	// Port: a 16 px font (from the port's plugin) for the "UI font size" setting.
++	const char *const FONT_16_NAME = "font/ubuntu16r";
+ }
+ 
+ 
+@@ -260,6 +262,7 @@ void GameData::LoadShaders()
+ 	// The paths to standard fonts, possibly overridden by plugins.
+ 	filesystem::path font14Path = Files::Images() / FONT_14_NAME;
+ 	filesystem::path font18Path = Files::Images() / FONT_18_NAME;
++	filesystem::path font16Path = Files::Images() / FONT_16_NAME;
+ 	for(const filesystem::path &source : sources)
+ 	{
+ 		filesystem::path base = source / "shaders";
+@@ -285,6 +288,9 @@ void GameData::LoadShaders()
+ 		filesystem::path fontCandidate = source / "images" / FONT_14_NAME;
+ 		if(Files::Exists(fontCandidate))
+ 			font14Path = fontCandidate;
++		fontCandidate = source / "images" / FONT_16_NAME;
++		if(Files::Exists(fontCandidate.string() + ".png"))
++			font16Path = fontCandidate;
+ 		fontCandidate = source / "images" / FONT_18_NAME;
+ 		if(Files::Exists(fontCandidate))
+ 			font18Path = fontCandidate;
+@@ -316,6 +322,7 @@ void GameData::LoadShaders()
+ 
+ 	FontSet::Add(font14Path, 14);
+ 	FontSet::Add(font18Path, 18);
++	FontSet::Add(font16Path, 16);
+ 
+ 	background.Init(16384, 4096);
+ }
+diff --git a/source/Preferences.cpp b/source/Preferences.cpp
+index e1831cf..30076a2 100644
+--- a/source/Preferences.cpp
++++ b/source/Preferences.cpp
+@@ -213,9 +213,9 @@ namespace {
+ 	int previousSaveCount = 3;
+ 
+ 	// The font size to be used for various UI panels that can support displaying larger text than the default.
+-	const vector<int> FONT_SIZES = {14, 18};
+-	// Default to the larger font (18): small handheld screens.
+-	int fontSizeIndex = 1;
++	const vector<int> FONT_SIZES = {14, 16, 18};
++	// Default to the largest font (18): small handheld screens.
++	int fontSizeIndex = 2;
+ 
+ #ifdef _WIN32
+ 	const vector<string> TITLE_BAR_THEME_SETTINGS = {"system default", "light", "dark"};
+@@ -351,7 +351,7 @@ void Preferences::Load()
+ 		else if(key == "Target asteroid based on")
+ 			targetAsteroidIndex = clamp<int>(node.Value(1), 0, TARGET_ASTEROID_SETTINGS.size() - 1);
+ 		else if(key == "font size")
+-			fontSizeIndex = max<int>(0, node.Value(1));
++			fontSizeIndex = min<int>(max<int>(0, node.Value(1)), FONT_SIZES.size() - 1);
+ #ifdef _WIN32
+ 		else if(key == "Title bar theme")
+ 			titleBarThemeIndex = clamp<int>(node.Value(1), 0, TITLE_BAR_THEME_SETTINGS.size() - 1);

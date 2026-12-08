@@ -151,3 +151,23 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   delete and typing work in the pilot name. `tools/preview.sh` gained `wheel:N` and passes ES_ONSCREEN_KEYBOARD.
 - README.md starts with Endless Sky's own introduction (owner's request).
 - Deployed binary md5 466b1926… (conf kept).
+- Owner verified on the Brick: start scenarios and Gamerules with the pad, on-screen keyboard (type, delete, accept),
+  planet screen complete. New reports: the start scenario's story text can't be scrolled with the pad; with the
+  18 px font the contract conversation pushes the name fields below the screen; the D-Pad does nothing in flight.
+- `patches/0012`: the right stick only reached the top panel's `Scroll()`, and `ScrollArea` scrolls only under
+  the mouse; if the panel doesn't scroll, the event now visits its text areas without the hover check.
+- `patches/0013`: endless-mobile bound the D-Pad to deploy/board/cloak/fast-forward in flight. Now it flies
+  (FORWARD/BACK/LEFT/RIGHT); B boards (hail is in the L1 radial menu); the radial always opens and offers
+  fast-forward. No menu panel reads these commands, so the D-Pad cursor in menus is unaffected. Saved
+  `conf/keys.txt` overrides the defaults, so it was deleted on the Brick. Owner: D-Pad flies, L1 radial OK.
+- First version of 0013 also auto-scrolled the conversation to the name fields; owner: he wants to scroll himself
+  (and read from the start). `patches/0014` drops it and adds L1/R1 page scrolling in conversations (the right
+  stick already scrolled them).
+- Owner: menus keep their size with font 18; wants 14/16/18. Explained that menus/tables use fixed 14 px
+  layouts and the zoom is what enlarges everything; owner chose "zoom + a 16 px option". `patches/0014` adds 16
+  to `FONT_SIZES` (default stays 18, index 2); `make stage` makes `plugins/handheld_layout/images/font/
+  ubuntu16r.png` from the 18 px atlas (98 glyphs, 36x36 → 32x32, Lanczos, RGBA). Preview: 16 sits between 14
+  and 18.
+- Owner decision: the minimum supported pad is the Brick Pro's, with two analog sticks. Rule 9, PLAN §4.0 /
+  Phase 4 and docs/TESTING.md updated.
+- Deployed binary md5 99f146a3… and the plugin (with the font). The owner's saved font index 1 now means 16.

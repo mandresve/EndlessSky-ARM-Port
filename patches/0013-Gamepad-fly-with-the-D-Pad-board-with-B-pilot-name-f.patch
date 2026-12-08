@@ -1,0 +1,124 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:45:43 -0500
+Subject: [PATCH 13/14] Gamepad: fly with the D-Pad, board with B; pilot name
+ fields in view
+
+- The D-Pad now turns, thrusts and reverses like the left stick, so devices
+  without sticks can fly. B boards (hailing stays in the L1 radial menu,
+  which now always opens and also offers fast-forward).
+- The conversation scrolls down to the name fields once when they show:
+  with the 18 px font they were below the screen. The field labels use the
+  14 px font so they don't overlap the fields.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/ConversationPanel.cpp | 14 ++++++++++++--
+ source/ConversationPanel.h   |  2 ++
+ source/GameData.cpp          | 14 +++++++++-----
+ source/MainPanel.cpp         |  6 ++----
+ 4 files changed, 25 insertions(+), 11 deletions(-)
+
+diff --git a/source/ConversationPanel.cpp b/source/ConversationPanel.cpp
+index cb6984b..e277277 100644
+--- a/source/ConversationPanel.cpp
++++ b/source/ConversationPanel.cpp
+@@ -213,10 +213,12 @@ void ConversationPanel::Draw()
+ 			FillShader::Fill(center, Point(1., 16.), dim);
+ 		}
+ 
+-		font.Draw("First name:", point + Point(40, 0), dim);
++		// The labels fit in front of the fields only in the small font.
++		const Font &labelFont = FontSet::Get(14);
++		labelFont.Draw("First name:", point + Point(40, 0), dim);
+ 		font.Draw({firstName, layout}, point + Point(120, 0), choice ? gray : bright);
+ 
+-		font.Draw("Last name:", point + Point(270, 0), dim);
++		labelFont.Draw("Last name:", point + Point(270, 0), dim);
+ 		font.Draw({lastName, layout}, point + Point(350, 0), choice ? bright : gray);
+ 
+ 		// Draw the OK button, and remember its location.
+@@ -259,6 +261,14 @@ void ConversationPanel::Draw()
+ 	}
+ 	// Store the total height of the text.
+ 	maxScroll = min(0., Screen::Top() - (point.Y() - scroll) + font.Height() + 15.);
++	// When the name fields show up, scroll down to them once: with a large font
++	// they can be below the screen, and a gamepad has no wheel to get there.
++	if(node >= 0 && choices.empty() && !scrolledToNames)
++	{
++		// Keep the text before the fields in view as well.
++		scroll = min(0., maxScroll + Screen::Height() - 2. * MARGIN - 4. * font.Height());
++		scrolledToNames = true;
++	}
+ 
+ 	// Reset the hover flag. If the mouse is still moving than the flag will be set in the next frame.
+ 	isHovering = false;
+diff --git a/source/ConversationPanel.h b/source/ConversationPanel.h
+index d136ec6..aff49dd 100644
+--- a/source/ConversationPanel.h
++++ b/source/ConversationPanel.h
+@@ -150,6 +150,8 @@ private:
+ 
+ 	// Maximum scroll amount.
+ 	double maxScroll = 0.;
++	// Whether the view was already scrolled down to the name fields.
++	bool scrolledToNames = false;
+ 
+ 	// If specified, this is a star system to display with a special big pointer
+ 	// when the player brings up the map. (Typically a mission destination.)
+diff --git a/source/GameData.cpp b/source/GameData.cpp
+index 28117e8..781dbf2 100644
+--- a/source/GameData.cpp
++++ b/source/GameData.cpp
+@@ -219,7 +219,8 @@ void GameData::LoadSettings()
+ 		Command::SetGesture(Command::HOLD_POSITION, Gesture::X);
+ 
+ 		Command::SetControllerButton(Command::LAND, SDL_CONTROLLER_BUTTON_A);
+-		Command::SetControllerButton(Command::HAIL, SDL_CONTROLLER_BUTTON_B);
++		// Port: B boards; hailing is in the L1 radial menu.
++		Command::SetControllerButton(Command::BOARD, SDL_CONTROLLER_BUTTON_B);
+ 		Command::SetControllerButton(Command::SCAN, SDL_CONTROLLER_BUTTON_X);
+ 		Command::SetControllerButton(Command::JUMP, SDL_CONTROLLER_BUTTON_Y);
+ 		Command::SetControllerButton(Command::INFO, SDL_CONTROLLER_BUTTON_BACK);
+@@ -228,10 +229,13 @@ void GameData::LoadSettings()
+ 		Command::SetControllerButton(Command::STOP, SDL_CONTROLLER_BUTTON_LEFTSTICK);
+ 		Command::SetControllerButton(Command::NEAREST_ASTEROID, SDL_CONTROLLER_BUTTON_RIGHTSTICK);
+ 		Command::SetControllerButton(Command::SELECT, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER);
+-		Command::SetControllerButton(Command::DEPLOY, SDL_CONTROLLER_BUTTON_DPAD_UP);
+-		Command::SetControllerButton(Command::BOARD, SDL_CONTROLLER_BUTTON_DPAD_DOWN);
+-		Command::SetControllerButton(Command::CLOAK, SDL_CONTROLLER_BUTTON_DPAD_LEFT);
+-		Command::SetControllerButton(Command::FASTFORWARD, SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
++		// Port: the D-Pad flies the ship like the left stick, so devices
++		// without sticks can play. Deploy, cloak and fast-forward are in the
++		// L1 radial menu.
++		Command::SetControllerButton(Command::FORWARD, SDL_CONTROLLER_BUTTON_DPAD_UP);
++		Command::SetControllerButton(Command::BACK, SDL_CONTROLLER_BUTTON_DPAD_DOWN);
++		Command::SetControllerButton(Command::LEFT, SDL_CONTROLLER_BUTTON_DPAD_LEFT);
++		Command::SetControllerButton(Command::RIGHT, SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
+ 
+ 		Command::SetControllerTrigger(Command::TARGET, SDL_CONTROLLER_AXIS_RIGHTX, false);
+ 		Command::SetControllerTrigger(Command::NEAREST, SDL_CONTROLLER_AXIS_RIGHTX, true);
+diff --git a/source/MainPanel.cpp b/source/MainPanel.cpp
+index f758d78..88cbc91 100644
+--- a/source/MainPanel.cpp
++++ b/source/MainPanel.cpp
+@@ -589,10 +589,6 @@ bool MainPanel::ControllerButtonDown(SDL_GameControllerButton	button)
+ 		bool canHail = player.Flagship()->GetTargetShip() || player.Flagship()->GetTargetStellar();
+ 		bool canCloak = player.Flagship()->Attributes().Get("cloak");
+ 
+-		// Don't pop up the selection if there is nothing to display
+-		if(!hasFleet && !hasFighters && !canHail && !canCloak)
+-			return false;
+-
+ 		auto selection = new RadialSelectionPanel();
+ 		selection->ReleaseWithButtonUp(button);
+ 		if(hasFleet)
+@@ -614,6 +610,8 @@ bool MainPanel::ControllerButtonDown(SDL_GameControllerButton	button)
+ 			selection->AddOption(Command::HAIL);
+ 		if(canCloak)
+ 			selection->AddOption(Command::CLOAK);
++		// The D-Pad no longer toggles fast-forward (it flies the ship).
++		selection->AddOption(Command::FASTFORWARD);
+ 		GetUI().Push(selection);
+ 		return true;
+ 	}
