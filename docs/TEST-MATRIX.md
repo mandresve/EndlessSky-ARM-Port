@@ -1,34 +1,27 @@
 # Testing matrix — what to test, and what has been reported
 
-PortMaster players use many devices, firmwares and screens, so testing is **platform-agnostic**: §1 is the same
-six questions for any device, and a platform only gets a row in §2 once someone reports on it. The list below is
-what PortMaster needs before it accepts the port. README.md → *Tested platforms* is the public summary;
-`docs/TESTING.md` covers how reports are handled.
-
 Legend: ✅ yes · ◐ partly answered · ⚠️ with problems · ❌ no · ⬜ not reported.
 
-## What the PortMaster PR needs
+## Submission Requirements
 
-PortMaster's PR template asks for this list; it decides whether the port is accepted. A box is ticked when someone
-has played on it (questions 1–6 below) and it is playable. Filled from §2.
-
-**CFW tests**
+### CFW Tests
+Ensure your game has been tested on all major CFWs:
 
 - [ ] AmberELEC
 - [ ] dArkOS
 - [ ] muOS
-- ROCKNIX
-  - [ ] Libmali
-  - [ ] Panfrost
-  - [ ] Adreno (optional) — Retroid Pocket 5, beta 2: starts; questions 2–6 not answered yet
 - [ ] Knulli
+- ROCKNIX
+-> [ ] Libmali
+-> [ ] Panfrost
+-> [ ] Adreno (Optional)
 
-**Resolutions**
-
-- [ ] 480×320 (optional)
-- [ ] 640×480
-- [ ] 720×720 (RGB30) (optional)
-- [x] Higher resolutions (e.g. 1280) — 1024×768, TrimUI Brick Pro (NXRedux, not in the list above)
+### Resolution Tests
+Test all major resolutions:
+- [ ] 480x320 (Optional)
+- [ ] 640x480
+- [ ] 720x720 (Optional)
+- [x] Higher resolutions (e.g., 1280x720)
 
 ## 1. What to test (any device)
 
@@ -60,22 +53,14 @@ Problems:                              (what you did, what happened; a photo of 
 Please attach **`ports/endlesssky/log.txt`** and, if it exists, **`ports/endlesssky/conf/errors.txt`**: they list
 your screen, GPU, memory and controller, so we can usually tell what happened from them alone.
 
-No FPS: it is hard to measure on a handheld and doesn't say whether the game plays well. Question 4 asks how it
-feels instead.
-
 ## 2. Reports
-
-One row per device + firmware + screen. Add it when a report arrives; the log goes in `docs/logs/testers/`.
 
 | Device | Firmware | Screen | Build | 1 Starts | 2 Read | 3 Controls | 4 Plays | 5 Stays up | 6 Sound, saves | Extras | Source / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
 | Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ◐ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works" |
 
-## 3. Screen sizes in the headless preview (Mac)
-
-Checked before testers report, with `tools/preview.sh -s WxH`, pad only (`tools/vpad.py`). UI zoom in brackets.
-Device results count too (1024×768 = the Brick Pro).
+## 3. Screen sizes (preview on the Mac)
 
 | Panel | 640×480 (80 %) | 720×720 (90 %) | 1024×768 (120 %) | 1280×720 (120 %) | 1920×1080 | 480×320 |
 |---|---|---|---|---|---|---|
@@ -93,6 +78,3 @@ Device results count too (1024×768 = the Brick Pro).
 
 1. The HUD's "no target" label shows under the planet's Bank button.
 2. The panel sits left of centre and its name labels overlap the fields.
-
-Also open: a window that changes size after start (sway), and 16:9 / 1:1 against real SDL2 rather than the Mac's
-`sdl2-compat` (PLAN.md Phase 5).

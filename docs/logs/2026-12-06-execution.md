@@ -288,3 +288,7 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   Panfrost / Adreno optional, Knulli; resolutions: 480x320 optional, 640x480, 720x720 optional, higher). It is now
   at the top of docs/TEST-MATRIX.md, ticked from the reports (only "higher resolutions": the Brick Pro at
   1024x768; Adreno partly, RP5). It replaces the matrix's coverage table.
+- Owner: drop the explanatory text from docs/TEST-MATRIX.md and follow PortMaster's rules. The CFW and resolution
+  lists are now copied word for word from PortsMaster/PortMaster-New's .github/PULL_REQUEST_TEMPLATE.md (read
+  2026-12-08), ticked only for "Higher resolutions" (the Brick Pro, 1024x768). The Discord first-post draft's
+  checkboxes follow the same list.

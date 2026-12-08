@@ -118,7 +118,7 @@ still missing).
 | Retroid Pocket 5 | Snapdragon 865 / Adreno 650 | ROCKNIX | ? | 1920×1080 (16:9) | built-in | ✅ beta 2 starts ("works"); controls and playability not reported yet | 2026-12-08 | tester (Discord) |
 
 Any device is welcome. PortMaster needs AmberELEC, dArkOS, muOS, Knulli and ROCKNIX (Libmali, Panfrost) and
-**640×480** before it accepts a port ([what is still missing](docs/TEST-MATRIX.md#what-the-portmaster-pr-needs)).
+**640×480** before it accepts a port ([what is still missing](docs/TEST-MATRIX.md#submission-requirements)).
 
 ## Saves & Logs
 

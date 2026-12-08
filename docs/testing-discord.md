@@ -64,10 +64,10 @@ Any device, any firmware, even just "it starts / it doesn't" is useful! I'm espe
 If something goes wrong, please attach `ports/endlesssky/log.txt` and `ports/endlesssky/conf/errors.txt`: they list your display, GPU, memory and controller, so I can usually tell what happened from those alone.
 
 **CFW tested:**
-[] AmberELEC  [] ArkOS / dArkOS  [] muOS  [] Knulli
-[] ROCKNIX (Panfrost)  [] ROCKNIX (Libmali)  [] TrimUI stock / NextUI / NXRedux
+[] AmberELEC  [] dArkOS  [] muOS  [] Knulli
+[] ROCKNIX Libmali  [] ROCKNIX Panfrost  [] ROCKNIX Adreno (optional)
 **Resolutions:**
-[] 640x480 (required)  [] 720x720  [] 1024x768  [] 1280x720 or larger
+[] 480x320 (optional)  [] 640x480  [] 720x720 (optional)  [] Higher (e.g. 1280x720)
 
 Thanks a lot for testing, and have fun out there! 🌠
 
