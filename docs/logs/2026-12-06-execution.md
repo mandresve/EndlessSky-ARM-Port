@@ -255,3 +255,7 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   the port's date in PortMaster). `make port` now fails above 100 files; the zip has 21. Deployed to the Brick as an
   update (gamedata/ removed, parts + new script copied, owner's conf/ kept): the owner launched it, it extracted and
   started. Not checked over SSH afterwards (the SSH socket had closed).
+- Beta 2 released (GitHub pre-release `beta2`, zip SHA-256 4c6f5284…, 95 097 669 bytes; public download checked).
+  Before release the zip was checked on the Mac: script and gameinfo.xml match `port/`, binary md5 b7302ef6…, and
+  the joined parts extract to a tree identical to the staged gamedata/ (3878 files). README and the Discord first
+  post point at beta 2; the update post for the thread is in docs/testing-discord.md.

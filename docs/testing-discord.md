@@ -2,8 +2,8 @@
 
 For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). **Posted 2026-12-08 (beta 1):**
 https://discord.com/channels/1122861252088172575/1579960924767523017
-For a new beta, post an update in the same thread. The owner posts; the links point at the
-`beta1` GitHub release. Everything below must stay true: update it when the port changes.
+For each new beta, post a short update in the same thread (template at the end) and point the links below at the
+new release, so the first post stays correct. The owner posts.
 
 Discord cuts a message at 2000 characters, so the post is in **two parts**: paste part 1 as the thread's first
 message and part 2 as the next one. Copy only what is between the `---` lines.
@@ -12,7 +12,7 @@ message and part 2 as the next one. Copy only what is between the `---` lines.
 
 ---
 
-# 🚀 Endless Sky — testing thread (beta 1)
+# 🚀 Endless Sky — testing thread
 
 Hi everyone! I'd love some help testing a port of **Endless Sky** 🌌
 
@@ -30,9 +30,10 @@ On top of that I adapted it to handhelds 🎮:
 • help texts that name your controller's buttons
 
 **📥 Download and install**
-<https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta1/endlesssky.zip> (~96 MB)
+Latest: **beta 2** <https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta2/endlesssky.zip> (~95 MB)
 Drop the zip **as is** (don't unzip and re-zip it) into PortMaster's `autoinstall` folder and open PortMaster.
-Or over SSH: `harbourmaster install "https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta1/endlesssky.zip"`
+Or over SSH: `harbourmaster install "https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta2/endlesssky.zip"`
+The first launch extracts the game data (a few minutes, ~400 MB free space).
 
 **Needs:** aarch64, GLES 3.0, glibc ≥ 2.29, a controller with **two analog sticks**.
 Developed on a TrimUI Brick Pro (NXRedux, 1024×768, 1 GB RAM). Source and README: <https://github.com/mandresve/EndlessSky-ARM-Port>
@@ -69,5 +70,22 @@ If something goes wrong, please attach `ports/endlesssky/log.txt` and `ports/end
 [] 640x480 (required)  [] 720x720  [] 1024x768  [] 1280x720 or larger
 
 Thanks a lot for testing, and have fun out there! 🌠
+
+---
+
+## Update posts (one per new beta, in the same thread)
+
+### Beta 2 (2026-12-08)
+
+---
+
+📦 **Beta 2 is up!**
+<https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta2/endlesssky.zip>
+
+What changed: only the **packaging**, to follow PortMaster's checks: the zip now has 21 files instead of ~3900. The game data is **extracted on the first launch** (you'll see "Extracting game data…", it takes a few minutes and needs ~400 MB free). After that it starts as before. The game itself is the same as beta 1.
+
+Coming from beta 1? Just install it over the top, your pilot and settings are kept 👍
+
+If the extraction fails or takes forever on your device, please tell me which device / CFW and attach `ports/endlesssky/log.txt`. Thanks! 🌠
 
 ---

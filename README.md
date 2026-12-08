@@ -25,7 +25,7 @@ by M.A. Vélez-Guerrero ([@mandresve](https://github.com/mandresve)), who adapte
 usable with the controller alone, an on-screen keyboard for names and quantities, a larger interface with 4:3
 layouts, and help texts and hints that name the controller's buttons.
 
-> **Status: beta 1.** Playable on the TrimUI Brick Pro with the controller alone; other devices and firmwares are
+> **Status: beta 2.** Playable on the TrimUI Brick Pro with the controller alone; other devices and firmwares are
 > what the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) is for (join the
 > [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open). Roadmap: [PLAN.md](PLAN.md).
 
@@ -35,7 +35,7 @@ layouts, and help texts and hints that name the controller's buttons.
 
 ## Downloads & Installation
 
-Download `endlesssky.zip` (about 96 MB) from the [beta 1 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1)
+Download `endlesssky.zip` (about 96 MB) from the [beta 2 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta2)
 (not yet in PortMaster's catalogue):
 
 1. Copy `endlesssky.zip` as is (don't unzip and re-zip it) into PortMaster's `autoinstall` folder.

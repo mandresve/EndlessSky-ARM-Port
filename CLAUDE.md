@@ -17,14 +17,12 @@ continue from what is in this repository alone. Read, in this order:
 Only the current state goes here; the history (what was done, in order, and why) is in
 `docs/logs/2026-12-06-execution.md`.
 
-- **Beta 1 is out (2026-12-08):** GitHub pre-release `beta1`
-  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1; zip SHA-256 c25c9b98…, binary md5
-  b7302ef6…, patches 0001–0032) and the **PortMaster Discord testing thread** is open:
-  https://discord.com/channels/1122861252088172575/1579960924767523017 (post text: `docs/testing-discord.md`).
-- **PortMaster bot warnings on beta 1 fixed (not released yet):** more than 100 files → `gamedata/` ships as
-  `gamedata.tar.gz.00/.01` (80 MB parts) that `Endless Sky.sh` extracts on the first launch; `<releasedate>` (today,
-  the port's date) in `gameinfo.xml`. Verified on the Brick by the owner (extracted and started). Goes out with
-  `beta2`.
+- **Latest: beta 2 (2026-12-08):** GitHub pre-release `beta2`
+  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta2; zip SHA-256 4c6f5284…, 21 files, binary
+  md5 b7302ef6…, patches 0001–0032). Same game as `beta1`; only the packaging changed for PortMaster's bot (more
+  than 100 files → `gamedata/` ships as `gamedata.tar.gz.00/.01`, extracted on the first launch; `<releasedate>`).
+  **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
+  (first post and the update posts: `docs/testing-discord.md`).
 - **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*), fix, re-check on the Brick, release `beta2` and announce it in the same thread.
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
