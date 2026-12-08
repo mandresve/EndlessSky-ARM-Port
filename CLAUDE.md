@@ -110,6 +110,14 @@ continue from what is in this repository alone. Read, in this order:
   shop tooltips that talk about keys, clicks or the mouse. Deployed md5 55162ea9…, not yet verified on the
   device. Not previewed (needs a game state): boarding, hailing, conversations with choices, fleet orders with
   real escorts, weapon swap (the Shuttle has one gun port).
+  Owner: Bank and Job Board stuck out of the planet box, shifted left. Cause: `make_layout.py` had centred the
+  planet dialog (+60) but not the panels drawn inside it → it now also moves "trade/bank/hiring/spaceport/news
+  (small screen)" by +60 and the job board's "mission" interface by +80 (elements placed only by `align bottom`
+  get a `from` line so they move too). `patches/0025`: on narrow screens the job board shows only Done among
+  the map buttons (the others overlapped the mission details; the map is a Select away), the "Selected system"
+  bar fits between the two lists, and B goes back while a mission list has focus (it was swallowed).
+  Previewed pad-only (trading, bank, hiring, spaceport, job board accept + B). Deployed md5 0902bce3…, plugin
+  `interfaces.txt` md5 fd291fb9…; not yet verified on the device.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

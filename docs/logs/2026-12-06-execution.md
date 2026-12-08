@@ -207,3 +207,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   code change covers most of them; help/tip nodes in a plugin replace the game's; endless-mobile's panels
   already handle Android's back key (`SDLK_AC_BACK`), so B maps onto it; the info panel's fleet table needs
   750 px and was silently skipped at 4:3 120 %; the build has no RTTI (no dynamic_cast).
+- Owner: Bank and Job Board drawn outside the planet box, shifted left. The handheld layout plugin moved the
+  planet dialog but not the sub-panels drawn in it; fixed in `tools/make_layout.py` (+60 for trade, bank,
+  hiring, spaceport, news; +80 for the job board details, which also get a `from` for align-only sprites) and
+  patch 0025 (job board: only Done among the map buttons on narrow screens, title bar fits between the lists,
+  B not swallowed by the mission lists). Previewed pad-only; deployed (md5 0902bce3...).

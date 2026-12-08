@@ -1,0 +1,70 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 13:07:32 -0500
+Subject: [PATCH 25/25] Job board on narrow screens: only Done among the map
+ buttons, title fits between the lists, B goes back from the lists
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/MapPanel.cpp     | 19 ++++++++++++++-----
+ source/MissionPanel.cpp |  3 +++
+ 2 files changed, 17 insertions(+), 5 deletions(-)
+
+diff --git a/source/MapPanel.cpp b/source/MapPanel.cpp
+index 1e61c66..31c7b9b 100644
+--- a/source/MapPanel.cpp
++++ b/source/MapPanel.cpp
+@@ -688,8 +688,12 @@ void MapPanel::FinishDrawing(const string &buttonCondition)
+ 		info.SetCondition("max zoom");
+ 	if(player.MapZoom() <= static_cast<int>(mapInterface->GetValue("min zoom")))
+ 		info.SetCondition("min zoom");
+-	// Always use small screen layout for android
+-	const Interface *mapButtonUi = GameData::Interfaces().Get("map buttons (small screen)");
++	// Always use small screen layout for android. On handheld screens the job
++	// board (missions panel) only keeps "Done": the other map buttons overlap
++	// the mission's details there (the map's modes are a Select press away).
++	const bool narrowMissions = buttonCondition == "is missions" && Screen::Width() < 1000;
++	const Interface *mapButtonUi = GameData::Interfaces().Get(narrowMissions
++		? "map buttons (simplified)" : "map buttons (small screen)");
+ 	mapButtonUi->Draw(info, this);
+ 
+ 	// Draw the tooltips.
+@@ -1628,7 +1632,12 @@ void MapPanel::DrawTravelPlan()
+ void MapPanel::DrawSelectedSystem()
+ {
+ 	const Sprite *sprite = SpriteSet::Get("ui/selected system");
+-	SpriteShader::Draw(sprite, Point(0., Screen::Top() + .5f * sprite->Height()));
++	// Narrow screens: on the job board, fit between its mission lists.
++	const double maxWidth = (Screen::Width() < 1000 && buttonCondition == "is missions")
++		? Screen::Width() - 2. * 280. : sprite->Width();
++	const double scale = min(1., maxWidth / sprite->Width());
++	SpriteShader::Draw(sprite, Point(0., Screen::Top() + .5f * sprite->Height() * scale), scale);
++	const int textWidth = static_cast<int>(min(350., maxWidth - 40.));
+ 
+ 	string text;
+ 	if(!player.KnowsName(*selectedSystem, isSimplified))
+@@ -1650,8 +1659,8 @@ void MapPanel::DrawSelectedSystem()
+ 		text += " (" + to_string(jumps) + " jumps away)";
+ 
+ 	const Font &font = FontSet::Get(14);
+-	Point pos(-175., Screen::Top() + .5 * (30. - font.Height()));
+-	font.Draw({text, {350, Alignment::CENTER, Truncate::MIDDLE}},
++	Point pos(-.5 * textWidth, Screen::Top() + .5 * (30. * scale - font.Height()));
++	font.Draw({text, {textWidth, Alignment::CENTER, Truncate::MIDDLE}},
+ 		pos, *GameData::Colors().Get("bright"));
+ }
+ 
+diff --git a/source/MissionPanel.cpp b/source/MissionPanel.cpp
+index 628060c..26aefe6 100644
+--- a/source/MissionPanel.cpp
++++ b/source/MissionPanel.cpp
+@@ -800,6 +800,9 @@ bool MissionPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ {
+ 	if(controllerFocus == FOCUS_DETAIL)
+ 	{
++		// B is "back" (handled by the UI): don't swallow it.
++		if(button == SDL_CONTROLLER_BUTTON_B)
++			return false;
+ 		// The D-Pad moves through the lists like the left stick.
+ 		if(button == SDL_CONTROLLER_BUTTON_DPAD_UP || button == SDL_CONTROLLER_BUTTON_DPAD_DOWN)
+ 			return ControllerTriggerPressed(SDL_CONTROLLER_AXIS_LEFTY, button == SDL_CONTROLLER_BUTTON_DPAD_DOWN);

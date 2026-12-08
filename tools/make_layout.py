@@ -34,6 +34,17 @@ def planet(x: float) -> float:
     return {-400: -322, 280: 322}.get(x, x + 60)
 
 
+def planet_content(x: float) -> float:
+    """The panels drawn inside the planet dialog (trading, bank, hiring, spaceport, news) move with it."""
+    return x + 60
+
+
+def mission(x: float) -> float:
+    """Job board details (description, Accept / Abort): right of the 280 px missions list (it ends at x = -146 at
+    853 px); only the map's Done button (x >= 336) is left on that row."""
+    return x + 80
+
+
 # (interface, file it is copied from, how its x coordinates change)
 INTERFACES = [
     ("main menu", BASE, menu),
@@ -42,6 +53,12 @@ INTERFACES = [
     ("start conditions menu", BASE, menu),
     ("load menu", BASE, menu),
     ("planet (small screen)", COMPACT, planet),
+    ("trade (small screen)", COMPACT, planet_content),
+    ("bank (small screen)", COMPACT, planet_content),
+    ("hiring (small screen)", COMPACT, planet_content),
+    ("spaceport (small screen)", COMPACT, planet_content),
+    ("news (small screen)", COMPACT, planet_content),
+    ("mission", BASE, mission),
 ]
 
 POSITION = re.compile(r'\b(center|from|to) (-?[\d.]+) (-?[\d.]+)')
@@ -73,6 +90,9 @@ def main() -> None:
             if not line.lstrip().startswith("#"):
                 line = POSITION.sub(lambda m: f"{m[1]} {fx(float(m[2])):g} {m[3]}", line)
             result.append(line)
+            # Elements placed only by "align" sit at x = 0: give them a position so they move too.
+            if line.strip() == "align bottom" and fx(0.) != 0.:
+                result.append(f"{line[:len(line) - len(line.lstrip())]}from {fx(0.):g} 0")
         result += ["", ""]
     (out / "data").mkdir(parents=True, exist_ok=True)
     (out / "data/interfaces.txt").write_text("\n".join(result))
