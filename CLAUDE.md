@@ -72,8 +72,17 @@ continue from what is in this repository alone. Read, in this order:
   **Minimum controls changed** (rule 9): the Brick Pro's full set with two sticks.
   **Verified by the owner:** 0012 (right stick scrolls the scenario story), 0014 (fonts 14/16/18 look right;
   conversation scrolls with the right stick and L1/R1, readable from the start, name fields reachable).
-  Open: `Edit` fields without the keyboard; the owner doesn't know how to
-  play yet → a controls guide (README + `port/README.md`) is needed.
+  Then (owner asked for 1 = controls guide and 4 = keyboard in quantity fields): `patches/0015` (typeable
+  dropdowns — shop quantity, trade multipliers — get a zone on their text part; `Edit::OnFocus` shows the
+  on-screen keyboard; Enter in a focused field confirms and leaves it; previewed: typed 5, OK closed it) and
+  `0016` (**the game menu was unreachable with the pad**: endless-mobile bound it to Guide, which the Brick
+  lacks → Start = game menu, Select = map, player info moved to the L1 radial). Controls guide written in
+  README.md and `port/README.md` (table + typing + map + getting started). Deployed md5 bde0d800…; the game was
+  running, so `conf/keys.txt` must be deleted again after the owner quits (it keeps the old Start/Select).
+  Owner's idea "lazy texts" (a plugin that shortens the game's text): ~740 000 words of prose in 2 347 missions
+  and 1 881 conversations; a data plugin can only replace whole missions, so it would fork the game's logic and
+  break with every upstream update. Recommended against for now (PLAN.md → Decisions). Not yet verified on the
+  device: 0015, 0016.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

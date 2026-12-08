@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: mandresve <18217976+mandresve@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 10:18:13 -0500
-Subject: [PATCH 09/14] StartConditionsPanel: make the start scenarios
+Subject: [PATCH 09/16] StartConditionsPanel: make the start scenarios
  selectable with the gamepad cursor
 
 The list was only hit-tested in Click(); each visible entry is now also a

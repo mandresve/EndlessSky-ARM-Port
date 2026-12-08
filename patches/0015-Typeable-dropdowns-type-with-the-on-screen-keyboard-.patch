@@ -1,0 +1,72 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:00:49 -0500
+Subject: [PATCH 15/16] Typeable dropdowns: type with the on-screen keyboard;
+ Enter leaves the field
+
+- Edit::OnFocus shows the on-screen keyboard (gamepad in use).
+- Typeable dropdowns (shop quantity, trade multipliers) register their text
+  part as a zone, so the gamepad cursor can select it to type.
+- Enter in a focused field confirms the value and leaves the field (closing
+  the keyboard) instead of acting on the panel below.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/Dropdown.cpp |  5 +++++
+ source/Edit.cpp     | 13 ++++++++++++-
+ 2 files changed, 17 insertions(+), 1 deletion(-)
+
+diff --git a/source/Dropdown.cpp b/source/Dropdown.cpp
+index 31f0160..0e8e766 100644
+--- a/source/Dropdown.cpp
++++ b/source/Dropdown.cpp
+@@ -128,6 +128,11 @@ void Dropdown::Draw()
+ 			AddZone(pz, [this](const Panel::Event &e) {
+ 				DoDropdown(e.pos);
+ 			});
++			// The text part as a zone too, so the gamepad cursor can select it
++			// to type a value (with the on-screen keyboard).
++			Rectangle textZone = Rectangle::FromCorner(Position().TopLeft(),
++				Point(Position().Width() - Position().Height(), Position().Height()));
++			AddZone(textZone, [this]() { SetFocus(true); });
+ 		}
+ 		else
+ 		{
+diff --git a/source/Edit.cpp b/source/Edit.cpp
+index 91dd583..88f4ef1 100644
+--- a/source/Edit.cpp
++++ b/source/Edit.cpp
+@@ -15,6 +15,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ 
+ #include "Edit.h"
+ 
++#include "OnScreenKeyboard.h"
++
+ #include "Color.h"
+ #include "shader/FillShader.h"
+ #include "text/Font.h"
+@@ -188,6 +190,14 @@ bool Edit::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isN
+ 
+ 	switch(key)
+ 	{
++	case SDLK_RETURN:
++	case SDLK_KP_ENTER:
++		// Enter confirms the value: leave the field (which also closes the
++		// on-screen keyboard) without acting on the panel below.
++		if(!HasFocus())
++			return false;
++		SetFocus(false);
++		break;
+ 	case SDLK_TAB:
+ 		if(shift)
+ 			FocusPrev();
+@@ -388,7 +398,8 @@ bool Edit::OnFocus(bool f)
+ #ifdef ES_USE_SDL3
+ 		SDL_StartTextInput(SDL_GetKeyboardFocus());
+ #else
+-		SDL_StartTextInput();
++		// Also shows the on-screen keyboard when a game controller is in use.
++		OnScreenKeyboard::Show(GetUI());
+ #endif
+ 		highlightPos = INVALID_POS;
+ 		UpdateCaret(textHistory.back().second);

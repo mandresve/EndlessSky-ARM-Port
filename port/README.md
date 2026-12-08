@@ -15,20 +15,37 @@ Endless Sky was written for desktops: on devices with 1 GB of RAM it uses reduce
 
 ## Controls
 
-| Button | In flight | In menus |
-|--|--|--|
-| Left stick / D-Pad | Turn, thrust, reverse | Move the selection |
-| A | Land / interact | Accept |
-| B | Afterburner | Back |
-| X | Hyperspace jump | |
-| Y | Radial menu (scan, hail, board, fleet orders…) | |
-| R2 / L2 | Primary / secondary weapons | |
-| R1 / L1 | Next target / select secondary weapon | Next / previous tab |
-| Select | Star map | |
-| Start | Main menu / pause | |
-| Start + Select | Exit | Exit |
+Needs a controller with D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analog sticks.
 
-Everything can be played with the D-Pad and buttons. Buttons can be remapped in-game (to verify).
+| Button | In flight | In menus and panels |
+|--|--|--|
+| D-Pad | Thrust (up), reverse (down), turn (left / right) | Move the selection |
+| Left stick | Steer and thrust | Move the selection |
+| A | Land on a planet or station (press again for another one) | Press the selected button |
+| B | Board the selected ship (disabled ships only) | — |
+| X | Scan the selected ship | — |
+| Y | Hyperspace jump (to the system picked on the map) | — |
+| L2 / R2 | Fire primary / secondary weapons | — |
+| L1 (hold) | Radial menu: fleet orders, fighters, hail, cloak, fast-forward, player info | Conversations: page up |
+| R1 | Select the next secondary weapon | Conversations: page down |
+| Right stick ← / → | Select the next ship / the nearest hostile ship | Map: switch between side panel, map and buttons |
+| Right stick ↑ / ↓ | — | Scroll text and lists |
+| L3 / R3 | Stop the ship / select the nearest asteroid | — |
+| Select | Star map | — |
+| Start | Game menu (save, preferences, quit to the main menu) | — |
+| Select + Start | Quit the game | Quit the game |
+
+**Typing** (pilot name, ship names, quantities): when the game asks for text, an on-screen keyboard opens at the
+bottom of the screen. Move with the D-Pad or the stick and press A on a key, or use **B** delete, **Y** space,
+**X** shift and **Start** accept. Press A on a text field to open the keyboard again.
+
+**On the map** (Select): the left stick moves over the systems, A picks the destination, Y (in flight) jumps.
+
+**Getting started:** you begin landed on New Boston. A pilot's first steps: *Job Board* for missions (A on
+"Accept"), *Trading* to buy cargo cheap and sell it elsewhere, *Shipyard* and *Outfitter* to upgrade, *Depart* to
+take off. In flight, Select opens the map to pick a destination, Y jumps there, A lands. Missions show their
+destination on the map; the game's [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual)
+explains the rest.
 
 ## Saves
 

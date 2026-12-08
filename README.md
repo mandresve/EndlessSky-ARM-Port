@@ -45,23 +45,39 @@ Alternatively, extract the ZIP into your firmware's `ports` folder, so that it h
 
 ## Controls
 
-Planned default layout (Phase 4 of the plan; it will be confirmed by playing). The game reads the controller itself
-through PortMaster's SDL mapping; endless-mobile also lets you remap every button in-game.
+The minimum controller is the TrimUI Brick Pro's: D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog
+sticks** (the game has too many actions for fewer controls). The game reads the controller through PortMaster's SDL
+mapping; buttons can be remapped in Preferences → Controls → *Game Controllers*. Default layout:
 
-| Button | In flight | In menus |
+| Button | In flight | In menus and panels |
 |---|---|---|
-| Left stick / D-Pad | Turn, thrust, reverse | Move the selection |
-| A | Land / interact | Accept |
-| B | Afterburner | Back |
-| X | Hyperspace jump | — |
-| Y | Radial menu (scan, hail, board, fleet orders…) | — |
-| R2 / L2 | Primary / secondary weapons | — |
-| R1 / L1 | Next target / select secondary weapon | Next / previous tab |
+| D-Pad | Thrust (up), reverse (down), turn (left / right) | Move the selection |
+| Left stick | Steer and thrust | Move the selection |
+| A | Land on a planet or station (press again for another one) | Press the selected button |
+| B | Board the selected ship (disabled ships only) | — |
+| X | Scan the selected ship | — |
+| Y | Hyperspace jump (to the system picked on the map) | — |
+| L2 / R2 | Fire primary / secondary weapons | — |
+| L1 (hold) | Radial menu: fleet orders, fighters, hail, cloak, fast-forward, player info | Conversations: page up |
+| R1 | Select the next secondary weapon | Conversations: page down |
+| Right stick ← / → | Select the next ship / the nearest hostile ship | Map: switch between side panel, map and buttons |
+| Right stick ↑ / ↓ | — | Scroll text and lists |
+| L3 / R3 | Stop the ship / select the nearest asteroid | — |
 | Select | Star map | — |
-| Start | Main menu / pause | — |
-| Start + Select | Exit | Exit |
+| Start | Game menu (save, preferences, quit to the main menu) | — |
+| Select + Start | Quit the game | Quit the game |
 
-Everything is meant to be playable with the D-Pad and buttons alone.
+**Typing** (pilot name, ship names, quantities): when the game asks for text, an on-screen keyboard opens at the
+bottom of the screen. Move with the D-Pad or the stick and press A on a key, or use **B** delete, **Y** space,
+**X** shift and **Start** accept. Press A on a text field to open the keyboard again.
+
+**On the map** (Select): the left stick moves over the systems, A picks the destination, Y (in flight) jumps.
+
+**Getting started:** you begin landed on New Boston. A pilot's first steps: *Job Board* for missions (A on
+"Accept"), *Trading* to buy cargo cheap and sell it elsewhere, *Shipyard* and *Outfitter* to upgrade, *Depart* to
+take off. In flight, Select opens the map to pick a destination, Y jumps there, A lands. Missions show their
+destination on the map; the game's [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual)
+explains the rest.
 
 ## Compatibility
 

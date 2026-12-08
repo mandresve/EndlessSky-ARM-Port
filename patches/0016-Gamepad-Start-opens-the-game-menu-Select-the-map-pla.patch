@@ -1,0 +1,51 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:02:46 -0500
+Subject: [PATCH 16/16] Gamepad: Start opens the game menu, Select the map;
+ player info in the radial menu
+
+endless-mobile bound the game menu to the Guide button, which many
+handhelds lack (SDL can't see the Brick Pro's), so there was no way to save
+or quit to the main menu with the pad in flight.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/GameData.cpp  | 8 +++++---
+ source/MainPanel.cpp | 4 +++-
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/source/GameData.cpp b/source/GameData.cpp
+index c164728..1fcde48 100644
+--- a/source/GameData.cpp
++++ b/source/GameData.cpp
+@@ -225,9 +225,11 @@ void GameData::LoadSettings()
+ 		Command::SetControllerButton(Command::BOARD, SDL_CONTROLLER_BUTTON_B);
+ 		Command::SetControllerButton(Command::SCAN, SDL_CONTROLLER_BUTTON_X);
+ 		Command::SetControllerButton(Command::JUMP, SDL_CONTROLLER_BUTTON_Y);
+-		Command::SetControllerButton(Command::INFO, SDL_CONTROLLER_BUTTON_BACK);
+-		Command::SetControllerButton(Command::MENU, SDL_CONTROLLER_BUTTON_GUIDE);
+-		Command::SetControllerButton(Command::MAP, SDL_CONTROLLER_BUTTON_START);
++		// Port: many handhelds have no Guide button (SDL can't see the Brick
++		// Pro's), so Start opens the menu and Select the map; player info is
++		// in the L1 radial menu.
++		Command::SetControllerButton(Command::MENU, SDL_CONTROLLER_BUTTON_START);
++		Command::SetControllerButton(Command::MAP, SDL_CONTROLLER_BUTTON_BACK);
+ 		Command::SetControllerButton(Command::STOP, SDL_CONTROLLER_BUTTON_LEFTSTICK);
+ 		Command::SetControllerButton(Command::NEAREST_ASTEROID, SDL_CONTROLLER_BUTTON_RIGHTSTICK);
+ 		Command::SetControllerButton(Command::SELECT, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER);
+diff --git a/source/MainPanel.cpp b/source/MainPanel.cpp
+index 88cbc91..2ec79b6 100644
+--- a/source/MainPanel.cpp
++++ b/source/MainPanel.cpp
+@@ -610,8 +610,10 @@ bool MainPanel::ControllerButtonDown(SDL_GameControllerButton	button)
+ 			selection->AddOption(Command::HAIL);
+ 		if(canCloak)
+ 			selection->AddOption(Command::CLOAK);
+-		// The D-Pad no longer toggles fast-forward (it flies the ship).
++		// The D-Pad no longer toggles fast-forward (it flies the ship), and
++		// Select opens the map instead of the player info.
+ 		selection->AddOption(Command::FASTFORWARD);
++		selection->AddOption(Command::INFO);
+ 		GetUI().Push(selection);
+ 		return true;
+ 	}

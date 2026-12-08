@@ -437,3 +437,13 @@ The GLES-without-GLVND CMake patch, the on-screen keyboard for pads, zoom by res
 - PortMaster: https://github.com/PortsMaster/PortMaster-New (`AGENTS.md`, `.github/PULL_REQUEST_TEMPLATE.md`), https://portmaster.games/ (packaging guide), the `ports.json` catalogue of the latest release.
 - 0rbe: `Documentos/R&D Personal/Trimui_Orbe/` (`CLAUDE.md`, `Makefile`, `docs/BUILD.md`, `docs/PORTMASTER.md`, `port/`, `src/pak/launch.sh`, `src/input_sdl.c`, `src/input.c`, `src/cursor.c`, `src/haptics_dev.c`, `testing-discord.md`, `docs/logs/2026-11-15-brick-pro-orbe-log.txt`).
 - Why Endless Sky (summary of the 2026-12-05 research, whose documents were deleted): popular (~7.8k★, on Steam), fully free (RTR), not on PortMaster, an official GLES option and a fork with gamepad support, and its design resolution (1024×768) matches the Brick and Brick Pro. Alternatives if it falls through: DDNet, Hedgewars and Techmino.
+
+### Considered and deferred: shorter texts ("lazy texts", owner's idea, 2026-12-08)
+
+The game holds ~740 000 words of prose (2 347 missions, 1 881 conversations). A plugin can't change only a
+mission's text: redefining a mission replaces all of it (conditions, triggers, rewards), so shortened copies would
+fork the game's logic and drift with each upstream release; summarising that much text by machine risks errors in
+plot-critical instructions. Readability is handled instead by the UI zoom, the 14/16/18 font, scrolling with the
+right stick / L1-R1 and left alignment (Preferences → Text alignment). Revisit only for a narrow, stable set (e.g.
+the generic job board texts) if the owner still wants it after playing.
+

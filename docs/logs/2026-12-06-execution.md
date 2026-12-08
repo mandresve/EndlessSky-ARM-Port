@@ -172,3 +172,14 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   Phase 4 and docs/TESTING.md updated.
 - Deployed binary md5 99f146a3… and the plugin (with the font). The owner's saved font index 1 now means 16.
 - Owner verified 0012 and 0014 on the Brick: fonts 14/16/18 fine; conversation scrolls with the right stick and L1/R1; the scenario story scrolls with the right stick.
+- Owner asked for the controls guide and the keyboard in quantity fields. The "casillas de cantidad" are typeable
+  `Dropdown`s (an `Edit`) whose only zone was the drop arrow: `patches/0015` adds a zone on the text part,
+  `Edit::OnFocus` shows the on-screen keyboard, and Enter in a focused field leaves it (so the keyboard closes;
+  before, Enter fell through to the panel). Preview (outfitter, ES_ONSCREEN_KEYBOARD=1): typed 52 and 5, OK closed.
+- While writing the guide: `Command::MENU` was bound to the Guide button, which SDL doesn't see on the Brick, so
+  the game menu (save / quit to the main menu) was unreachable in flight with the pad. `patches/0016`: Start =
+  menu, Select = map (PLAN's proposal), player info in the L1 radial menu.
+- Controls guide in README.md and port/README.md.
+- "Lazy texts" idea measured: 1.62 M words in data/, ~740 000 of them prose (backquoted lines); 2 347 missions,
+  1 881 conversations. Deferred, reasons in PLAN.md.
+- Deployed md5 bde0d800…; the game was running, `conf/keys.txt` deleted (to delete again after the owner quits).
