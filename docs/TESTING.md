@@ -16,7 +16,7 @@ This document says how the port is made ready for that, and how tester reports a
 | Firmware libraries | glibc and SDL2 versions differ per CFW (the Brick: glibc 2.33, SDL2 2.30.8) | needs glibc ≥ 2.29, GLIBCXX ≥ 3.4.26, SDL2 ≥ 2.0.20; everything else static | `make check-bin`; `ldd` on the tester's device if it fails to start |
 | Display stack | fbdev/KMS (most), sway/Wayland (ROCKNIX) | `SDL_WINDOW_FULLSCREEN_DESKTOP`, follow window-size events, `pm_platform_helper` | the diagnostics: window and drawable size, after any resize |
 | Screen shape | 640×480 and 1024×768 (4:3), 720×720 (1:1), 1280×720 / 1920×1080 (16:9), 480×320 / 960×640 (3:2) | the game draws at the real resolution; UI zoom chosen from the screen size (Phase 5) | screenshots of the main panels at each size (Phase 5), then on devices |
-| Controller | built-in pads reported as Xbox 360 or vendor pads; Nintendo (A right) or Xbox (A bottom) labels; 0, 1 or 2 sticks; analog or digital L2/R2; no Guide button on some | SDL GameController API with PortMaster's mapping; **minimum: the Brick Pro's pad — D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analog sticks** (devices with fewer controls are not supported); L3/R3 and Guide only as extras; in-game remapping (endless-mobile's `GamepadPanel`) | the diagnostics: pad name, GUID and mapping; `ES_DEBUG_INPUT=1` logs every press |
+| Controller | built-in pads reported as Xbox 360 or vendor pads; Nintendo (A right) or Xbox (A bottom) labels; 0, 1 or 2 sticks; analog or digital L2/R2; no Guide button on some | SDL GameController API with PortMaster's mapping; **minimum: the Brick Pro's pad — D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analog sticks** (devices with fewer controls are not supported); L3/R3, F1/F2 and Guide only as extras; every game action can be rebound in Preferences → Controls; extra buttons a firmware's mapping leaves out come from `port/controller extras.txt` (by GUID and raw button count) | the diagnostics: pad name, GUID, raw button count and mapping |
 | Packaging | autoinstall zip, manual extraction, exFAT/FAT32/ext4 SD cards | no symlinks; script and folder at the zip root; data under `gamedata/` | `make port` checks (Phase 7) |
 
 Rules that follow from this (also in CLAUDE.md):
@@ -26,29 +26,29 @@ Rules that follow from this (also in CLAUDE.md):
   size, GL limits, RAM, what the pad reports).
 - **The SDL mapping decides what "A" is.** On the Brick SDL's `a` is the right button (Nintendo labels); on Xbox-style
   pads it's the bottom one. The port follows SDL (accept = `a`, back = `b`), as other PortMaster ports do. A wrong
-  mapping for a device is fixed in PortMaster's `gamecontrollerdb.txt` (report it to PortMaster), and meanwhile with
-  the in-game remapping — never with a device-specific table in the game.
+  mapping for a device is fixed in PortMaster's `gamecontrollerdb.txt` (report it to PortMaster); meanwhile the game
+  actions can be rebound in Preferences → Controls (menu navigation stays on SDL's `a` / `b`). The only
+  device knowledge the port carries is data: `port/controller extras.txt`, for buttons a mapping leaves out.
 - **A fix for one device must not change another.** Every fix is re-checked on the Brick Pro (4:3, 1 GB) before it
   ships.
 
 ## 2. Diagnostics the port prints (so a tester's log is enough)
 
-A tester's `log.txt` must answer "what device, what screen, what GPU, what pad, how much memory" without asking.
-Planned as a small patch (Phase 2/4), printed once at start and after window-size changes:
+A tester's `log.txt` answers "what device, what screen, what GPU, what pad, how much memory" without asking. The
+game prints at start (the format; the SDL version, texture size and GLES version shown are the Brick Pro's from
+Phase 0):
 
 ```
-port: Endless Sky 0.11.4-64-… (endlesssky.aarch64, built <date>)
-system: Linux <kernel>; glibc <x>; RAM total <MB>, available <MB>
-sdl: compiled 2.0.20, linked <x.y.z>; video driver <name>; audio driver <name>
-display: mode <w>×<h> @ <Hz>; window <w>×<h>; drawable <w>×<h>; aspect <ratio>; UI zoom <n>%
-gl: <GL_VENDOR> | <GL_RENDERER> | <GL_VERSION>; max texture <n>; ETC2 yes/no
-pad: "<name>" guid <guid> mapping "<SDL mapping string>"   (one line per controller)
-memory: peak RSS <MB> at <menu|flight|…>   (Phase 3)
+| I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux <kernel>.
+INFO: Added controller <name>, GUID <guid>, <n> raw buttons, mapping: <SDL mapping string>
+| I | sdl: linked 2.30.8, video driver <name>; display 1024x768 @ 60 Hz; window 1024x768; drawable 1024x768; UI zoom 120%
+gl: <GL_VENDOR> | <GL_RENDERER> | OpenGL ES 3.2 …; max texture 8192
+memory: RAM total <MB> MB, available <MB> MB
 ```
 
-With `ES_DEBUG_INPUT=1` in the environment the game also logs every controller event (`pad button a`, `pad axis
-lefty -32000`), which tells which physical button sends what. The launch script stays standard; nothing
-device-specific is added to it.
+A line `INFO: Controller extras for <guid>: …` means `port/controller extras.txt` added buttons to the mapping.
+Still to do (PLAN.md §4.0): peak memory, and `ES_DEBUG_INPUT=1` to log every controller event. Until then, ask
+which physical button did what.
 
 ## 3. Handling a report
 
@@ -95,3 +95,36 @@ What happened:     (a photo of the screen helps)
 Controls:          did A accept and B go back? anything not working?
 Files:             ports/endlesssky/log.txt and ports/endlesssky/conf/errors.txt
 ```
+
+## 6. Screenshots on the device
+
+PortMaster wants screenshots captured on a real device. The game saves its next frame as a BMP in its config
+folder when it receives `SIGUSR1`, so no button is needed:
+
+```sh
+ssh root@<ip> 'kill -USR1 $(pidof endlesssky.aarch64)'      # while the owner plays the scene
+# → ports/endlesssky/conf/screenshot-<n>.bmp (and "Saved …" in errors.txt)
+```
+
+Copy the BMP to the Mac, then scale and compress it: `sips -s format png -z 480 640 shot.bmp --out port/screenshot.png`
+and `pngquant` until it is under 100 KB. Delete the BMPs from the device afterwards.
+
+## 7. Beta checklist (before the Discord testing thread)
+
+The zip from `make port` must pass this on the Brick Pro, installed the way testers install it (autoinstall),
+with a fresh `conf/` (no saved pilot, no `keys.txt`):
+
+- [ ] PortMaster installs `endlesssky.zip` from `autoinstall`; **Endless Sky** shows up in Ports and starts.
+- [ ] `log.txt` has the diagnostics (§2) and the F1/F2 line (`Controller extras for 0300a384…`).
+- [ ] New pilot: the random name is accepted; the on-screen keyboard types another one.
+- [ ] Planet: every button with the D-Pad; B goes back from each screen; L1 opens player info.
+- [ ] Job Board: pick and accept a mission; B leaves the board.
+- [ ] Trading, Outfitter (Quantity box with the keyboard), Shipyard, Bank, Hire Crew, Spaceport fit the screen.
+- [ ] Depart; fly with the D-Pad and the left stick; L2 / R2 fire; R3 afterburner; L3 stops.
+- [ ] Select opens the map; pick a system with the stick and A; B closes; Y jumps; A lands.
+- [ ] L1 radial menu: help, pause, fast-forward, *Fleet orders* (sub-menu with A).
+- [ ] Preferences → Controls: rows say "Button" and "L1 menu"; F1 and F2 can be assigned and work in flight.
+- [ ] Help messages name the controller's buttons, never keys or the mouse.
+- [ ] Start → Quit returns to the firmware; relaunching keeps the pilot. Select + Start also quits.
+- [ ] Memory: `MemAvailable` stays above ~50 MB in flight (`probe/memlog.sh`).
+- [ ] Screenshot captured on the device (§6) for `port/screenshot.png`.

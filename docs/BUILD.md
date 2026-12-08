@@ -15,6 +15,7 @@ commit pinned in `UPSTREAM` plus the patch series in `patches/`.
 make image    # Ubuntu 20.04 arm64, g++-10, static deps, SDL2 2.0.20 for linking
 make src      # endless-mobile at UPSTREAM (+ its release tag) → ~/dev/endlesssky-port/endless-mobile, applies patches/
 make build    # configure + compile + strip → ~/dev/endlesssky-port/build/endlesssky.aarch64, then make check-bin
+make stage && make port    # the PortMaster folder and zip (see Package)
 ```
 
 `make shell` opens a shell in the build container.
@@ -41,14 +42,35 @@ make build    # configure + compile + strip → ~/dev/endlesssky-port/build/endl
 
 ## Patches (`patches/`, branch `portmaster`)
 
-1. `CMake: with ES_GLES, link GLESv2 directly and don't require GLEW` — handheld firmwares have no GLVND.
-2. `GameWindow: build against SDL 2.0.20 headers` — `SDL_HINT_VIDEODRIVER` (2.0.22+) only in headless mode.
-3. `ConversationPanel: pre-fill a random pilot name` — a new game needs a name and a pad can't type one.
-4. `UI: move the gamepad cursor with the D-Pad in menus` — only the left stick did.
-5. `DialogPanel: make the dialog buttons selectable with the gamepad cursor` — dialogs had no zones.
+28 patches on endless-mobile release 64; each file's header explains its change. By topic:
+
+| Topic | Patches | What |
+|---|---|---|
+| Build | 0001, 0002 | Link GLESv2 directly (no GLVND on handhelds); build against SDL 2.0.20 headers |
+| Startup and diagnostics | 0003, 0027, 0028 | Random pre-filled pilot name; screenshots on `SIGUSR1`; display / GL / RAM lines in the log |
+| Screen | 0007, 0008, 0014, 0025 | Zoom in on 4:3 screens (120 % default), 18 px UI font (14/16/18), job board fits narrow screens |
+| Every screen with the pad | 0004–0006, 0009, 0010, 0015, 0017–0019, 0023, 0024 | Cursor zones for dialogs, preferences, scenarios, gamerules, shops, fleet list, ship info, logbook; D-Pad drives lists |
+| Typing | 0011, 0015 | On-screen keyboard for names and quantity boxes |
+| Pad bindings and hints | 0012, 0013, 0016, 0020–0022, 0026 | D-Pad flies, right stick scrolls, Start / Select / L1 / R3, B goes back, radial menu with every command and fleet orders, pad-only Controls page, hints name pad buttons, F1 / F2 from `controller extras.txt` |
 
 To change the game: commit on branch `portmaster` in `~/dev/endlesssky-port/endless-mobile`, then `make patches`
 and commit `patches/` here. `make src` rebuilds the clone from scratch with them.
+
+## Package
+
+```sh
+make stage    # → ~/dev/endlesssky-port/out/endlesssky/: binary, gamedata (Android .ktx images, sounds, data,
+              #   the handheld_layout plugin from tools/make_layout.py and port/plugin/help.txt, controller extras)
+make port     # adds port.json, gameinfo.xml, README.md, the screenshot and licenses/, checks PortMaster's rules
+              #   (CRLF, script header, JSON, symlinks, files > 90 MB) and writes out/endlesssky.zip
+```
+
+## Testing without the device
+
+`tools/preview.sh` runs the aarch64 binary headless in Docker (Xvfb + Mesa; image from `docker/preview/`:
+`docker build -t endlesssky-preview:jammy docker/preview`) and drives it with a virtual Xbox 360 controller only
+(`tools/vpad.py`; no mouse or keyboard, CLAUDE.md rule 10). Steps: `pad:`, `stick:`, `down:` / `up:`, `wait:`,
+`shot:`, `usr1`. See the script's header.
 
 ## Expected result
 
@@ -56,7 +78,7 @@ and commit `patches/` here. `make src` rebuilds the clone from scratch with them
 
 - NEEDED: `libSDL2-2.0.so.0`, `libGLESv2.so.2`, `libstdc++.so.6`, `libm.so.6`, `libgcc_s.so.1`, `libc.so.6`,
   `libpthread.so.0`, `libdl.so.2`, `ld-linux-aarch64.so.1` — only system libraries PortMaster allows.
-- Highest `GLIBC_2.29`, `GLIBCXX_3.4.26`, `CXXABI_1.3.9`. Size ~5.6 MB stripped.
+- Highest `GLIBC_2.29`, `GLIBCXX_3.4.26`, `CXXABI_1.3.9` (unchanged by every patch so far). About 5.6 MB stripped.
 - All 81 SDL functions it imports exist in SDL 2.0.20.
 
 ## Harmless messages

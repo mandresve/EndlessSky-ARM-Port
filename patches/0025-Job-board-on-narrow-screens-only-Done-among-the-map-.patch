@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: mandresve <18217976+mandresve@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 13:07:32 -0500
-Subject: [PATCH 25/25] Job board on narrow screens: only Done among the map
+Subject: [PATCH 25/29] Job board on narrow screens: only Done among the map
  buttons, title fits between the lists, B goes back from the lists
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>

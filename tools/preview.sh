@@ -8,11 +8,12 @@
 #   tools/preview.sh [-s WxH] [-z ZOOM] [-c CONFDIR] NAME [STEP ...]
 #
 # STEPs:
-#   pad:BUTTON[:SECONDS]       press a button: a b x y lb rb back start ls rs up down left right (D-Pad)
+#   pad:BUTTON[:SECONDS]       press a button: a b x y lb rb back start ls rs f1 f2 up down left right (D-Pad)
 #   stick:AXIS:VALUE[:SECONDS] push a stick or trigger: lx ly rx ry (-1..1, ly/ry -1 = up), lt rt (0..1)
 #   down:BUTTON / up:BUTTON    hold a button down / let it go (e.g. L1 + stick for the radial menu)
 #   wait:SECONDS
 #   shot:NAME                  saves $WORK/preview/shots/NAME.png
+#   usr1                       sends SIGUSR1: the game saves its next frame as CONFDIR/screenshot-N.bmp
 #
 # The game starts with a fresh config unless -c names a config directory under $WORK (kept between runs, so a
 # saved pilot can be reused). -z sets the UI zoom (default: the game's).
@@ -31,7 +32,7 @@ while getopts s:z:c: opt; do
 	esac
 done
 shift $((OPTIND - 1))
-[ $# -ge 1 ] || { sed -n '2,18p' "$0"; exit 2; }
+[ $# -ge 1 ] || { sed -n '2,19p' "$0"; exit 2; }
 NAME=$1; shift
 
 mkdir -p "$WORK/preview/shots"
@@ -79,6 +80,7 @@ docker run --rm --privileged -v /dev/input:/dev/input --device /dev/uinput -v "$
 				echo "axis $a $v $t" >&3; sleep 0.6 ;;
 			down:*|up:*) echo "${step%%:*} ${step#*:}" >&3; sleep 0.6 ;;
 			wait:*) sleep "${step#wait:}" ;;
+			usr1) kill -USR1 $PID; sleep 1 ;;
 			shot:*) sleep 0.4; import -window root "$WORK/preview/shots/${step#shot:}.png"; echo "shot ${step#shot:}" ;;
 			*) echo "unknown step $step (mouse and keyboard steps are not allowed)"; exit 2 ;;
 		esac

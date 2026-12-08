@@ -1,0 +1,9 @@
+# Extra controller buttons that the firmware's mapping leaves out. Read by the game at start-up (GamePad.cpp).
+# Each line: <SDL GUID> <number of raw buttons> <SDL mapping fields to add>
+# A line applies only to a controller with that GUID and exactly that many raw buttons, and only if its mapping
+# has no such field yet. Mapped buttons show up in Preferences > Controls (paddle1 = "F1", paddle2 = "F2") and
+# are unbound by default. The controller's GUID and raw button count are printed to log.txt at start-up.
+
+# TrimUI Brick / Brick Pro ("TRIMUI Player1"): F1 = KEY_F1 (raw button 11), F2 = KEY_F2 (raw button 12).
+# Raw buttons: 11 pad buttons, then F1, F2, volume down, volume up, Menu (15).
+0300a3845e0400008e02000014010000 16 paddle1:b11,paddle2:b12

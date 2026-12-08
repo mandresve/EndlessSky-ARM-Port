@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 13:36:26 -0500
+Subject: [PATCH 29/29] Job board: the narrow-screen layout up to 1200 logical
+ pixels (1280x720 at 120 % overlapped)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/MapPanel.cpp | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/source/MapPanel.cpp b/source/MapPanel.cpp
+index 31c7b9b..a428c64 100644
+--- a/source/MapPanel.cpp
++++ b/source/MapPanel.cpp
+@@ -691,7 +691,7 @@ void MapPanel::FinishDrawing(const string &buttonCondition)
+ 	// Always use small screen layout for android. On handheld screens the job
+ 	// board (missions panel) only keeps "Done": the other map buttons overlap
+ 	// the mission's details there (the map's modes are a Select press away).
+-	const bool narrowMissions = buttonCondition == "is missions" && Screen::Width() < 1000;
++	const bool narrowMissions = buttonCondition == "is missions" && Screen::Width() < 1200;
+ 	const Interface *mapButtonUi = GameData::Interfaces().Get(narrowMissions
+ 		? "map buttons (simplified)" : "map buttons (small screen)");
+ 	mapButtonUi->Draw(info, this);
+@@ -1633,7 +1633,7 @@ void MapPanel::DrawSelectedSystem()
+ {
+ 	const Sprite *sprite = SpriteSet::Get("ui/selected system");
+ 	// Narrow screens: on the job board, fit between its mission lists.
+-	const double maxWidth = (Screen::Width() < 1000 && buttonCondition == "is missions")
++	const double maxWidth = (Screen::Width() < 1200 && buttonCondition == "is missions")
+ 		? Screen::Width() - 2. * 280. : sprite->Width();
+ 	const double scale = min(1., maxWidth / sprite->Width());
+ 	SpriteShader::Draw(sprite, Point(0., Screen::Top() + .5f * sprite->Height() * scale), scale);

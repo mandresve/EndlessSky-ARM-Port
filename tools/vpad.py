@@ -12,7 +12,7 @@ Creates the controller, then reads commands from FIFO, one per line:
                               0 leaves it there)
   quit
 
-BUTTON: a b x y lb rb back start guide ls rs up down left right
+BUTTON: a b x y lb rb back start guide ls rs f1 f2 up down left right
 AXIS:   lx ly rx ry lt rt  (ly/ry: -1 is up)
 
 Used by tools/preview.sh (steps pad:..., stick:...). SDL sees it as "Xbox 360 Controller", which its built-in
@@ -27,6 +27,8 @@ BUTTONS = {
     "a": e.BTN_SOUTH, "b": e.BTN_EAST, "x": e.BTN_NORTH, "y": e.BTN_WEST,
     "lb": e.BTN_TL, "rb": e.BTN_TR, "back": e.BTN_SELECT, "start": e.BTN_START, "guide": e.BTN_MODE,
     "ls": e.BTN_THUMBL, "rs": e.BTN_THUMBR,
+    # Like the TrimUI Brick's F1 / F2: keyboard keys on the pad's device (SDL raw buttons 11 and 12).
+    "f1": e.KEY_F1, "f2": e.KEY_F2,
 }
 HAT = {"up": (e.ABS_HAT0Y, -1), "down": (e.ABS_HAT0Y, 1), "left": (e.ABS_HAT0X, -1), "right": (e.ABS_HAT0X, 1)}
 STICK = AbsInfo(value=0, min=-32768, max=32767, fuzz=16, flat=128, resolution=0)

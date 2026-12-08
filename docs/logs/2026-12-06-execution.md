@@ -212,3 +212,13 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   hiring, spaceport, news; +80 for the job board details, which also get a `from` for align-only sprites) and
   patch 0025 (job board: only Done among the map buttons on narrow screens, title bar fits between the lists,
   B not swallowed by the mission lists). Previewed pad-only; deployed (md5 0902bce3...).
+- 2026-12-08, first beta. Owner: prepare everything for the first playable beta (Discord testing thread next),
+  emphasis on controls, and make the Brick's F1/F2 assignable. The Brick's pad device ("TRIMUI Player1") lists
+  KEY_F1 and KEY_F2 in its key bitmap (`/proc/bus/input/devices`); SDL numbers BTN_* codes first and then the low
+  codes, so F1 = b11, F2 = b12 (Menu = KEY_HOMEPAGE = b15, as measured in Phase 0). PortMaster's mapping omits
+  them → `port/controller extras.txt` + patch 0026 (matched by GUID and raw button count, so another device with
+  the same GUID but other keys is left alone). Verified with the virtual controller, which now also sends KEY_F1/F2:
+  assigned in Controls, F1 landed the ship. Controls page cleaned up for the pad. Patches 0027 (SIGUSR1
+  screenshot), 0028 (diagnostics), 0029 (job board at 1280x720). PortMaster package: port.json, gameinfo.xml,
+  licenses (Debian copyright files from the build image; OpenAL Soft 1.23.1 and libavif 1.0.4 from their tags),
+  `make port`, zip 96 MB. Docs rewritten for the beta; beta checklist in docs/TESTING.md §7.

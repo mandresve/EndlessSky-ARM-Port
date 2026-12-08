@@ -1,0 +1,260 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 13:21:44 -0500
+Subject: [PATCH 26/29] Gamepad: F1 / F2 extra buttons, pad-oriented Controls
+ page
+
+- "controller extras.txt" in the resources adds mapping fields that the
+  firmware's mapping leaves out (the TrimUI Brick's F1 / F2 as paddle1 /
+  paddle2), matched by GUID and raw button count; shown as F1 / F2 and
+  unbound by default.
+- The controller's GUID, raw button count and mapping are logged at start.
+- Controls page with a controller: the cursor starts on the first row,
+  headers say Navigation / Button, mouse turning and fullscreen are hidden,
+  and unbound commands that the L1 radial menu offers say "L1 menu" or
+  "L1 > Fleet" (shared with the hints through Command::PadMenuName).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/Command.cpp          | 38 ++++++++++++++++++++-------
+ source/Command.h            |  2 ++
+ source/GamePad.cpp          | 51 ++++++++++++++++++++++++++++++++++++-
+ source/PreferencesPanel.cpp | 27 +++++++++++++++++++-
+ source/PreferencesPanel.h   |  2 ++
+ 5 files changed, 109 insertions(+), 11 deletions(-)
+
+diff --git a/source/Command.cpp b/source/Command.cpp
+index 14ee4f4..9e8afd0 100644
+--- a/source/Command.cpp
++++ b/source/Command.cpp
+@@ -157,16 +157,13 @@ string Command::ReplaceNamesWithKeys(const string &text)
+ 		string name = it.first.ButtonName();
+ 		if(name == "(Not Set)")
+ 		{
+-			static const Command RADIAL = DEPLOY | HAIL | CLOAK | FASTFORWARD | INFO | TURRET_TRACKING
+-				| NEAREST_ASTEROID | MESSAGE_LOG | HELP | PAUSE;
+-			static const Command FLEET = FIGHT | GATHER | HOLD_POSITION | HOLD_FIRE | HARVEST | AMMO | SCAN_ORDER
+-				| FLEET_FORMATION;
+-			if(RADIAL.Has(it.first))
+-				name = "L1 menu: " + it.second;
+-			else if(FLEET.Has(it.first))
+-				name = "L1 menu > Fleet orders: " + it.second.substr(it.second.find(':') + 2);
+-			else
++			const string menu = it.first.PadMenuName();
++			if(menu.empty())
+ 				name = "(no button)";
++			else if(menu == "L1 menu")
++				name = menu + ": " + it.second;
++			else
++				name = menu + ": " + it.second.substr(it.second.find(':') + 2);
+ 		}
+ 		subs['<' + it.second + '>'] = '"' + name + '"';
+ 	}
+@@ -176,6 +173,23 @@ string Command::ReplaceNamesWithKeys(const string &text)
+ 
+ 
+ 
++// Where a command without a pad button can be found: "L1 menu" (the flight
++// radial menu), "L1 menu > Fleet orders" (its sub-menu), or "" if nowhere.
++string Command::PadMenuName() const
++{
++	static const Command RADIAL = DEPLOY | HAIL | CLOAK | FASTFORWARD | INFO | TURRET_TRACKING
++		| NEAREST_ASTEROID | MESSAGE_LOG | HELP | PAUSE;
++	static const Command FLEET = FIGHT | GATHER | HOLD_POSITION | HOLD_FIRE | HARVEST | AMMO | SCAN_ORDER
++		| FLEET_FORMATION;
++	if(RADIAL.Has(*this))
++		return "L1 menu";
++	if(FLEET.Has(*this))
++		return "L1 menu > Fleet orders";
++	return "";
++}
++
++
++
+ // True if hints and help should name game controller buttons.
+ bool Command::UsesGamePad()
+ {
+@@ -209,6 +223,12 @@ string Command::PadButtonName(int button)
+ 		case SDL_CONTROLLER_BUTTON_DPAD_DOWN: return "D-Pad down";
+ 		case SDL_CONTROLLER_BUTTON_DPAD_LEFT: return "D-Pad left";
+ 		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: return "D-Pad right";
++		// Extra buttons: the TrimUI Brick's F1 / F2 (port's "controller extras.txt"),
++		// the back paddles on other pads.
++		case SDL_CONTROLLER_BUTTON_PADDLE1: return "F1";
++		case SDL_CONTROLLER_BUTTON_PADDLE2: return "F2";
++		case SDL_CONTROLLER_BUTTON_PADDLE3: return "F3";
++		case SDL_CONTROLLER_BUTTON_PADDLE4: return "F4";
+ 		default: break;
+ 	}
+ 	const char *name = GamePad::ButtonDescription(button);
+diff --git a/source/Command.h b/source/Command.h
+index 778f5ee..66e0f86 100644
+--- a/source/Command.h
++++ b/source/Command.h
+@@ -110,6 +110,8 @@ public:
+ 	// In the given text, replace any instances of command names (in angle
+ 	// brackets) with key names (in quotes).
+ 	static std::string ReplaceNamesWithKeys(const std::string &text);
++	// Where a command without a pad button is found ("L1 menu", ...), or "".
++	std::string PadMenuName() const;
+ 	// True if hints should name game controller buttons (one is connected).
+ 	static bool UsesGamePad();
+ 	// Player-facing names of controller buttons and axes ("L1", "D-Pad up").
+diff --git a/source/GamePad.cpp b/source/GamePad.cpp
+index 91fdb4b..ec189e6 100644
+--- a/source/GamePad.cpp
++++ b/source/GamePad.cpp
+@@ -19,6 +19,7 @@ PARTICULAR PURPOSE.  See the GNU General Public License for more details.
+ #include <map>
+ #include <memory>
+ #include <set>
++#include <sstream>
+ #include <string>
+ 
+ #include <SDL2/SDL.h>
+@@ -109,12 +110,53 @@ namespace {
+ 		return ret;
+ 	}
+ 
++	// Extra buttons that the firmware's mapping leaves out (for example the
++	// TrimUI Brick's F1 and F2), read from "controller extras.txt" in the game's
++	// resources. Each line: <GUID> <number of raw buttons> <mapping fields>.
++	// A line applies only to a controller with that GUID and exactly that many
++	// raw buttons (the same GUID can come with other buttons on other devices),
++	// and only if its mapping doesn't have the first field yet.
++	void AddExtraButtons()
++	{
++		const std::filesystem::path path = Files::Resources() / "controller extras.txt";
++		if(!Files::Exists(path))
++			return;
++		char guid[64];
++		SDL_JoystickGetGUIDString(g_guid, guid, sizeof(guid));
++		const int buttons = SDL_JoystickNumButtons(SDL_GameControllerGetJoystick(g_gc));
++		std::istringstream lines(Files::Read(path));
++		std::string line;
++		while(std::getline(lines, line))
++		{
++			std::istringstream words(line);
++			std::string lineGuid, fields;
++			int lineButtons = 0;
++			if(line.empty() || line[0] == '#' || !(words >> lineGuid >> lineButtons >> fields))
++				continue;
++			if(lineGuid != guid || lineButtons != buttons)
++				continue;
++			std::shared_ptr<char> current(SDL_GameControllerMapping(g_gc), SDL_free);
++			if(!current)
++				return;
++			std::string mapping = current.get();
++			if(mapping.find("," + fields.substr(0, fields.find(':') + 1)) != std::string::npos)
++				return;
++			if(mapping.back() != ',')
++				mapping += ',';
++			mapping += fields;
++			if(SDL_GameControllerAddMapping(mapping.c_str()) >= 0)
++				SDL_Log("Controller extras for %s: %s", guid, fields.c_str());
++			return;
++		}
++	}
++
+ 	// Add a controller. Index should already have been validated
+ 	void AddController(int idx)
+ 	{
+ 		g_gc = SDL_GameControllerOpen(idx);
+ 		g_joystickId = SDL_JoystickGetDeviceInstanceID(idx);
+ 		g_guid = SDL_JoystickGetDeviceGUID(idx);
++		AddExtraButtons();
+ 		std::shared_ptr<char> mappingStr(SDL_GameControllerMapping(g_gc), SDL_free);
+ 		const std::vector<std::string> mapList = StringSplit(mappingStr.get(), ',');
+ 		if(mapList.size() > 2)
+@@ -132,7 +174,14 @@ namespace {
+ 			}
+ 		}
+ 
+-		SDL_Log("Added controller %s", SDL_GameControllerName(g_gc));
++		{
++			// Startup diagnostics for testers' logs: name, GUID, raw buttons and the mapping in use.
++			char guid[64];
++			SDL_JoystickGetGUIDString(g_guid, guid, sizeof(guid));
++			std::shared_ptr<char> used(SDL_GameControllerMapping(g_gc), SDL_free);
++			SDL_Log("Added controller %s, GUID %s, %d raw buttons, mapping: %s", SDL_GameControllerName(g_gc), guid,
++				SDL_JoystickNumButtons(SDL_GameControllerGetJoystick(g_gc)), used ? used.get() : "(none)");
++		}
+ 	}
+ 
+ 	// Remove a controller
+diff --git a/source/PreferencesPanel.cpp b/source/PreferencesPanel.cpp
+index 03c0aaf..445f497 100644
+--- a/source/PreferencesPanel.cpp
++++ b/source/PreferencesPanel.cpp
+@@ -26,6 +26,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "text/FontSet.h"
+ #include "text/Format.h"
+ #include "GameData.h"
++#include "GamepadCursor.h"
+ #include "Information.h"
+ #include "Interface.h"
+ #include "PlayerInfo.h"
+@@ -293,6 +294,17 @@ void PreferencesPanel::Draw()
+ 			if(pluginListBox.Contains(zone.Center()))
+ 				addRowZone(zone);
+ 	}
++
++	// Gamepad: when a page opens, put the cursor on its first row (it was left
++	// where the previous screen's button was, often next to "Back to Menu").
++	if(page != padCursorPage && GamepadControls())
++	{
++		padCursorPage = page;
++		if(!zones.empty())
++			GamepadCursor::SetPosition(zones.front().Center());
++		else if(!prefZones.empty())
++			GamepadCursor::SetPosition(prefZones.front().Center());
++	}
+ }
+ 
+ 
+@@ -895,10 +907,18 @@ void PreferencesPanel::DrawControls()
+ 			}
+ 			table.DrawGap(10);
+ 			table.DrawUnderline(medium);
++			// With a controller the page lists pad buttons.
++			if(GamepadControls() && categoryString == "Keyboard Navigation")
++				categoryString = "Navigation";
+ 			table.Draw(categoryString, bright);
+-			table.Draw("Key", bright);
++			table.Draw(GamepadControls() ? "Button" : "Key", bright);
+ 			table.DrawGap(5);
+ 		}
++		else if(GamepadControls() && (command == Command::MOUSE_TURNING_HOLD || command == Command::FULLSCREEN))
++		{
++			// Mouse turning needs a mouse, and a handheld is always full screen.
++			continue;
++		}
+ 		else
+ 		{
+ 			int index = zones.size();
+@@ -940,7 +960,12 @@ void PreferencesPanel::DrawControls()
+ 			if(controlTypeDropdown->Text() == SHOW_GESTURES)
+ 				controlName = command.GestureName();
+ 			else if(controlTypeDropdown->Text() == SHOW_GAMEPAD)
++			{
+ 				controlName = command.ButtonName();
++				// Unbound commands that the L1 radial menu offers say so.
++				if(controlName == "(Not Set)" && GamepadControls() && !command.PadMenuName().empty())
++					controlName = command.PadMenuName() == "L1 menu" ? "L1 menu" : "L1 > Fleet";
++			}
+ 			else
+ 				controlName = command.KeyName();
+ 			table.Draw(controlName, isEditing ? bright : keyColor);
+diff --git a/source/PreferencesPanel.h b/source/PreferencesPanel.h
+index 509860f..0b02137 100644
+--- a/source/PreferencesPanel.h
++++ b/source/PreferencesPanel.h
+@@ -103,6 +103,8 @@ private:
+ 	int latest;
+ 	// Which page of the preferences we're on.
+ 	char page = 'c';
++	// The page the gamepad cursor was last placed on (its first row).
++	char padCursorPage = 0;
+ 
+ 	Point hoverPoint;
+ 	Tooltip tooltip;

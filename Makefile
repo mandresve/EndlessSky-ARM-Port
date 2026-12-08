@@ -37,7 +37,7 @@ CMAKE_FLAGS = -G Ninja -DCMAKE_BUILD_TYPE=Release -DES_GLES=ON -DES_USE_VCPKG=OF
               -DCMAKE_CXX_STANDARD_LIBRARIES="-logg -lz -lm" \
               -DCMAKE_SKIP_RPATH=ON
 
-.PHONY: image src patches build check-bin stage shell
+.PHONY: image src patches build check-bin stage port shell
 
 image:
 	docker build -t $(IMAGE) docker/
@@ -93,6 +93,8 @@ endif
 	python3 tools/make_layout.py "$(SRC)" "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout"
 	@# Help texts and tooltips for the pad (no keyboard or mouse on handhelds).
 	cp port/plugin/help.txt "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/data/help.txt"
+	@# Extra pad buttons the firmware's mapping leaves out (the TrimUI Brick's F1 / F2).
+	cp "port/controller extras.txt" "$(OUT)/endlesssky/endlesssky/gamedata/controller extras.txt"
 	@# 16 px UI font: the 18 px atlas (98 glyphs of 36x36) scaled to 32x32 glyphs (patch "Gamepad: …16 px font").
 	mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font"
 	docker run --rm -v "$(WORK)":"$(WORK)" $(PREVIEW_IMAGE) convert "$(SRC)/images/font/ubuntu18r.png" \
@@ -101,6 +103,35 @@ endif
 	  "sounds: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/sounds" -type f | wc -l) files," \
 	  "$$(find "$(OUT)/endlesssky" | wc -l) entries in all"
 	du -sh "$(OUT)/endlesssky"
+
+# PortMaster package: the PR folder $(OUT)/endlesssky (after `make stage`) completed with the metadata and the
+# licenses, checked against PortMaster's rules, and the zip $(OUT)/endlesssky.zip (share it as is).
+port:
+	@test -f "$(OUT)/endlesssky/endlesssky/endlesssky.aarch64" || { echo "run make stage first"; exit 1; }
+	cp port/port.json port/gameinfo.xml port/README.md "$(OUT)/endlesssky/"
+	@# Screenshots must be captured on a device (docs/TESTING.md → Screenshots); the zip is valid without one.
+	if [ -f port/screenshot.png ]; then cp port/screenshot.png "$(OUT)/endlesssky/"; \
+	else echo "WARNING: port/screenshot.png is missing (needed for the pull request, not for testing)"; fi
+	rm -rf "$(OUT)/endlesssky/endlesssky/licenses" && cp -R port/licenses "$(OUT)/endlesssky/endlesssky/licenses"
+	find "$(OUT)/endlesssky" -type d -exec chmod 755 {} + && find "$(OUT)/endlesssky" -type f -exec chmod 644 {} +
+	chmod 755 "$(OUT)/endlesssky/endlesssky/endlesssky.aarch64"
+	@# PortMaster's rules (PLAN.md §1.3).
+	@! grep -l "$$(printf '\r')" "$(OUT)/endlesssky/Endless Sky.sh" "$(OUT)/endlesssky/port.json" \
+	  "$(OUT)/endlesssky/gameinfo.xml" "$(OUT)/endlesssky/endlesssky/endlesssky.ini" || { echo "ERROR: CRLF line endings"; exit 1; }
+	@test "$$(sed -n 1p "$(OUT)/endlesssky/Endless Sky.sh")" = "#!/bin/bash" \
+	  && test "$$(grep -v '^$$' "$(OUT)/endlesssky/Endless Sky.sh" | sed -n 2p | cut -c1-14)" = "XDG_DATA_HOME=" \
+	  || { echo "ERROR: the script must start with the shebang and then the PortMaster header"; exit 1; }
+	@python3 -c "import json; json.load(open('$(OUT)/endlesssky/port.json'))"
+	@test -z "$$(find "$(OUT)/endlesssky" -type l)" || { echo "ERROR: symlinks"; exit 1; }
+	@test -z "$$(find "$(OUT)/endlesssky" -type f -size +90M)" || { echo "ERROR: files over 90 MB"; exit 1; }
+	@test -z "$$(find "$(OUT)/endlesssky" -name .gitkeep -o -name .DS_Store)" || { echo "ERROR: stray files"; exit 1; }
+	rm -f "$(OUT)/endlesssky.zip" && python3 tools/port_zip.py "$(OUT)/endlesssky" "$(OUT)/endlesssky.zip"
+	@# autoinstall needs the script and the port folder at the zip's root (no enclosing folder).
+	@unzip -Z1 "$(OUT)/endlesssky.zip" | grep -qx 'Endless Sky.sh' \
+	  && unzip -Z1 "$(OUT)/endlesssky.zip" | grep -qx 'endlesssky/endlesssky.aarch64' \
+	  && unzip -Z1 "$(OUT)/endlesssky.zip" | grep -qx 'endlesssky/README.md' \
+	  || { echo "ERROR: the zip must hold Endless Sky.sh and endlesssky/ (with README.md) at its root"; exit 1; }
+	@ls -la "$(OUT)/endlesssky.zip"
 
 shell:
 	docker run --rm -it -v "$(WORK)":"$(WORK)" -v "$(CURDIR)":"$(CURDIR)" -w "$(WORK)" $(IMAGE) bash

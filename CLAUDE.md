@@ -118,6 +118,24 @@ continue from what is in this repository alone. Read, in this order:
   bar fits between the two lists, and B goes back while a mission list has focus (it was swallowed).
   Previewed pad-only (trading, bank, hiring, spaceport, job board accept + B). Deployed md5 0902bce3…, plugin
   `interfaces.txt` md5 fd291fb9…; not yet verified on the device.
+- **First beta prepared (2026-12-08).** Owner: get everything ready for a first playable beta (then they open the
+  PortMaster Discord testing thread), with the emphasis on controls; F1/F2 of the Brick should be assignable.
+  Done: `patches/0026` (F1/F2: `port/controller extras.txt` adds `paddle1:b11,paddle2:b12` to the mapping of GUID
+  `0300a3845e…` with exactly 16 raw buttons — derived from the pad's evdev key bitmap: 11 pad buttons, then
+  KEY_F1, KEY_F2, volume −/+, Menu = b15, matching Phase 0's b15; shown as F1/F2, unbound by default; Controls
+  page: cursor starts on the first row, "Navigation"/"Button" headers, no mouse-turning/fullscreen rows, radial
+  commands say "L1 menu" / "L1 > Fleet"), `0027` (`kill -USR1 <pid>` saves a BMP screenshot in `conf/`),
+  `0028` (startup diagnostics in the log), `0029` (job board narrow layout up to 1200 logical px). Packaging:
+  `port/port.json`, `port/gameinfo.xml`, `port/licenses/`, `tools/port_zip.py`, `make port` → `out/endlesssky.zip`
+  (96 MB, 3896 files, passes the checks). README.md, `port/README.md`, docs/BUILD.md, docs/TESTING.md (§6
+  screenshots, §7 **beta checklist**) rewritten for the beta; `docs/testing-discord.md` is the thread draft.
+  Preview at 640×480 (80 %), 720×720 (90 %), 1280×720 (120 %): planet, job board, outfitter, main menu fit.
+  Deployed to the Brick's test copy (binary md5 d62696f2…, plugin, controller extras, licenses).
+  **Not verified on the device:** F1/F2 (check `log.txt` for "Controller extras for 0300a384…" and "16 raw
+  buttons"), everything since 0021. **Before the Discord thread:** the owner runs docs/TESTING.md §7 on the Brick
+  (ideally installing `endlesssky.zip` through `autoinstall` with a fresh `conf/` — ask first: it replaces the
+  test copy), a device screenshot for `port/screenshot.png`, memory in flight, and a place to host the zip
+  (GitHub release? ask the owner — outward-facing).
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).
@@ -189,6 +207,9 @@ the GitHub repo is `EndlessSky-ARM-Port`). Paths in `~/dev` can be overridden: `
 | `make build` | Configure (CMake, `ES_GLES=ON`) and build in the container, strip, then `check-bin` |
 | `make check-bin` | NEEDED libraries and highest GLIBC / GLIBCXX / CXXABI of the binary |
 | `make shell` | Interactive shell in the build container |
+| `make stage` | Assemble `$WORK/out/endlesssky/` (binary, gamedata, handheld_layout plugin, controller extras) |
+| `make port` | Add metadata, README and licenses, check PortMaster's rules, write `$WORK/out/endlesssky.zip` |
+| `tools/preview.sh [-s WxH] [-c CONF] NAME STEPS…` | Headless run driven by the virtual pad (`pad:`, `stick:`, `shot:`, `usr1`) |
 | `./tools/check_catalog.sh "endless sky"` | Is the game already in PortMaster's catalogue? |
 
 Device tool build (C99, 0rbe's toolchain; output must be under `$HOME` because Colima only shares `$HOME`):

@@ -1,0 +1,72 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 13:28:34 -0500
+Subject: [PATCH 28/29] Startup diagnostics: SDL version and video driver,
+ display, window and drawable sizes, UI zoom, GL vendor / renderer / version,
+ max texture size, RAM
+
+So that a tester's log is enough to know the device.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/GameWindow.cpp | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/source/GameWindow.cpp b/source/GameWindow.cpp
+index cc98f9e..8d9e573 100644
+--- a/source/GameWindow.cpp
++++ b/source/GameWindow.cpp
+@@ -28,6 +28,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ 
+ #include <csignal>
+ #include <cstring>
++#include <fstream>
+ #include <sstream>
+ #include <string>
+ #include <vector>
+@@ -354,6 +355,45 @@ bool GameWindow::Init(bool headless)
+ 	// Make sure the screen size and view-port are set correctly.
+ 	AdjustViewport(true);
+ 
++	// Startup diagnostics, so that a tester's log tells the device's display,
++	// GPU and memory without asking (docs/TESTING.md of the PortMaster port).
++	{
++		SDL_version linked;
++		SDL_GetVersion(&linked);
++		const char *videoDriver = SDL_GetCurrentVideoDriver();
++		SDL_DisplayMode mode{};
++		SDL_GetCurrentDisplayMode(0, &mode);
++		int windowWidth = 0, windowHeight = 0, drawWidth = 0, drawHeight = 0;
++		SDL_GetWindowSize(mainWindow, &windowWidth, &windowHeight);
++		SDL_GL_GetDrawableSize(mainWindow, &drawWidth, &drawHeight);
++		GLint maxTexture = 0;
++		glGetIntegerv(GL_MAX_TEXTURE_SIZE, &maxTexture);
++		const char *vendor = reinterpret_cast<const char *>(glGetString(GL_VENDOR));
++		const char *renderer = reinterpret_cast<const char *>(glGetString(GL_RENDERER));
++		string memTotal = "?", memAvailable = "?";
++		ifstream meminfo("/proc/meminfo");
++		for(string line; getline(meminfo, line); )
++		{
++			istringstream words(line);
++			string key, value;
++			words >> key >> value;
++			if(key == "MemTotal:")
++				memTotal = to_string(stol(value) / 1024);
++			else if(key == "MemAvailable:")
++				memAvailable = to_string(stol(value) / 1024);
++		}
++		ostringstream out;
++		out << "sdl: linked " << static_cast<int>(linked.major) << '.' << static_cast<int>(linked.minor) << '.'
++			<< static_cast<int>(linked.patch) << ", video driver " << (videoDriver ? videoDriver : "?")
++			<< "; display " << mode.w << "x" << mode.h << " @ " << mode.refresh_rate << " Hz; window "
++			<< windowWidth << "x" << windowHeight << "; drawable " << drawWidth << "x" << drawHeight
++			<< "; UI zoom " << Screen::Zoom() << "%\n"
++			<< "gl: " << (vendor ? vendor : "?") << " | " << (renderer ? renderer : "?") << " | " << glVersion
++			<< "; max texture " << maxTexture << "\n"
++			<< "memory: RAM total " << memTotal << " MB, available " << memAvailable << " MB";
++		Logger::Log(out.str(), Logger::Level::INFO);
++	}
++
+ #ifdef _WIN32
+ 	UpdateTitleBarTheme();
+ 	UpdateWindowRounding();
