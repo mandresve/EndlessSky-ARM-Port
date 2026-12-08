@@ -86,18 +86,8 @@ start, as sway does.
 
 ## 5. Report template for testers
 
-For the [Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017):
-
-```
-Device:            (e.g. Anbernic RG35XX H)
-Firmware + version: (e.g. muOS 2508.1)
-Screen:            (e.g. 640x480)
-Result:            works / works with problems / doesn't start
-What happened:     (a photo of the screen helps)
-Controls:          did A accept and B go back? anything not working?
-Playability:       smooth / playable / too slow (flight, a battle, the map)
-Files:             ports/endlesssky/log.txt and ports/endlesssky/conf/errors.txt
-```
+The template, the questions and the files to attach are in [`TEST-MATRIX.md`](TEST-MATRIX.md) §1, so testers
+find them in one place.
 
 ## 6. Screenshots on the device
 

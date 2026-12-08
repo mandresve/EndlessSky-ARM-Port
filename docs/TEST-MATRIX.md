@@ -9,7 +9,9 @@ Legend: ✅ yes · ◐ partly answered · ⚠️ with problems · ❌ no · ⬜ 
 
 ## 1. What to test (any device)
 
-Six questions, about 15 minutes of play. Any answer helps, even just the first one.
+**Thanks for testing!** 🌠 Play for about 15 minutes and answer what you can in the
+[Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017). Any answer helps,
+even "it doesn't start". Problems are just as useful as successes.
 
 | # | Question | Look at |
 |---|---|---|
@@ -22,6 +24,18 @@ Six questions, about 15 minutes of play. Any answer helps, even just the first o
 
 Extras, if they play longer: hailing, boarding, conversations with choices, *Fleet orders* (needs an escort: buy a
 second ship), R1 to change secondary weapon.
+
+**How to report** (copy, fill in, paste in the thread):
+
+```
+Device / firmware + version / screen:  (e.g. RG35XX H / muOS 2508.1 / 640x480)
+Beta:                                  (e.g. beta 2)
+1-6:                                   (short answers; for 4: smooth / playable / too slow)
+Problems:                              (what you did, what happened; a photo of the screen helps)
+```
+
+Please attach **`ports/endlesssky/log.txt`** and, if it exists, **`ports/endlesssky/conf/errors.txt`**: they list
+your screen, GPU, memory and controller, so we can usually tell what happened from them alone.
 
 No FPS: it is hard to measure on a handheld and doesn't say whether the game plays well. Question 4 asks how it
 feels instead.
