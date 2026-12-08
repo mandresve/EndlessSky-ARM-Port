@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:04:23 -0500
+Subject: [PATCH 7/7] Screen: allow zooming in on 4:3 screens (minimum logical
+ width 780)
+
+The menus need 1000 logical pixels only because of their side panels; the
+port's handheld_layout plugin moves them in, so the zoom limit can be
+based on 780 pixels: up to 130% at 1024x768, 80% at 640x480.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/Screen.cpp | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/source/Screen.cpp b/source/Screen.cpp
+index ab3b731..06f1e63 100644
+--- a/source/Screen.cpp
++++ b/source/Screen.cpp
+@@ -95,7 +95,10 @@ void Screen::SetZoom(int percent, bool noEvent)
+ 	USER_ZOOM = max(50, percent);
+ 
+ 	// Make sure the zoom factor is not set too high for the full UI to fit.
+-	static const int MIN_WIDTH = 1000; // Width of main menu
++	// The port's 4:3 layouts (plugin "portmaster layout") fit every panel in
++	// 780 logical pixels, so 4:3 handhelds can zoom in: 130% at 1024x768,
++	// 80% at 640x480.
++	static const int MIN_WIDTH = 780;
+ 	static const int MIN_HEIGHT = 500; // Height of preferences panel
+ 	int minZoomX = 100 * RAW_WIDTH / MIN_WIDTH;
+ 	int minZoomY = 100 * RAW_HEIGHT / MIN_HEIGHT;

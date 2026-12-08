@@ -39,6 +39,15 @@ continue from what is in this repository alone. Read, in this order:
   buttons the gamepad cursor can't reach: fix each the same way (register zones in `Draw`).
   Memory while landed: RSS ~407 MB, `MemAvailable` ~91 MB, stable.
   Still to do: gptokeyb2's `text_input` state for typing a custom name.
+- **2026-12-08:** owner: the game runs, but some menus (especially Preferences) can't be selected with the pad, and
+  the text is too small (1024×768 on a ~3.2" screen). `patches/0006` registers the Preferences rows as zones.
+  Owner chose **"high zoom + 4:3 layouts"**: `patches/0007` lowers the zoom limit's minimum logical width to 780
+  (130 % on the Brick) and `tools/make_layout.py` (run by `make stage`) generates the `handheld_layout` plugin that
+  moves the menu side panels in. New dev loop: `tools/preview.sh` runs the aarch64 binary headless in Docker
+  (Xvfb + Mesa, image from `docker/preview/`, `docker build -t endlesssky-preview:jammy docker/preview`) and takes
+  screenshots (main menu, load, preferences fit at 130 %). Deployed to the Brick with `zoom 130` in `conf/`;
+  **not yet verified on the device.** Next: go through the in-game panels at 130 % (shop, outfitter, map, info,
+  missions, trade, hiring, boarding, conversation, HUD) and add each one that's cut off to the plugin.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

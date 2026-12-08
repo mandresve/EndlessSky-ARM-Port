@@ -111,3 +111,21 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   registers no zones, and the gamepad cursor only moves between zones. `patches/0005` adds the zones (same action as
   a click). Built (full rebuild: version string now from HEAD), deployed, `conf/` kept. Memory landed: RSS
   ~407 MB, `MemAvailable` ~91 MB, stable.
+
+## 2026-12-08 — Preferences with the pad, readable text
+
+- Owner: the game runs; some menus (especially Preferences) can't be selected with the stick or D-Pad; text too
+  small to read comfortably.
+- Preferences: the settings/controls/plugin rows are `ClickZone`s hit-tested only in `Click()`, so the gamepad
+  cursor (which moves between `Panel` zones) never reached them. `patches/0006` registers every visible row as a
+  zone that clicks its centre. The audio volume bars are still mouse-only.
+- Text: the screen is 1024×768 on ~3.2"; fonts are 14/18 px bitmaps; the zoom was capped at 100 % because
+  `Screen::SetZoom` requires 1000 logical pixels of width (the menus' side panels at x = ±360). Asked the owner:
+  chose high zoom + 4:3 layouts. `patches/0007` bases the cap on 780 px (130 % on the Brick).
+  Interfaces in a plugin merge into the game's unless preceded by `overwrite`.
+- `tools/make_layout.py` generates the `handheld_layout` plugin (main menu, menu player/start info, start
+  conditions, load menu: x shifted 105 px towards the centre when |x| ≥ 180). `make stage` runs it.
+- New preview loop: `docker/preview/` (Ubuntu 22.04, SDL2, Mesa, Xvfb, xdotool, ImageMagick) and
+  `tools/preview.sh` (scripted keys + screenshots into `~/dev/endlesssky-port/preview/shots/`). At 130 %: main
+  menu, load menu and Preferences fit; without the plugin the main menu is cut on both sides.
+- Deployed to the Brick (binary md5 9653a077…, plugin, `zoom 130` in `conf/preferences.txt`). Not yet verified.

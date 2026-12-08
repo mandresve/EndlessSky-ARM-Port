@@ -89,6 +89,7 @@ else
 	  { mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$(dirname "$$f")"; \
 	    cp "$$f" "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$f"; }; done
 endif
+	python3 tools/make_layout.py "$(SRC)" "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout"
 	@echo "images: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/images" -type f | wc -l) files," \
 	  "sounds: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/sounds" -type f | wc -l) files," \
 	  "$$(find "$(OUT)/endlesssky" | wc -l) entries in all"

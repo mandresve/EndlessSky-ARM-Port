@@ -253,7 +253,7 @@ endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 4
 Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by PortMaster's controller mapping.
 
 - [x] **D-Pad must move the selection in menus** (`patches/0004`: unhandled D-Pad presses move the gamepad cursor like the stick; to verify on the device) (owner, 2026-12-06: the menu was driven with the stick; check whether the D-Pad works there and fix it if not).
-- [ ] **Every button reachable with the gamepad cursor.** Panels that only handle mouse clicks have no zones, so the cursor can't select their buttons. Found: dialogs (shipyard help OK) → `patches/0005`. Go through every panel (shop, outfitter, map, missions, info, preferences, boarding, hail) and add zones where missing.
+- [ ] **Every button reachable with the gamepad cursor.** Panels that only handle mouse clicks have no zones, so the cursor can't select their buttons. Found: dialogs (shipyard help OK) → `patches/0005`; Preferences rows → `patches/0006` (2026-12-08). Go through every panel (shop, outfitter, map, missions, info, preferences, boarding, hail) and add zones where missing.
 - [ ] Check that the Brick Pro shows up as a game controller in the game and that A is the right-hand button (🔁 0rbe's checklist; ✅ true for SDL itself in Phase 0).
 - [ ] Review endless-mobile's default pad bindings (`keys.txt` / `Command.cpp`, `controller_button` and `controller_trigger`) and set the **port's mapping** (a proposal, to be validated by playing):
 
@@ -293,6 +293,10 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 - [ ] Check on the Mac with windows of those sizes (GLES or desktop GL build) that no panel is cut off: shop, outfitter, map, missions, player info, conversation, preferences.
 - [ ] Fullscreen: `SDL_WINDOW_FULLSCREEN_DESKTOP` and `pm_platform_helper` (sway/ROCKNIX). 0rbe's lesson: test 16:9 and 1:1 against **real SDL2**, not the Mac's `sdl2-compat`.
 - [ ] Readable text at 640×480: consider larger fonts instead of such a low zoom ⚠️ (ES's fonts are bitmaps: `images/font`).
+- [ ] **Readable text on the Brick (owner, 2026-12-08: too small at 100 %).** Decision: higher UI zoom plus narrower
+  layouts, not larger fonts. `patches/0007`: zoom limit from a 780 px minimum logical width (130 % at 1024×768,
+  80 % at 640×480). `tools/make_layout.py` → plugin `handheld_layout` (main menu, load, start conditions: side
+  panels from x = ±360 to ±255). Checked with `tools/preview.sh`; remaining: every in-game panel at 130 %.
 
 **Done when:** screenshots of the main panels at 640×480, 1024×768, 1280×720 and 720×720 with nothing cut off, saved in `docs/shots/`.
 
