@@ -129,3 +129,13 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   `tools/preview.sh` (scripted keys + screenshots into `~/dev/endlesssky-port/preview/shots/`). At 130 %: main
   menu, load menu and Preferences fit; without the plugin the main menu is cut on both sides.
 - Deployed to the Brick (binary md5 9653a077…, plugin, `zoom 130` in `conf/preferences.txt`). Not yet verified.
+- Owner on the Brick: **120 % zoom with the 18 px UI font reads well**; the landed planet screen was cut on the
+  left (Trading, Job Board, Bank, Spaceport). That screen uses compact_layout's "planet (small screen)" (500 px
+  dialog at x = -60, buttons at x = -400 and 280). `make_layout.py` now takes per-interface rules and sources;
+  the planet rule centres the dialog and puts the buttons at x = ±322. Preview at 120 % with the owner's save
+  (copied from the Brick): planet, trading, bank, shipyard and outfitter fit.
+- `patches/0008`: default UI zoom 120 % (capped by `SetZoom`) and default UI font 18 px. Fresh-config preview:
+  Settings shows 120 / 18. `tools/preview.sh` only forces the zoom with `-z` now.
+- Owner asked to reset the Brick's settings as for a first install. Backed up `conf/` (12 files, pilot "Jaina
+  Osborne") to `~/dev/endlesssky-port/backup/brick-conf-2026-12-08/`, deployed binary (md5 a0dcda8f…) and plugin,
+  deleted `conf/`.

@@ -1,0 +1,43 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:13:49 -0500
+Subject: [PATCH 8/8] Defaults for handheld screens: 120% UI zoom and the 18 px
+ UI font
+
+Chosen by the owner on the TrimUI Brick Pro (1024x768, ~3.2 inches).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/Preferences.cpp | 3 ++-
+ source/Screen.cpp      | 4 +++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/source/Preferences.cpp b/source/Preferences.cpp
+index 9f13e48..e1831cf 100644
+--- a/source/Preferences.cpp
++++ b/source/Preferences.cpp
+@@ -214,7 +214,8 @@ namespace {
+ 
+ 	// The font size to be used for various UI panels that can support displaying larger text than the default.
+ 	const vector<int> FONT_SIZES = {14, 18};
+-	int fontSizeIndex = 0;
++	// Default to the larger font (18): small handheld screens.
++	int fontSizeIndex = 1;
+ 
+ #ifdef _WIN32
+ 	const vector<string> TITLE_BAR_THEME_SETTINGS = {"system default", "light", "dark"};
+diff --git a/source/Screen.cpp b/source/Screen.cpp
+index 06f1e63..957128c 100644
+--- a/source/Screen.cpp
++++ b/source/Screen.cpp
+@@ -27,7 +27,9 @@ namespace {
+ 	int WIDTH = 0;
+ 	int HEIGHT = 0;
+ #ifndef __ANDROID__
+-	int USER_ZOOM = 100;
++	// Handheld screens are small: start zoomed in. SetZoom() still caps it
++	// so the whole UI fits (130% at 1024x768, 80% at 640x480).
++	int USER_ZOOM = 120;
+ #else
+ 	int USER_ZOOM = 200; // for android, default to maximum zoom, instead of minimum
+ #endif

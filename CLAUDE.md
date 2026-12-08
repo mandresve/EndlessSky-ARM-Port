@@ -46,8 +46,13 @@ continue from what is in this repository alone. Read, in this order:
   moves the menu side panels in. New dev loop: `tools/preview.sh` runs the aarch64 binary headless in Docker
   (Xvfb + Mesa, image from `docker/preview/`, `docker build -t endlesssky-preview:jammy docker/preview`) and takes
   screenshots (main menu, load, preferences fit at 130 %). Deployed to the Brick with `zoom 130` in `conf/`;
-  **not yet verified on the device.** Next: go through the in-game panels at 130 % (shop, outfitter, map, info,
-  missions, trade, hiring, boarding, conversation, HUD) and add each one that's cut off to the plugin.
+  Owner tried it: **120 % zoom and the 18 px UI font read well** → `patches/0008` makes them the defaults. The
+  landed planet screen (Trading/Job Board/Bank/Spaceport buttons) was cut at 120 % → added to the plugin (from
+  compact_layout's "planet (small screen)", dialog centred). Preview at 120 %: planet, trading, bank, shipyard,
+  outfitter fit. The Brick's `conf/` was backed up to `~/dev/endlesssky-port/backup/brick-conf-2026-12-08/` and
+  **deleted** (owner's request: start as a first install to check nothing else changed); binary md5 a0dcda8f….
+  Next: owner's first-install check; then the panels not yet previewed (map, missions, info, hiring, boarding,
+  conversation, HUD in flight).
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

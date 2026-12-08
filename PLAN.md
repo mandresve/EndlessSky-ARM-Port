@@ -296,7 +296,9 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 - [ ] **Readable text on the Brick (owner, 2026-12-08: too small at 100 %).** Decision: higher UI zoom plus narrower
   layouts, not larger fonts. `patches/0007`: zoom limit from a 780 px minimum logical width (130 % at 1024×768,
   80 % at 640×480). `tools/make_layout.py` → plugin `handheld_layout` (main menu, load, start conditions: side
-  panels from x = ±360 to ±255). Checked with `tools/preview.sh`; remaining: every in-game panel at 130 %.
+  panels from x = ±360 to ±255; landed planet screen). Owner, 2026-12-08: 120 % and the 18 px font read well →
+  defaults (`patches/0008`). Checked with `tools/preview.sh`; remaining: map, missions, info, hiring, boarding,
+  conversation, HUD.
 
 **Done when:** screenshots of the main panels at 640×480, 1024×768, 1280×720 and 720×720 with nothing cut off, saved in `docs/shots/`.
 

@@ -7,11 +7,11 @@
 #
 # A STEP is either `key:<xdotool key>` (e.g. key:p, key:Escape), `click:X,Y` (window pixels), `wait:SECONDS` or
 # `shot:NAME` (saves $WORK/preview/shots/NAME.png). The game starts with a fresh config unless -c names a config
-# directory under $WORK (kept between runs, so a saved pilot can be reused). ZOOM sets the UI zoom (default 100).
+# directory under $WORK (kept between runs, so a saved pilot can be reused). -z sets the UI zoom (default: the game's).
 set -eu
 WORK=${WORK:-$HOME/dev/endlesssky-port}
 SIZE=1024x768
-ZOOM=100
+ZOOM=
 CONF=
 while getopts s:z:c: opt; do
 	case $opt in
@@ -31,11 +31,11 @@ if [ -z "$CONF" ]; then
 	rm -rf "$CONF"
 fi
 mkdir -p "$CONF"
-# Only the zoom is forced; everything else keeps its saved value or the default.
-if [ -f "$CONF/preferences.txt" ]; then
+# Only the zoom is forced (with -z); everything else keeps its saved value or the default.
+if [ -n "$ZOOM" ] && [ -f "$CONF/preferences.txt" ]; then
 	sed -i.bak '/^zoom /d' "$CONF/preferences.txt" && rm -f "$CONF/preferences.txt.bak"
 fi
-echo "zoom $ZOOM" >> "$CONF/preferences.txt"
+[ -z "$ZOOM" ] || echo "zoom $ZOOM" >> "$CONF/preferences.txt"
 
 W=${SIZE%x*}
 H=${SIZE#*x}
