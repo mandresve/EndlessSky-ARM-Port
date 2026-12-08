@@ -194,3 +194,10 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   "Quantity:" label, and zones off the 45-degree cone (the box below Sell) were unreachable; the on-screen
   keyboard now keeps the cursor on its keys. Previewed pad-only: accept a job; outfitter select → Quantity →
   type → Start. Deployed md5 43700b88….
+- Owner: make Preferences > Controls fit the pad (or disable it), and drop typing the pilot's name to delete it.
+  A plugin can't change the page (drawn in PreferencesPanel.cpp; only the interface layout is data), but
+  endless-mobile already had a "Show Gamepad" mode. `patches/0020`: gamepad-only Controls page when a controller
+  is connected (condition "gamepad controls" in the "controls" interface hides the gesture box, dropdown and
+  Game Controllers button; pad help text), A keeps / Start unbinds while editing, Select cancels dialogs (also
+  found: a text dialog couldn't be cancelled with the pad), deletion is an OK/Cancel dialog. Previewed with the
+  virtual pad. Deployed md5 b4aca1e7… + interfaces.txt.

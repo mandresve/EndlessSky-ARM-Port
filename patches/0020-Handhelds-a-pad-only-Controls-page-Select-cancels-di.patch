@@ -1,0 +1,248 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:45:35 -0500
+Subject: [PATCH 20/20] Handhelds: a pad-only Controls page, Select cancels
+ dialogs, plain pilot deletion
+
+- Preferences > Controls with a game controller: shows and edits the
+  controller's buttons only (no key / gesture dropdown, no gesture table,
+  no raw "Game Controllers" mapping). A on a row, then the new button;
+  A keeps the binding, Start unbinds (A and Start can't be rebound, so
+  the menus and the game menu stay reachable). Help text for the pad.
+- DialogPanel: Select cancels (also while the on-screen keyboard is open).
+- LoadPanel: deleting a pilot asks OK / Cancel (Cancel is the default)
+  instead of typing the pilot's name.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ data/_ui/interfaces.txt     | 14 +++++++++++-
+ source/DialogPanel.cpp      | 11 +++++++++
+ source/DialogPanel.h        |  1 +
+ source/LoadPanel.cpp        |  9 ++++----
+ source/PreferencesPanel.cpp | 45 ++++++++++++++++++++++++++++++++++---
+ source/PreferencesPanel.h   |  1 +
+ 6 files changed, 73 insertions(+), 8 deletions(-)
+
+diff --git a/data/_ui/interfaces.txt b/data/_ui/interfaces.txt
+index 0209635..1961a41 100644
+--- a/data/_ui/interfaces.txt
++++ b/data/_ui/interfaces.txt
+@@ -612,7 +612,9 @@ interface "load menu"
+ 
+ 
+ interface "controls"
+-	# Box to hold supported gestures
++	# Box to hold supported gestures (not with a game controller: the page
++	# then shows and edits the controller's buttons only).
++	visible if "!gamepad controls"
+ 	uirect
+ 		center -344.5 -35
+ 		dimensions 161 96
+@@ -627,6 +629,7 @@ interface "controls"
+ 	box "control type"
+ 		center -344.5 170
+ 		dimensions 159 28
++	visible
+ 
+ 	sprite "ui/settings four buttons"
+ 		center -337 -180
+@@ -663,10 +666,17 @@ interface "controls"
+ 	fill
+ 		from -400 48 to -270 49
+ 		color medium
++	visible if "!gamepad controls"
+ 	"wrapped label" "Press '_x' over controls to unbind them. Controls can share the same keybind."
+ 		from -420 70 to -270 130
+ 		alignment right
+ 		color medium
++	visible if "gamepad controls"
++	"wrapped label" "A on a control, then press its new button. A again: keep it. Start: unbind it."
++		from -420 70 to -270 130
++		alignment right
++		color medium
++	visible
+ 	
+ 	visible if "multiple controls pages"
+ 	sprite "ui/dialog cancel"
+@@ -682,6 +692,7 @@ interface "controls"
+ 		center -210 210
+ 		dimensions 90 30
+ 
++	visible if "!gamepad controls"
+ 	uirect
+ 		center -324 209.5
+ 		dimensions 120 31
+@@ -690,6 +701,7 @@ interface "controls"
+ 		dimensions 120 31
+ 		color medium
+ 		hover bright
++	visible
+ 
+ interface "gamepad panel"
+ 	uirect
+diff --git a/source/DialogPanel.cpp b/source/DialogPanel.cpp
+index 9c68911..b7fe30a 100644
+--- a/source/DialogPanel.cpp
++++ b/source/DialogPanel.cpp
+@@ -405,6 +405,17 @@ void DialogPanel::Resize()
+ 
+ 
+ 
++// Select cancels the dialog (also while the on-screen keyboard is open,
++// where B deletes and Start confirms).
++bool DialogPanel::ControllerButtonDown(SDL_GameControllerButton button)
++{
++	if(button == SDL_CONTROLLER_BUTTON_BACK && canCancel)
++		return DoKey(SDLK_ESCAPE);
++	return false;
++}
++
++
++
+ bool DialogPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
+ {
+ 	auto Invalid = [this]() {
+diff --git a/source/DialogPanel.h b/source/DialogPanel.h
+index ec05a76..589a972 100644
+--- a/source/DialogPanel.h
++++ b/source/DialogPanel.h
+@@ -208,6 +208,7 @@ protected:
+ 	// The user can click "ok" or "cancel", or use the tab key to toggle which
+ 	// button is highlighted and the enter key to select it.
+ 	virtual bool KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress) override;
++	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
+ 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
+ 
+ 	virtual bool FingerDown(int x, int y, int fid) override;
+diff --git a/source/LoadPanel.cpp b/source/LoadPanel.cpp
+index 400ffdf..7f9e3ce 100644
+--- a/source/LoadPanel.cpp
++++ b/source/LoadPanel.cpp
+@@ -280,11 +280,12 @@ bool LoadPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, boo
+ 	else if(key == 'd' && selectedPilot)
+ 	{
+ 		sound = UI::UISound::NONE;
+-		GetUI().Push(DialogPanel::RequestStringWithValidation(this, &LoadPanel::DeletePilot,
+-			[this](const string &pilot) { return pilot == loadedInfo.Name(); },
++		// A plain OK / Cancel: typing the pilot's name to confirm is tedious
++		// with a game controller. Cancel is the default button.
++		GetUI().Push(DialogPanel::CallFunctionIfOk([this]() { DeletePilot(string()); },
+ 			"Are you sure you want to delete the selected pilot, \"" + loadedInfo.Name()
+-				+ "\", and all their saved games?\n\n(This will permanently delete the pilot data.)\n"
+-				+ "Confirm the name of the pilot you want to delete."));
++				+ "\", and all their saved games?\n\n(This will permanently delete the pilot data.)",
++			2));
+ 	}
+ 	else if(key == 'a' && !player.IsDead() && player.IsLoaded())
+ 	{
+diff --git a/source/PreferencesPanel.cpp b/source/PreferencesPanel.cpp
+index 9d6eb26..03c0aaf 100644
+--- a/source/PreferencesPanel.cpp
++++ b/source/PreferencesPanel.cpp
+@@ -222,6 +222,16 @@ void PreferencesPanel::Draw()
+ 
+ 	if(PluginManager::HasChanged())
+ 		info.SetCondition("show plugins changed");
++	// With a game controller (handhelds), the controls page shows and edits
++	// the controller's buttons only: keyboard keys and touch gestures can't be
++	// entered there, and the raw controller mapping is left to the system.
++	const bool gamepadControls = GamepadControls();
++	if(gamepadControls)
++	{
++		info.SetCondition("gamepad controls");
++		controlTypeDropdown->SetText(SHOW_GAMEPAD);
++	}
++	controlTypeDropdown->SetVisible(page == 'c' && !gamepadControls);
+ 	if(CONTROLS_PAGE_COUNT > 1)
+ 		info.SetCondition("multiple controls pages");
+ 	if(currentControlsPage > 0)
+@@ -392,7 +402,7 @@ bool PreferencesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comma
+ 		if(!zones[latest].Value().Has(Command::MENU))
+ 			Command::SetKey(zones[latest].Value(), 0);
+ 	}
+-	else if(page == 'c' && key == 'g')
++	else if(page == 'c' && key == 'g' && !GamepadControls())
+ 	{
+ 		GetUI().Push(new GamepadPanel());
+ 	}
+@@ -404,6 +414,18 @@ bool PreferencesPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comma
+ 
+ 
+ 
++// True if the controls page is for the game controller (one is connected).
++bool PreferencesPanel::GamepadControls()
++{
++#ifdef __ANDROID__
++	return false;
++#else
++	return SDL_NumJoysticks() > 0;
++#endif
++}
++
++
++
+ bool PreferencesPanel::Click(int x, int y, MouseButton button, int clicks)
+ {
+ 	if(button != MouseButton::LEFT)
+@@ -419,7 +441,7 @@ bool PreferencesPanel::FingerDown(int x, int y, int fid)
+ 	{
+ 		if(controlTypeDropdown->Text() == SHOW_GESTURES)
+ 			Command::SetGesture(zones[editing].Value(), Gesture::NONE);
+-		else if(controlTypeDropdown->Text() == SHOW_GAMEPAD)
++		else if(controlTypeDropdown->Text() == SHOW_GAMEPAD && !GamepadControls())
+ 		{
+ 			Command::SetControllerButton(zones[editing].Value(), SDL_CONTROLLER_BUTTON_INVALID);
+ 			Command::SetControllerTrigger(zones[editing].Value(), SDL_CONTROLLER_AXIS_INVALID, true);
+@@ -706,6 +728,20 @@ bool PreferencesPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ 		// TODO: provide a way to edit submenu buttons? Maybe just allow the user
+ 		//       to select multiple commands for a single button. For now, just
+ 		//       don't let the user set the shoulder buttons
++		if(GamepadControls() && button == SDL_CONTROLLER_BUTTON_A)
++		{
++			// A keeps the current binding (A selects in menus; it can't be rebound).
++			EndEditing();
++			return true;
++		}
++		if(GamepadControls() && button == SDL_CONTROLLER_BUTTON_START)
++		{
++			// Start unbinds (it opens the game menu; it can't be rebound).
++			Command::SetControllerButton(zones[editing].Value(), SDL_CONTROLLER_BUTTON_INVALID);
++			Command::SetControllerTrigger(zones[editing].Value(), SDL_CONTROLLER_AXIS_INVALID, true);
++			EndEditing();
++			return true;
++		}
+ 		if(button != SDL_CONTROLLER_BUTTON_LEFTSHOULDER)
+ 		{
+ 			Command::SetControllerButton(zones[editing].Value(), button);
+@@ -911,8 +947,10 @@ void PreferencesPanel::DrawControls()
+ 		}
+ 	}
+ 
+-	// Draw gesture table for reference
+ 	auto* ui = GameData::Interfaces().Get("controls");
++	// Draw gesture table for reference (not on handhelds: no touch screen).
++	if(!GamepadControls())
++	{
+ 	Rectangle gestureRect = ui->GetBox("supported gestures");
+ 	const string gestureLabel = "Supported Gestures";
+ 	const int lineWidth = FontSet::Get(14).Width(gestureLabel);
+@@ -933,6 +971,7 @@ void PreferencesPanel::DrawControls()
+ 			break;
+ 		gestureTable.Draw(description, medium);
+ 	}
++	}
+ 
+ 	// Dropdown for displayed control type
+ 	Rectangle controlTypeRect = ui->GetBox("control type");
+diff --git a/source/PreferencesPanel.h b/source/PreferencesPanel.h
+index 7086095..509860f 100644
+--- a/source/PreferencesPanel.h
++++ b/source/PreferencesPanel.h
+@@ -67,6 +67,7 @@ protected:
+ 
+ 
+ private:
++	static bool GamepadControls();
+ 	void DrawControls();
+ 	void DrawSettings();
+ 	void DrawPlugins();

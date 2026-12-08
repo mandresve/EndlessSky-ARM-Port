@@ -37,7 +37,12 @@ Needs a controller with D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analo
 
 **Typing** (pilot name, ship names, quantities): when the game asks for text, an on-screen keyboard opens at the
 bottom of the screen. Move with the D-Pad or the stick and press A on a key, or use **B** delete, **Y** space,
-**X** shift and **Start** accept. Press A on a text field to open the keyboard again.
+**X** shift and **Start** accept. **Select** cancels a dialog. Press A on a text field to open the keyboard
+again.
+
+**Changing the buttons:** Settings → Controls lists the pad's buttons. Press A on an action, then the new button
+(A again keeps the old one, Start unbinds it). A and Start can't be rebound. To go back to the port's defaults,
+delete `conf/keys.txt` in the port's folder.
 
 **On the map** (Select): the left stick moves over the systems, A picks the destination, Y (in flight) jumps.
 

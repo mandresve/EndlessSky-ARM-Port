@@ -91,6 +91,12 @@ continue from what is in this repository alone. Read, in this order:
   cursor). Previewed pad-only: job board → accept a mission; outfitter → select an outfit → Quantity → type →
   Start. Deployed md5 43700b88…, not yet verified on the device. Still to audit pad-only: player/ship info,
   boarding, logbook, hiring, bank, trading, map detail, spaceport, conversation choices, B as "back" in menus.
+  Owner asked for a pad-oriented Controls page (a data plugin can't: the page is drawn by code) and a plain
+  confirmation to delete a pilot → `patches/0020`: with a controller the Controls page shows and edits pad
+  buttons only (no key/gesture dropdown, gesture table or raw "Game Controllers" mapping; A keeps, Start
+  unbinds, A/Start can't be rebound), Select cancels dialogs, pilot deletion is OK/Cancel (Cancel default).
+  Previewed pad-only (rebind, delete in a throwaway config). Deployed binary md5 b4aca1e7… and
+  `gamedata/data/_ui/interfaces.txt` (md5 18e954b2…); not yet verified on the device.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).
