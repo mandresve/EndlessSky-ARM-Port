@@ -132,7 +132,8 @@ Flow: changes to the game are commits on the `portmaster` branch of the local cl
 
 ## 4. Phases
 
-Each phase ends in something that can be checked. Checkboxes are tasks; "**Done when**" is the acceptance criterion.
+Each phase ends in something that can be checked. Checkboxes are tasks; "**Done when**" is the acceptance criterion. The port is developed and maintained over the long term: phases are an order of work, not a schedule, so they
+carry no time estimates.
 
 ### 4.0 Cross-cutting — compatibility support (other devices, CFWs, screen shapes, pad mappings)
 
@@ -210,7 +211,7 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 
 **Result (2026-12-06, `docs/logs/build-check-bin.txt`):** NEEDED = `libSDL2-2.0.so.0`, `libGLESv2.so.2`, `libstdc++.so.6`, `libm.so.6`, `libgcc_s.so.1`, `libc.so.6`, `libpthread.so.0`, `libdl.so.2`, `ld-linux-aarch64.so.1`. Highest `GLIBC_2.29` (→ `min_glibc` 2.29), `GLIBCXX_3.4.26`, `CXXABI_1.3.9`. 5.6 MB stripped. Version string `0.11.4-64-2-g…`. ✅ Met.
 
-### Phase 2 — First start on the Brick Pro (1–3 days)
+### Phase 2 — First start on the Brick Pro
 
 - [x] Assemble `endlesssky/` (`make stage`) with the binary and `gamedata/` = `data/`, `images/` (original PNGs for now), `sounds/`, `shaders/`, `credits.txt` and `keys.txt` from the endless-mobile tree.
 - [x] Launch with a minimal `.sh` (🔁 `0RBE.sh`): `./endlesssky.aarch64 --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"` → `port/Endless Sky.sh`.
@@ -226,7 +227,7 @@ with `MemAvailable` down from 770 MB to 133 MB (the rest is GPU/driver memory ou
 endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 451 MB and the system thrashed for
 ~2 minutes before the kill. → Phase 3; with KTX images the "Done when" above is met.
 
-### Phase 3 — Memory and assets (2–4 days; critical)
+### Phase 3 — Memory and assets (critical)
 
 - [x] **Assets from the Android build** (`make stage`): images = its prebuilt `.ktx` (one file per sprite, 291 MB), sounds = its mp3 plus the 49 sounds that only exist as wav. **Reaches the main menu** in ~10 s (2026-12-06, `docs/logs/brick-phase3-ktx-run1.txt`).
 - [x] Measured: menu 404 MB RSS / `MemAvailable` ~90 MB; landed ~407 / ~91 MB; in flight 417 MB (peak 428) / 71 MB (`docs/logs/brick-beta-checklist.txt`). Not yet: map, large battles.
@@ -237,7 +238,7 @@ endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 4
 
 **Done when:** 30 minutes of play on the Brick Pro (several jumps, landings, shop, map) without running out of memory, with `MemAvailable` > 100 MB at the worst moment, and a data package ≤ ~320 MB.
 
-### Phase 4 — Controls (3–5 days)
+### Phase 4 — Controls
 
 Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by PortMaster's controller mapping.
 
@@ -258,7 +259,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 **Done when:** the game's first mission (from creating the pilot to collecting the reward) is completed on the Brick Pro **with the pad only** (no keyboard or mouse).
 
-### Phase 5 — Resolutions and scaling (1–2 days)
+### Phase 5 — Resolutions and scaling
 
 - [x] Default UI zoom from the screen size (done differently, `patches/0007`, `0008`): 120 % by default, limited
   by a 780 px minimum logical width → measured in the preview 2026-12-08: 640×480 → 80 %, 720×720 → 90 %,
@@ -276,7 +277,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 **Done when:** screenshots of the main panels at 640×480, 1024×768, 1280×720 and 720×720 with nothing cut off, saved in `docs/shots/`.
 
-### Phase 6 — Performance (1–3 days)
+### Phase 6 — Performance
 
 - [ ] Measure FPS on the Brick Pro: an empty system, combat with more than 10 ships, nebulae and many projectiles.
 - [ ] Levers, least to most invasive: drop the menu's animated background, lower the star/dust density, lower effect quality (existing preferences), limit the view zoom, set `--tq-threads` (TaskQueue threads) to the core count.
@@ -285,7 +286,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 **Done when:** the FPS of the four scenarios are in `docs/logs/` and the targets are met, or there is a documented decision.
 
-### Phase 7 — PortMaster packaging (1–2 days)
+### Phase 7 — PortMaster packaging
 
 - [x] `port/Endless Sky.sh`: the PortMaster header first (nothing between it and the shebang), `get_controls`, gptokeyb2 with `endlesssky.ini`, `pm_platform_helper`, `--resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`, `pm_finish`.
 - [x] Final layout (`make stage` + `make port`; `port.json`, `gameinfo.xml`, `README.md`, `licenses/` in `port/`):
@@ -316,7 +317,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 **Done when:** `build_release.py --do-check` is clean, and the zip installed through `autoinstall` on the Brick Pro starts, saves and quits with Select+Start.
 
-### Phase 8 — Multi-CFW testing and PR (1–3 weeks, depends on testers)
+### Phase 8 — Multi-CFW testing and PR
 
 - [ ] Test on the Brick Pro with PortMaster on the firmwares the owner has (TrimUI stock, Knulli, muOS…). Never present as tested what hasn't been.
 - [x] Testing thread in `#testing-n-dev` (PortMaster requires it before accepting the PR), opened 2026-12-08 with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017 — wanted: rk3326 and h700 at 640×480 (**is 1 GB enough?**), rk3566 (Panfrost and Libmali), sd865 (ROCKNIX, Wayland), 720×720.

@@ -259,3 +259,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   Before release the zip was checked on the Mac: script and gameinfo.xml match `port/`, binary md5 b7302ef6…, and
   the joined parts extract to a tree identical to the staged gamedata/ (3878 files). README and the Discord first
   post point at beta 2; the update post for the thread is in docs/testing-discord.md.
+- Owner: drop time estimates (days / weeks per phase) from the docs: the port is developed and maintained over the
+  long term. Removed from PLAN.md's phase headings; PLAN.md §4 now says phases are an order, not a schedule.
