@@ -297,3 +297,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: simplify the Discord first post and add the testing matrix. docs/testing-discord.md now has one short
   first post (beta 2, link to docs/TEST-MATRIX.md, files to attach) instead of the two-part draft; controls are in
   the README.
+- RP5 tester (beta 2): "you can mark off rocknix adreno and higher resolution" → both ticked in the matrix's PR
+  list; README row and tester log updated.

@@ -14,7 +14,7 @@ Ensure your game has been tested on all major CFWs:
 - ROCKNIX
 -> [ ] Libmali
 -> [ ] Panfrost
--> [ ] Adreno (Optional)
+-> [x] Adreno (Optional)
 - [x] NXRedux (TrimUI Brick Pro)
 
 ### Resolution Tests
@@ -60,7 +60,7 @@ your screen, GPU, memory and controller, so we can usually tell what happened fr
 | Device | Firmware | Screen | Build | 1 Starts | 2 Read | 3 Controls | 4 Plays | 5 Stays up | 6 Sound, saves | Extras | Source / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
-| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ◐ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works" |
+| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ✅ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works"; "you can mark off rocknix adreno and higher resolution" |
 
 ## 3. Screen sizes (preview on the Mac)
 

@@ -8,3 +8,7 @@ Not given: ROCKNIX version, screen resolution, log.txt, controls, playability.
 Assumed from the device, not reported: Snapdragon 865 / Adreno 650, 1920x1080 (16:9), ROCKNIX on Wayland (sway).
 Recorded in docs/TEST-MATRIX.md §2 as question 1 (starts) partly answered; follow-up asked with the message in
 docs/testing-discord.md.
+
+Follow-up (relayed by the owner, 2026-12-08): "so yeah you can mark off rocknix adreno and higher resolution".
+Ticked in docs/TEST-MATRIX.md: ROCKNIX -> Adreno (Optional), Higher resolutions. Questions 2-6 still not answered
+one by one; screen resolution still not stated.

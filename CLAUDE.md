@@ -34,7 +34,8 @@ Only the current state goes here; the history (what was done, in order, and why)
   L1 radial menu, Start/Select, B = back, pad-only Controls page, F1/F2, audio, quitting and saves.
 - **Brick Pro, NXRedux, 1024×768:** all six questions pass (owner, 2026-12-08, beta 1 and beta 2). Extras not yet tried:
   *Fleet orders* (needs escorts), boarding, hailing, conversations with choices, weapon swap.
-- **Other devices:** Retroid Pocket 5 on ROCKNIX, beta 2: a tester says "works" (it starts and extracted); everything else not reported
+- **Other devices:** Retroid Pocket 5 on ROCKNIX, beta 2: a tester says it works and to mark off ROCKNIX Adreno and
+  higher resolution in the PR list (ticked); everything else not reported
   (follow-up message in `docs/testing-discord.md`).
 - **Known issues:** the conversation panel sits left of centre at 120 %, and its name labels overlap the fields.
   At 640×480 the HUD's "no target" label shows under the planet's Bank button.
