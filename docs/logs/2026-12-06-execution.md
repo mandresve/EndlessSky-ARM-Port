@@ -171,3 +171,4 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner decision: the minimum supported pad is the Brick Pro's, with two analog sticks. Rule 9, PLAN §4.0 /
   Phase 4 and docs/TESTING.md updated.
 - Deployed binary md5 99f146a3… and the plugin (with the font). The owner's saved font index 1 now means 16.
+- Owner verified 0012 and 0014 on the Brick: fonts 14/16/18 fine; conversation scrolls with the right stick and L1/R1; the scenario story scrolls with the right stick.

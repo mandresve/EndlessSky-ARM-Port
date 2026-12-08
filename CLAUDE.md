@@ -70,7 +70,9 @@ continue from what is in this repository alone. Read, in this order:
   wants to scroll himself: right stick or L1/R1 by a page). Deployed (md5 99f146a3…), `conf/keys.txt` was deleted
   on the Brick so the new pad defaults apply (backup in the Brick's `/tmp/keys.txt.bak`, gone at reboot).
   **Minimum controls changed** (rule 9): the Brick Pro's full set with two sticks.
-  Open: 0012/0014 not verified on the device; `Edit` fields without the keyboard; the owner doesn't know how to
+  **Verified by the owner:** 0012 (right stick scrolls the scenario story), 0014 (fonts 14/16/18 look right;
+  conversation scrolls with the right stick and L1/R1, readable from the start, name fields reachable).
+  Open: `Edit` fields without the keyboard; the owner doesn't know how to
   play yet → a controls guide (README + `port/README.md`) is needed.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
