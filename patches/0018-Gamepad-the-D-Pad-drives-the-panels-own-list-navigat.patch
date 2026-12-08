@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: mandresve <18217976+mandresve@users.noreply.github.com>
 Date: Tue, 8 Dec 2026 11:19:48 -0500
-Subject: [PATCH 18/31] Gamepad: the D-Pad drives the panels' own list
+Subject: [PATCH 18/32] Gamepad: the D-Pad drives the panels' own list
  navigation
 
 Panels with their own left-stick navigation (the job board's mission

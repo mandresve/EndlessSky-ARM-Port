@@ -109,27 +109,3 @@ ssh root@<ip> 'kill -USR1 $(pidof endlesssky.aarch64)'      # while the owner pl
 Copy the BMP to the Mac, then scale and compress it: `sips -s format png -z 480 640 shot.bmp --out port/screenshot.png`
 and `pngquant` until it is under 100 KB (without `pngquant`: Pillow, `resize((640, 480), LANCZOS)` then
 `quantize(256)` and `save(optimize=True)`; the first one came out at 61 KB). Delete the BMPs from the device afterwards.
-
-## 7. Beta checklist (before the Discord testing thread)
-
-The zip from `make port` must pass this on the Brick Pro, installed the way testers install it (autoinstall),
-with a fresh `conf/` (no saved pilot, no `keys.txt`):
-
-- [x] PortMaster installs `endlesssky.zip` from `autoinstall`; **Endless Sky** shows up in Ports and starts.
-  (2026-12-08: owner's run. The re-install with patch 0031 was copied by hand, at the owner's request.)
-- [x] `log.txt` has the diagnostics (§2) and the F1/F2 line (`Controller extras for 0300a384…`).
-- [x] New pilot: the random name is accepted; the on-screen keyboard types another one.
-- [x] Planet: every button with the D-Pad; B goes back from each screen; L1 opens player info.
-- [x] Job Board: pick and accept a mission; B leaves the board.
-- [x] Trading, Outfitter (Quantity box with the keyboard), Shipyard, Bank, Hire Crew, Spaceport fit the screen.
-- [x] Depart; fly with the D-Pad and the left stick; L2 / R2 fire; R3 afterburner; L3 stops.
-- [x] Select opens the map; pick a system with the stick and A; B closes; Y jumps; A lands.
-- [ ] L1 radial menu: help, pause, fast-forward, *Fleet orders* (sub-menu with A).
-  (2026-12-08: all but *Fleet orders* work; that needs escorts and wasn't tried.)
-- [x] Preferences → Controls: rows say "Button" and "L1 menu"; F1 and F2 can be assigned and work in flight.
-  (F2 couldn't be assigned until patch 0031; verified after it.)
-- [x] Help messages name the controller's buttons, never keys or the mouse.
-- [x] Start → Quit returns to the firmware; relaunching keeps the pilot. Select + Start also quits.
-- [x] Memory: `MemAvailable` stays above ~50 MB in flight (`probe/memlog.sh`). (One reading in flight: RSS
-  417 MB, peak 428 MB, `MemAvailable` 71 MB; `docs/logs/brick-beta-checklist.txt`.)
-- [x] Screenshot captured on the device (§6) for `port/screenshot.png`.

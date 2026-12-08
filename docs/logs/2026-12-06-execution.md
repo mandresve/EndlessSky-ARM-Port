@@ -232,3 +232,6 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   (conf backed up on the Mac), fresh package copied by hand (owner preferred that over autoinstall); F2 verified
   by the owner. Screenshot captured on the device in flight (USR1), 640×480, 61 KB → port/screenshot.png. One
   memory reading in flight: RSS 417 MB, MemAvailable 71 MB (above the beta's 50 MB, below Phase 3's 100 MB).
+- Owner: default UI font 16 px, not 18 → patch 0032 (`fontSizeIndex` 2 → 1). Deployed (binary replaced by
+  rename while the game ran). Owner: drop the beta checklist from docs/TESTING.md → moved into
+  docs/logs/brick-beta-checklist.txt.

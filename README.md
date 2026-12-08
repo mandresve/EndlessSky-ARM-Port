@@ -116,7 +116,7 @@ Only what has actually run is listed. "Not tested" means nobody has tried it yet
 
 | Device | SoC / GPU | Firmware | PortMaster | Screen | Controller | Result | Date | By |
 |---|---|---|---|---|---|---|---|---|
-| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ beta checklist passed with the controller (docs/TESTING.md §7): new pilot, planet screens, shops, job board, flight, map, radial menu, F1/F2, audio; no freezes or slowdowns seen; *Fleet orders* not tried; memory tight (~71 MB free in flight) | 2026-12-08 | developer |
+| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ beta checklist passed with the controller (docs/logs/brick-beta-checklist.txt): new pilot, planet screens, shops, job board, flight, map, radial menu, F1/F2, audio; no freezes or slowdowns seen; *Fleet orders* not tried; memory tight (~71 MB free in flight) | 2026-12-08 | developer |
 
 Wanted (PortMaster requires several firmwares and 640×480 before accepting a port):
 
