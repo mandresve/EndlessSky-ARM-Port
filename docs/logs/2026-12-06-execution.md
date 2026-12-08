@@ -282,3 +282,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: the matrix should tell testers how to report. §1 now opens with a short note for testers and ends with a
   copy-paste report template and the files to attach (log.txt, conf/errors.txt); docs/TESTING.md §5 points there
   instead of keeping its own template.
+- Owner: drop the notes under the reports table of docs/TEST-MATRIX.md (known issues, memory and open items stay in
+  CLAUDE.md and PLAN.md).
