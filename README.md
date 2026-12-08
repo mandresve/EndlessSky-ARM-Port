@@ -30,7 +30,7 @@ layouts, and help texts and hints that name the controller's buttons.
 > for. See [Tested platforms](#tested-platforms) and [PLAN.md](PLAN.md) for the roadmap.
 >
 > **Testing thread:** [Endless Sky on the PortMaster Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) (`#testing-n-dev`; join the
-> [PortMaster Discord](https://discord.gg/portmaster) first if the link doesn't open). Reports welcome!
+> [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open). Reports welcome!
 
 ## Screenshots
 
