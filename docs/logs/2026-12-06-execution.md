@@ -266,3 +266,11 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   preview, controller variants. Filled only from recorded results (beta checklist, PLAN.md Phase 5 notes, the
   beta 2 update run); beta 2 itself has not been installed through `autoinstall` or started without a `conf/`.
   Linked from README, PLAN.md §4.0, docs/TESTING.md and CLAUDE.md.
+- Owner: the Brick Pro row is all checked (they tested it themselves); FPS is hard to measure, rate playability
+  instead; the matrix must say what to test without listing platforms in advance, a platform appears only once
+  someone reports on it; apply this to every document. A tester reported "works rocknix rp5" with no details.
+  → `docs/TEST-MATRIX.md` rewritten: checks A–H for any device (group D = playability: smooth / playable / too
+  slow), reports (Brick Pro A–G ✅, H partly; RP5 starts), coverage by hardware kind, preview sizes. README's
+  "Wanted" device table replaced by a pointer to the coverage; RP5 row added to *Tested platforms*. PLAN.md
+  Phase 6 is now "Playability" (no FPS targets), decision 8. docs/TESTING.md: report template and "slow" symptom
+  ask for the rating. docs/testing-discord.md: a follow-up message for short reports. Tester log saved.

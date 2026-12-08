@@ -109,21 +109,17 @@ and leaves 70–90 MB free (large battles not yet measured).
 ### Tested platforms
 
 Only what has actually run is listed. "Not tested" means nobody has tried it yet, not that it fails. What is still
-left to test, per device, feature and screen size: [`docs/TEST-MATRIX.md`](docs/TEST-MATRIX.md).
+left to test: [`docs/TEST-MATRIX.md`](docs/TEST-MATRIX.md) (the checks, every report, and which kinds of hardware are
+still missing).
 
 | Device | SoC / GPU | Firmware | PortMaster | Screen | Controller | Result | Date | By |
 |---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ [beta checklist](docs/logs/brick-beta-checklist.txt) passed with the controller; *Fleet orders* not tried; ~71 MB RAM free in flight | 2026-12-08 | developer |
+| Retroid Pocket 5 | Snapdragon 865 / Adreno 650 | ROCKNIX | ? | 1920×1080 (16:9) | built-in | ✅ starts ("works"); controls and playability not reported yet | 2026-12-08 | tester (Discord) |
 
-Wanted (PortMaster requires several firmwares and 640×480 before accepting a port):
-
-| Kind of device | Example | Why it matters |
-|---|---|---|
-| rk3326, 640×480, 1 GB | R36S, RG351 (ArkOS / dArkOS / AmberELEC) | smallest screen, Mali-G31, oldest libraries |
-| h700, 640×480 | RG35XX family (muOS / Knulli) | very common, Mali-G31 |
-| rk3566, 640×480 or 720×720 | RG353, RGB30 (ROCKNIX Panfrost / Libmali) | two GPU drivers, square screen |
-| Snapdragon, 16:9 | Retroid Pocket 5 / Odin (ROCKNIX) | Wayland/sway, wide screen, more RAM |
-| TrimUI Brick / Brick Pro, other firmwares | stock, Knulli, muOS, NextUI | same device, other system libraries |
+Any device is welcome. PortMaster requires **640×480** and **several firmwares** before it accepts a port; Mali GPUs
+(Libmali and Panfrost), 1:1 screens and 2 GB+ devices haven't reported yet either
+([coverage](docs/TEST-MATRIX.md#3-coverage)).
 
 ## Saves & Logs
 

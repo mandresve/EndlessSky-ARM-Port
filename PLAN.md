@@ -215,7 +215,7 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 
 - [x] Assemble `endlesssky/` (`make stage`) with the binary and `gamedata/` = `data/`, `images/` (original PNGs for now), `sounds/`, `shaders/`, `credits.txt` and `keys.txt` from the endless-mobile tree.
 - [x] Launch with a minimal `.sh` (🔁 `0RBE.sh`): `./endlesssky.aarch64 --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"` → `port/Endless Sky.sh`.
-- [x] Record load time, peak RSS and `conf/errors.txt` in `docs/logs/` (FPS: Phase 6).
+- [x] Record load time, peak RSS and `conf/errors.txt` in `docs/logs/` (playability: Phase 6).
 - [x] No GLES shader errors on the GE8300.
 
 **Done when:** it reaches the main menu and a game can be started (even if it runs out of memory later). If it dies earlier, the log says why.
@@ -277,14 +277,19 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 **Done when:** screenshots of the main panels at 640×480, 1024×768, 1280×720 and 720×720 with nothing cut off, saved in `docs/shots/`.
 
-### Phase 6 — Performance
+### Phase 6 — Playability
 
-- [ ] Measure FPS on the Brick Pro: an empty system, combat with more than 10 ships, nebulae and many projectiles.
-- [ ] Levers, least to most invasive: drop the menu's animated background, lower the star/dust density, lower effect quality (existing preferences), limit the view zoom, set `--tq-threads` (TaskQueue threads) to the core count.
+FPS is hard to measure on a handheld and doesn't say whether the game plays well (owner, 2026-12-08), so the port is
+judged by how it plays: **smooth** · **playable** (some slowdown, nothing that gets in the way) · **too slow** (slow
+motion, stutter or lagging controls). ES ties game speed to the frame rate, so a device that can't keep up shows as
+slow motion. The checks are group D of `docs/TEST-MATRIX.md`.
+
+- [ ] Rate the Brick Pro in four scenes: an empty system, a battle with more than 10 ships, nebulae, many projectiles.
+- [ ] Levers if a scene is too slow, least to most invasive: drop the menu's animated background, lower the star/dust density, lower effect quality (existing preferences), limit the view zoom, set `--tq-threads` (TaskQueue threads) to the core count.
 - [ ] Read `scaling_max_freq` while the port runs: when idle, NXRedux caps the CPU at 600 MHz–1.0 GHz (out of 2.0 GHz). See whether PortMaster or the firmware raises it, or whether the port must ask for it (and how, without branching on the CFW).
-- [ ] Target: ≥ 50 FPS in normal flight and ≥ 30 FPS in large battles on the A133P. ES ties game speed to the frame rate: if it's slow, the game slows down (no frame skipping).
 
-**Done when:** the FPS of the four scenarios are in `docs/logs/` and the targets are met, or there is a documented decision.
+**Done when:** normal flight is smooth and large battles at least playable on the Brick Pro, with the ratings in
+`docs/TEST-MATRIX.md`, or there is a documented decision.
 
 ### Phase 7 — PortMaster packaging
 
@@ -340,7 +345,7 @@ The GLES-without-GLVND CMake patch, the on-screen keyboard for pads, zoom by res
 | A CFW's libstdc++ too old for C++20 | ✅ Brick: 3.4.28 → `g++-10`. Other CFWs (AmberELEC, dArkOS) may have less ⚠️ | If a CFW in the list has < 3.4.28: ask PortMaster's reviewers in the PR whether bundling `libstdc++.so.6` for it is acceptable |
 | Out of memory with 1 GB | Phase 3: `MemAvailable` < 100 MB | Fewer preloaded landscapes, more aggressive culling, lower resolution for large sprites in the asset step (½ for `land`/`scene`) |
 | Sprites > `GL_MAX_TEXTURE_SIZE` | Other GPUs (Phase 8) | Split or downscale in `make assets` |
-| Performance on the GE8300 or the A53 | Phase 6: < 30 FPS in combat | Lower effects and density; if not enough, document it as a limitation |
+| Performance on the GE8300 or the A53 | Phase 6: battles rated "too slow" | Lower effects and density; if not enough, document it as a limitation |
 | UI unreadable at 640×480 | Phase 5 | Larger fonts instead of 60 % zoom; mark 640×480 as "playable with limitations" |
 | PowerVR's strict GLES (shaders) | Phase 2: shader compile errors | Adjust `precision` in the `.gles` files; endless-mobile already runs on mobile PowerVR GPUs ⚠️ |
 | endless-mobile changes a lot between releases | Painful rebases | A `portmaster` branch with few, small commits; patches exported in `patches/`; always pin a release |
@@ -359,6 +364,9 @@ The GLES-without-GLVND CMake patch, the on-screen keyboard for pads, zoom by res
 5. **Git/GitHub** → **decided:** own public repo `mandresve/EndlessSky-ARM-Port` with `patches/`. A fork of endless-mobile is only needed if improvements are offered to its author (Phase 9).
 6. **Prior contact** → **decided:** nobody is asked beforehand; work starts directly.
 7. **Language** → **decided:** every document and `.md` file is in English (CLAUDE.md rule 1).
+8. **Testing** → **decided (owner, 2026-12-08):** platform-agnostic: one list of checks for any device
+   (`docs/TEST-MATRIX.md`); a platform only appears once someone reports on it. Playability is rated (smooth /
+   playable / too slow), not measured in FPS.
 
 ---
 

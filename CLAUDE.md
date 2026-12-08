@@ -25,18 +25,20 @@ Only the current state goes here; the history (what was done, in order, and why)
   (first post and the update posts: `docs/testing-discord.md`).
 - **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
-  the Brick, release the next beta and announce it in the same thread. Untested on beta 2 itself: a fresh install
-  through `autoinstall` (no `conf/`).
+  the Brick, release the next beta and announce it in the same thread. Testing is platform-agnostic (checks A–H in
+  the matrix; a platform gets a row only once reported) and rates playability, not FPS.
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
   name, on-screen keyboard), planet screens and shops at 120 % zoom, job board, flight with D-Pad and sticks, map,
   L1 radial menu, Start/Select, B = back, pad-only Controls page, F1/F2, audio, quitting and saves.
-- **Not verified on a device:** *Fleet orders* (needs escorts), boarding, hailing, conversations with choices,
-  weapon swap; the 16 px default font (0032) on a fresh install; any device other than the Brick Pro.
+- **Brick Pro, NXRedux, 1024×768:** checks A–G pass (owner, 2026-12-08, beta 1 and beta 2). Not yet (group H):
+  *Fleet orders* (needs escorts), boarding, hailing, conversations with choices, weapon swap.
+- **Other devices:** Retroid Pocket 5 on ROCKNIX: a tester says "works" (it starts); everything else not reported
+  (follow-up message in `docs/testing-discord.md`).
 - **Known issues:** the conversation panel sits left of centre at 120 %, and its name labels overlap the fields.
   At 640×480 the HUD's "no target" label shows under the planet's Bank button.
 - **Memory (Phase 3, open):** RSS ~404 MB / `MemAvailable` ~90 MB at the menu and landed, 417 MB / 71 MB in flight;
   target > 100 MB free at the worst moment. Levers: PLAN.md Phase 3. Sampler: `probe/memlog.sh`.
-- **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (performance) not started; 8 in
+- **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (playability) not started; 8 in
   progress (testing thread).
 - **On the Brick's SD card:** the port installed by hand (`Roms/Ports (PORTS)/Endless Sky.sh` and
   `.ports/endlesssky/`, ~700 MB) with the owner's own `conf/`. The owner prefers manual installs to autoinstall.

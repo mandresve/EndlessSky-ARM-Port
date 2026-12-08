@@ -1,103 +1,103 @@
-# Testing matrix — what has been checked and what is still open
+# Testing matrix — what to test, and what has been reported
 
-The current state of testing for the **latest beta (beta 2, 2026-12-08)**. Update it with every result (ours or a
-tester's) and with every new beta. README.md → *Tested platforms* is the public list of devices that ran;
-`docs/TESTING.md` covers how reports are handled; this file tracks **what is still left to test**.
+PortMaster players use many devices, firmwares and screens, so this matrix is **platform-agnostic**: §1 is one list
+of checks that applies to any device, and a platform only appears in §2 once someone reports on it. §3 shows which
+kinds of hardware have been covered so far, without naming devices in advance. README.md → *Tested platforms* is the
+public summary; `docs/TESTING.md` covers how reports are handled.
 
-Beta 2 has the same game as beta 1 (binary md5 b7302ef6…); only the packaging changed (game data in
-`gamedata.tar.gz.00/.01`, extracted on the first launch). Results from beta 1 still count for the game. Anything
-about installing or the first launch must be checked again on beta 2.
+**Playability, not FPS.** FPS is hard to measure on handhelds and doesn't say whether the game is fun to play. The
+checks ask how the game feels instead (§1, group D), with three ratings: **smooth** · **playable** (some slowdown,
+nothing that gets in the way) · **too slow** (slow motion, stutter, or controls that lag).
 
-Legend: ✅ works · ⚠️ works with problems · ❌ fails · ⬜ not tested · — does not apply.
-Mark a cell only with what actually ran; put the source (log file, tester, date) in the notes.
+Legend: ✅ works · ◐ partly tested (the note says what is left) · ⚠️ works with problems · ❌ fails · ⬜ not reported.
+Mark only what actually ran, with the source (log, tester, date) in the notes. Update this file with every report
+and every new beta.
 
-## 1. Platforms
+## 1. Checks (any device)
 
-One row per device class and firmware. Columns follow a tester's first session.
-
-| Platform | Install (autoinstall) | First-launch extraction | Starts (libs, GL) | Fullscreen | Text readable, nothing cut off | Pad (A/B, sticks, L2/R2) | Audio | Memory (no OOM) | Quit + save kept | FPS |
-|---|---|---|---|---|---|---|---|---|---|---|
-| TrimUI Brick Pro, NXRedux 2.5.1, 1024×768 | ⚠️ ¹ | ✅ ² | ✅ | ✅ | ⚠️ ³ | ✅ | ✅ | ⚠️ ⁴ | ✅ ⁵ | ⬜ |
-| TrimUI Brick / Brick Pro, other firmwares (stock, Knulli, muOS, NextUI) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| rk3326, 640×480, 1 GB (R36S, RG351; ArkOS, dArkOS, AmberELEC) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| h700, 640×480 (RG35XX family; muOS, Knulli) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| rk3566, ROCKNIX Panfrost (RG353, RGB30) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| rk3566, ROCKNIX Libmali | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| 720×720 (RGB30 and others) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Snapdragon, 16:9, ROCKNIX / Wayland (Retroid Pocket 5, Odin) | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ |
-
-1. Autoinstall worked with a pre-beta zip (patches up to 0030, owner's run). The beta 2 zip was copied by hand as
-   an update over beta 1, not through `autoinstall`. Still to do: beta 2 through `autoinstall`, and
-   `harbourmaster install <url>`.
-2. Beta 2 as an update over beta 1, launched by the owner: extracted and started (2026-12-08). Not yet done: a fresh
-   install with no `conf/`, and the "not enough free space" error message.
-3. The conversation panel sits left of centre at 120 % and its name labels overlap the fields.
-4. One reading in flight: `MemAvailable` 71 MB (the beta's limit is 50 MB; Phase 3's target is 100 MB). Not
-   measured yet: the map, large battles, a 30-minute session.
-5. Beta 1 game. The pilot was kept after relaunching. Select + Start quits.
-
-PortMaster wants at least **640×480** and **several firmwares** before it accepts the PR, so the rk3326 and h700
-rows come first.
-
-## 2. Game features on the Brick Pro, pad only
-
-What a player meets in a normal game, checked with the controller alone (no keyboard or mouse).
-
-| Feature | Status | How to test / notes |
+| ID | Check | Passes when |
 |---|---|---|
-| New pilot: pre-filled name, on-screen keyboard | ✅ | beta checklist |
-| Planet screen and its sub-panels (Trading, Outfitter, Shipyard, Bank, Hire Crew, Spaceport) at 120 % | ✅ | beta checklist |
-| Job Board: pick and accept a mission | ✅ | beta checklist |
-| Flight: D-Pad, left stick, L2/R2 fire, R3 afterburner, L3 stop | ✅ | beta checklist |
-| Map: pick a system, jump (Y), land (A) | ✅ | beta checklist |
-| L1 radial menu: help, pause, fast-forward | ✅ | beta checklist |
-| Start (game menu), Select (map), B = back everywhere | ✅ | beta checklist |
-| Preferences → Controls: rebind with the pad, F1/F2 | ✅ | beta checklist; F2 since patch 0031 |
-| Help messages name pad buttons | ✅ | beta checklist |
-| Audio | ✅ | beta checklist |
-| Quit and relaunch keeps the pilot | ✅ | beta checklist |
-| Default 16 px UI font on a **fresh** install (patch 0032) | ⬜ | delete `conf/` (back it up), start, check Preferences → font size |
-| R1: next secondary weapon | ⬜ | buy a second secondary weapon (e.g. missiles), R1 in flight, check the HUD |
-| Hailing (radial menu → hail) | ⬜ | hail a ship, then a planet; the dialogue closes with B |
-| Boarding (B on a disabled ship) | ⬜ | disable a pirate, B, take cargo/outfits, try capturing |
-| Conversations with choices | ⬜ | a mission with a conversation (e.g. the first storyline jobs); choose with the D-Pad and A, page with L1/R1 |
-| *Fleet orders* (radial menu → Fleet) | ⬜ | buy a second ship in the Shipyard (it becomes an escort), then each order with a stick and A |
-| First mission from start to reward (PLAN.md Phase 4 "done when") | ⬜ | new pilot → Job Board → deliver → collect the payment |
-| 30 minutes of play without running out of memory (Phase 3 "done when") | ⬜ | several jumps, landings, shop, map; `probe/memlog.sh` running |
-| Large battle (> 10 ships): memory and FPS (Phase 6) | ⬜ | `probe/memlog.sh`; the game's performance info for FPS |
-| Upgrade from beta 1 keeps the pilot and settings | ⬜ | the owner's update started, but the pilot wasn't checked |
+| **A** | **Install and start** | |
+| A1 | Install the zip as downloaded (`autoinstall`, or `harbourmaster install <url>`) | *Endless Sky* shows up in Ports |
+| A2 | First launch | "Extracting game data…", then the game starts; later launches skip it |
+| A3 | Main menu | reached without errors; `log.txt` has the diagnostics (`sdl:`, `gl:`, `memory:`, `Added controller`) |
+| A4 | Picture | fills the screen, not offset or stretched |
+| **B** | **Screen and text** | |
+| B1 | Text readable | menu, planet, shops, job board, map, conversations can be read without effort |
+| B2 | Nothing cut off | every panel and button fits on the screen |
+| **C** | **Controls (pad only, no keyboard or mouse)** | |
+| C1 | Menus | D-Pad moves, A accepts, B goes back everywhere |
+| C2 | Flight | D-Pad and left stick steer, L2 / R2 fire, R3 afterburner, L3 stops |
+| C3 | Shortcuts | Select = map, Start = game menu, hold L1 = radial menu |
+| C4 | Typing | on-screen keyboard for the pilot's name and quantities |
+| C5 | Rebinding | Preferences → Controls changes a button with the pad |
+| **D** | **Playability** (rate: smooth / playable / too slow) | |
+| D1 | Normal flight | the ship reacts at once; the game runs at normal speed (it slows down when the device can't keep up) |
+| D2 | Battle with several ships | still playable with many ships and projectiles on screen |
+| D3 | Map, landing, jumping | no long freezes or stutter |
+| D4 | First mission | from a new pilot to the reward, without getting stuck |
+| **E** | **Stability and memory** | |
+| E1 | 30 minutes of play | jumps, landings, shops, map: the game never closes by itself |
+| E2 | Large battle | no crash or "out of memory" (`dmesg`) |
+| **F** | **Sound** | music and effects play |
+| **G** | **Quit and saves** | Start → Quit and Select + Start return to the firmware; the pilot is there after relaunching |
+| **H** | **Game features** | |
+| H1 | Hailing | radial menu → hail a ship and a planet; B closes |
+| H2 | Boarding | B on a disabled ship; take cargo / capture |
+| H3 | Conversations with choices | D-Pad and A choose; L1 / R1 page |
+| H4 | *Fleet orders* | with an escort (buy a second ship), radial menu → Fleet, each order with a stick and A |
+| H5 | Secondary weapons | R1 cycles them; the HUD shows the change |
 
-## 3. Screen sizes in the headless preview (Mac)
+## 2. Reports
 
-`tools/preview.sh -s WxH`, pad only (`tools/vpad.py`). Device results count too (1024×768 = the Brick Pro).
-The UI zoom each size gets is in brackets.
+One row per device + firmware + screen that someone has reported on. Add a row when a report arrives; the log goes
+in `docs/logs/testers/`.
+
+| Device | Firmware | Screen | Build | A | B | C | D | E | F | G | H | Source / notes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ ¹ | ✅ | ✅ | ✅ ² | ✅ | ✅ | ◐ ³ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
+| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | ? | ◐ ⁴ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works" |
+
+1. Known: the conversation panel sits left of centre at 120 % and its name labels overlap the fields.
+2. ~71 MB RAM free in flight; Phase 3 aims for 100 MB at the worst moment.
+3. Not yet: H1 hailing, H2 boarding, H3 conversations with choices, H4 *Fleet orders*, H5 R1 weapon swap.
+4. Starts. Still to ask: beta, firmware version, screen, and groups B–H (`docs/testing-discord.md` has a follow-up
+   message for this).
+
+## 3. Coverage
+
+Which kinds of hardware have reported (from §2), so it's clear what kind of device is still missing. PortMaster
+wants **640×480** and **several firmwares** before it accepts the port.
+
+| Dimension | Values | Covered by | Still missing |
+|---|---|---|---|
+| Screen | 640×480 · 4:3 larger · 16:9 · 1:1 · 3:2 | 4:3 1024×768 (Brick Pro) ✅; 16:9 (RP5) ◐ | **640×480**, 1:1, 3:2 |
+| GPU / driver | PowerVR · Mali (Libmali) · Mali (Panfrost) · Adreno | PowerVR ✅; Adreno ◐ | Mali, both drivers |
+| RAM | 1 GB · 2 GB+ | 1 GB ✅ | 2 GB+ (in full), 1 GB with Mali |
+| Display stack | fbdev / KMS · Wayland (sway) | fbdev / KMS ✅; Wayland ◐ | Wayland in full (window resized after start) |
+| Firmware | one per family | NXRedux ✅; ROCKNIX ◐ | ArkOS / dArkOS, AmberELEC, muOS, Knulli, other TrimUI firmwares |
+| Controller labels | Nintendo (A right) · Xbox (A bottom) | Nintendo ✅ | Xbox labels; digital L2 / R2 |
+
+## 4. Screen sizes in the headless preview (Mac)
+
+Checked before testers report, with `tools/preview.sh -s WxH`, pad only (`tools/vpad.py`). UI zoom in brackets.
+Device results count too (1024×768 = the Brick Pro).
 
 | Panel | 640×480 (80 %) | 720×720 (90 %) | 1024×768 (120 %) | 1280×720 (120 %) | 1920×1080 | 480×320 |
 |---|---|---|---|---|---|---|
 | Main menu | ✅ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
-| Planet | ⚠️ ⁶ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
-| Job Board | ✅ | ✅ | ✅ device | ✅ (patch 0029) | ⬜ | ⬜ |
+| Planet | ⚠️ ⁵ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
+| Job Board | ✅ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
 | Outfitter | ✅ | ✅ | ✅ device | ✅ | ⬜ | ⬜ |
 | Shipyard, Trading, Bank, Hire Crew, Spaceport | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
 | Map | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
 | Player info | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
-| Conversation | ⬜ | ⬜ | ⚠️ device ³ | ⬜ | ⬜ | ⬜ |
+| Conversation | ⬜ | ⬜ | ⚠️ device ¹ | ⬜ | ⬜ | ⬜ |
 | Preferences (Controls) | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
 | On-screen keyboard | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
 | Flight HUD | ⬜ | ⬜ | ✅ device | ⬜ | ⬜ | ⬜ |
 
-6. The HUD's "no target" label shows under the planet's Bank button.
+5. The HUD's "no target" label shows under the planet's Bank button.
 
-Also open: a window that changes size after start (sway on ROCKNIX), and 16:9 / 1:1 checked against real SDL2
-rather than the Mac's `sdl2-compat` (PLAN.md Phase 5). Screenshots of each checked size go in `docs/shots/`.
-
-## 4. Controllers
-
-| Variant | Status | Notes |
-|---|---|---|
-| Nintendo labels (A on the right), Xbox 360 mapping — the Brick Pro | ✅ | accept = SDL `a`, back = SDL `b` |
-| Xbox labels (A at the bottom) | ⬜ | check that accept/back feel right; rebinding in Preferences → Controls works |
-| Digital L2/R2 | ⬜ | firing must work as with analog triggers |
-| Extra buttons from `port/controller extras.txt` (Brick F1/F2) | ✅ | another device with the same GUID but other keys must stay unchanged: ⬜ |
-| Pad not in PortMaster's `gamecontrollerdb.txt` | ⬜ | what the log says, and whether the game still starts |
-| External controller (Bluetooth / USB) | ⬜ | not required; note if it works |
+Also open: a window that changes size after start (sway), and 16:9 / 1:1 against real SDL2 rather than the Mac's
+`sdl2-compat` (PLAN.md Phase 5).

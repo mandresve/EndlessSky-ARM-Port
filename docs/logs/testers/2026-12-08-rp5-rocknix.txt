@@ -1,0 +1,9 @@
+# Tester report: Retroid Pocket 5, ROCKNIX, 2026-12-08
+
+Source: PortMaster Discord testing thread (relayed by the owner).
+Report as received: "works rocknix rp5"
+
+Not given: beta (1 or 2), ROCKNIX version, screen resolution, log.txt, controls, playability.
+Assumed from the device, not reported: Snapdragon 865 / Adreno 650, 1920x1080 (16:9), ROCKNIX on Wayland (sway).
+Recorded in docs/TEST-MATRIX.md §2 as A (starts) partly tested; follow-up asked with the message in
+docs/testing-discord.md.
