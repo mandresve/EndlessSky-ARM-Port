@@ -1,0 +1,258 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 13:49:02 -0500
+Subject: [PATCH 30/30] Job board with the pad: left stick = map, D-Pad =
+ mission lists, A acts on the last one used
+
+A on the map selects the system under the cursor and its first mission; A
+after the D-Pad accepts the selected mission (or offers to abort an
+accepted one). The cursor jumps to Accept / Abort to show what A does. The
+right stick reaches Find / Done and back.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/MapPanel.h       |   2 +
+ source/MissionPanel.cpp | 148 ++++++++++++++++++++++------------------
+ source/MissionPanel.h   |   4 ++
+ 3 files changed, 87 insertions(+), 67 deletions(-)
+
+diff --git a/source/MapPanel.h b/source/MapPanel.h
+index 06617d7..a056f6e 100644
+--- a/source/MapPanel.h
++++ b/source/MapPanel.h
+@@ -44,6 +44,8 @@ class System;
+ // the systems based on a selected criterion. It also handles finding and
+ // drawing routes in between systems.
+ class MapPanel : public Panel {
++	// The job board drives the map cursor with the gamepad (MissionPanel.cpp).
++	friend class MissionPanel;
+ public:
+ 	// Enumeration for how the systems should be colored:
+ 	static constexpr int SHOW_SHIPYARD = -1;
+diff --git a/source/MissionPanel.cpp b/source/MissionPanel.cpp
+index 26aefe6..434f441 100644
+--- a/source/MissionPanel.cpp
++++ b/source/MissionPanel.cpp
+@@ -17,6 +17,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ 
+ #include "MissionPanel.h"
+ 
++#include "GamePad.h"
+ #include "GamepadCursor.h"
+ #include "text/Alignment.h"
+ #include "audio/Audio.h"
+@@ -49,6 +50,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "UI.h"
+ 
+ #include <algorithm>
++#include <map>
+ #include <cmath>
+ #include <sstream>
+ 
+@@ -266,6 +268,11 @@ void MissionPanel::Step()
+ {
+ 	MapPanel::Step();
+ 
++	// Gamepad: moving the left stick points A at the map again.
++	if(controllerFocus == FOCUS_MAP
++			&& GamePad::LeftStick().LengthSquared() > GamePad::DeadZone() * GamePad::DeadZone())
++		padOnMap = true;
++
+ 	// If a job or mission that launches the player triggers,
+ 	// immediately close the map.
+ 	if(player.ShouldLaunch())
+@@ -730,93 +737,87 @@ bool MissionPanel::Scroll(double dx, double dy)
+ 
+ 
+ 
++// Gamepad on the job board: the left stick always moves over the map, the
++// D-Pad always moves through the mission lists, and A acts on whichever was
++// used last: the system under the map cursor (which also selects its first
++// mission), or the selected mission (accept it, or abort an accepted one).
++// The right stick reaches the map buttons (Find, Done) and back.
+ bool MissionPanel::ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive)
+ {
+-	// We only care about controller events if the user has selected the detail panels
+-	if(controllerFocus == FOCUS_DETAIL &&
+-	   (axis == SDL_CONTROLLER_AXIS_LEFTX ||
+-	    axis == SDL_CONTROLLER_AXIS_LEFTY))
++	if(axis == SDL_CONTROLLER_AXIS_RIGHTX)
+ 	{
+-		if(axis == SDL_CONTROLLER_AXIS_LEFTX)
++		if(positive && controllerFocus != FOCUS_BUTTONS)
+ 		{
+-			if(positive && availableIt != available.end())
+-			{
+-				if(NextMission(accepted, acceptedIt))
+-					availableIt = available.end();
+-			}
+-			else if(!positive && acceptedIt != accepted.end())
+-			{
+-				if(NextMission(available, availableIt))
+-					acceptedIt = accepted.end();
+-			}
++			controllerFocus = FOCUS_BUTTONS;
++			GamepadCursor::MoveDir(Point(1, 0), GetUI().ZonePositions());
+ 		}
+-		else if(axis == SDL_CONTROLLER_AXIS_LEFTY)
++		else if(!positive && controllerFocus == FOCUS_BUTTONS)
+ 		{
+-			if(acceptedIt != accepted.end())
+-			{
+-				if(positive)
+-					NextMission(accepted, acceptedIt);
+-				else
+-					PrevMission(accepted, acceptedIt);
+-			}
+-			else if(availableIt != available.end())
+-			{
+-				if(positive)
+-					NextMission(available, availableIt);
+-				else
+-					PrevMission(available, availableIt);
+-			}
+-			// else nothing available? change controller focus?
++			controllerFocus = FOCUS_MAP;
++			padOnMap = true;
++			UpdateGamepadMapCursor();
+ 		}
+-
+ 		return true;
+ 	}
+-	else
++	if(axis == SDL_CONTROLLER_AXIS_LEFTX || axis == SDL_CONTROLLER_AXIS_LEFTY)
+ 	{
+-		// let the parent class decide what to do
+-		auto oldFocus = controllerFocus;
+-		bool ret = MapPanel::ControllerTriggerPressed(axis, positive);
+-		if(oldFocus != FOCUS_DETAIL && controllerFocus == FOCUS_DETAIL)
+-		{
+-			// We are newly selected.
+-			if(availableIt != available.end() || acceptedIt != accepted.end() || SelectAnyMission())
+-			{
+-				// We move the cursor in the draw step
+-			}
+-			else
+-			{
+-				// No missions avaialble. Go back to where we just were.
+-				controllerFocus = oldFocus;
+-			}
+-		}
+-		return ret;
++		// On the map, panning is done in Step(); on the buttons, the cursor moves.
++		if(controllerFocus == FOCUS_BUTTONS)
++			return false;
++		controllerFocus = FOCUS_MAP;
++		return true;
+ 	}
+-	return false;
++	return MapPanel::ControllerTriggerPressed(axis, positive);
+ }
+ 
+ 
+ 
+ bool MissionPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ {
+-	if(controllerFocus == FOCUS_DETAIL)
++	// B is "back" (handled by the UI): don't swallow it.
++	if(button == SDL_CONTROLLER_BUTTON_B)
++		return false;
++	// On the map buttons, the D-Pad and A work like on any other panel.
++	if(controllerFocus == FOCUS_BUTTONS)
++		return false;
++
++	static const map<SDL_GameControllerButton, SDL_Keycode> DPAD = {
++		{SDL_CONTROLLER_BUTTON_DPAD_UP, SDLK_UP},
++		{SDL_CONTROLLER_BUTTON_DPAD_DOWN, SDLK_DOWN},
++		{SDL_CONTROLLER_BUTTON_DPAD_LEFT, SDLK_LEFT},
++		{SDL_CONTROLLER_BUTTON_DPAD_RIGHT, SDLK_RIGHT},
++	};
++	auto it = DPAD.find(button);
++	if(it != DPAD.end())
+ 	{
+-		// B is "back" (handled by the UI): don't swallow it.
+-		if(button == SDL_CONTROLLER_BUTTON_B)
+-			return false;
+-		// The D-Pad moves through the lists like the left stick.
+-		if(button == SDL_CONTROLLER_BUTTON_DPAD_UP || button == SDL_CONTROLLER_BUTTON_DPAD_DOWN)
+-			return ControllerTriggerPressed(SDL_CONTROLLER_AXIS_LEFTY, button == SDL_CONTROLLER_BUTTON_DPAD_DOWN);
+-		if(button == SDL_CONTROLLER_BUTTON_DPAD_LEFT || button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT)
+-			return ControllerTriggerPressed(SDL_CONTROLLER_AXIS_LEFTX, button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
+-		if(button == SDL_CONTROLLER_BUTTON_A)
++		// The arrow keys move through the lists, scroll them and pan the map to
++		// the mission's destination.
++		DoKey(it->second);
++		padOnMap = false;
++		ShowPadMissionCursor();
++		return true;
++	}
++
++	if(button == SDL_CONTROLLER_BUTTON_A)
++	{
++		if(padOnMap && controllerSelected < nodes.size())
+ 		{
+-			// Switch to the buttons, defaulting to the Accept button.
+-			controllerFocus = FOCUS_BUTTONS;
+-			auto ui = GameData::Interfaces().Get("mission");
+-			GamepadCursor::SetPosition(ui->GetBox("_Accept Mission").Center());
+-			// we want to come back here after the mission is accepted/canceled
+-			returnGamepadCursorToAvailableMissions = true;
++			// Select the system under the map cursor (and its first mission).
++			Point pos = Zoom() * (nodes[controllerSelected].position + center);
++			Click(pos.X(), pos.Y(), MouseButton::LEFT, 1);
++			padOnMap = false;
++			ShowPadMissionCursor();
+ 		}
++		else if(availableIt != available.end())
++		{
++			if(CanAccept())
++				DoKey('a');
++		}
++		else if(acceptedIt != accepted.end())
++			DoKey('A');
++		else if(SelectAnyMission())
++			SetSelectedScrollAndCenter();
++		controllerFocus = FOCUS_MAP;
+ 		return true;
+ 	}
+ 	return MapPanel::ControllerButtonDown(button);
+@@ -824,6 +825,19 @@ bool MissionPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ 
+ 
+ 
++// Put the gamepad cursor on the button that A presses for the selected mission
++// (Accept or Abort), so that it shows what A will do.
++void MissionPanel::ShowPadMissionCursor()
++{
++	const Interface *ui = GameData::Interfaces().Get("mission");
++	if(availableIt != available.end())
++		GamepadCursor::SetPosition(ui->GetBox("_Accept Mission").Center());
++	else if(acceptedIt != accepted.end())
++		GamepadCursor::SetPosition(ui->GetBox("__Abort").Center());
++}
++
++
++
+ void MissionPanel::Resize()
+ {
+ 	ResizeTextArea();
+diff --git a/source/MissionPanel.h b/source/MissionPanel.h
+index 40aee5b..87444c5 100644
+--- a/source/MissionPanel.h
++++ b/source/MissionPanel.h
+@@ -86,6 +86,7 @@ private:
+ 	// Selects the first available or accepted mission if no mission is already
+ 	// selected. Returns true if the selection was changed.
+ 	bool SelectAnyMission();
++	void ShowPadMissionCursor();
+ 	// Centers on the next involved system for the clicked mission from the mission list
+ 	void CycleInvolvedSystems(const Mission &mission);
+ 
+@@ -114,4 +115,7 @@ private:
+ 	WrappedText wrap;
+ 
+ 	bool returnGamepadCursorToAvailableMissions = false;
++	// Gamepad: A acts on the map (true, after the left stick moved) or on the
++	// selected mission (after the D-Pad).
++	bool padOnMap = false;
+ };

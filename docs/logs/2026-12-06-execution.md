@@ -222,3 +222,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   screenshot), 0028 (diagnostics), 0029 (job board at 1280x720). PortMaster package: port.json, gameinfo.xml,
   licenses (Debian copyright files from the build image; OpenAL Soft 1.23.1 and libavif 1.0.4 from their tags),
   `make port`, zip 96 MB. Docs rewritten for the beta; beta checklist in docs/TESTING.md §7.
+- Owner: job board hard to use with the stick (map vs Accept vs list). Patch 0030: stick = map, D-Pad = lists,
+  A on the last one used. Previewed with the virtual pad; deployed.

@@ -136,6 +136,10 @@ continue from what is in this repository alone. Read, in this order:
   (ideally installing `endlesssky.zip` through `autoinstall` with a fresh `conf/` — ask first: it replaces the
   test copy), a device screenshot for `port/screenshot.png`, memory in flight, and a place to host the zip
   (GitHub release? ask the owner — outward-facing).
+  Owner: on the job board the stick picks map locations but reaching Accept or the mission list was hard →
+  `patches/0030`: left stick = map, D-Pad = mission lists, A acts on the last one used (system → its first
+  mission; mission → accept / abort), cursor shown on Accept/Abort; previewed pad-only (accept, B). Deployed;
+  not yet verified on the device.
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

@@ -41,6 +41,10 @@ menu for your escorts: aim at an order with a stick and press A (B closes it). O
 with the D-Pad or the stick and press A on a key, or use B delete, Y space, X shift and Start accept. Press A on a
 text field to open the keyboard again.
 
+**Job Board:** the left stick moves over the map and the D-Pad through the mission lists; A acts on the
+last one you used: on the map it picks the system (and its first mission), after the D-Pad it accepts the selected
+mission (or offers to abort one of yours). Push the right stick right for Find / Done.
+
 **Map** (Select): the left stick moves over the systems, A picks the destination, B closes the map, and Y (in
 flight) jumps there.
 
