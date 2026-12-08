@@ -22,6 +22,20 @@ BINARY="endlesssky.${DEVICE_ARCH}"
 cd "$GAMEDIR"
 > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
 
+# First start: the game data ships as a .tar.gz split in parts (PortMaster's file-count and file-size limits).
+ARCHIVE_PARTS=(gamedata.tar.gz.[0-9][0-9])
+if [ -f "${ARCHIVE_PARTS[0]}" ]; then
+  pm_message "Extracting game data, this can take a few minutes..." --title "Please wait"
+  if ! (set -o pipefail; cat "${ARCHIVE_PARTS[@]}" | gunzip -c | tar -xf -); then
+    pm_show_error "Could not extract the game data. Check that there is enough free space (about 400 MB), then launch again." --title "Extraction failed"
+    exit 1
+  fi
+  $ESUDO rm -f "${ARCHIVE_PARTS[@]}"
+elif [ ! -f "gamedata/credits.txt" ]; then
+  pm_show_error "No game data found and gamedata.tar.gz.00 is missing. Reinstall the port." --title "Game data missing"
+  exit 1
+fi
+
 mkdir -p "$GAMEDIR/conf"
 export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
 $ESUDO chmod +x "$GAMEDIR/$BINARY"

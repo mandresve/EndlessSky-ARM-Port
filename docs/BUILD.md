@@ -62,8 +62,13 @@ and commit `patches/` here. `make src` rebuilds the clone from scratch with them
 make stage    # → ~/dev/endlesssky-port/out/endlesssky/: binary, gamedata (Android .ktx images, sounds, data,
               #   the handheld_layout plugin from tools/make_layout.py and port/plugin/help.txt, controller extras)
 make port     # adds port.json, gameinfo.xml, README.md, the screenshot and licenses/, checks PortMaster's rules
-              #   (CRLF, script header, JSON, symlinks, files > 90 MB) and writes out/endlesssky.zip
+              #   (CRLF, script header, JSON, symlinks, files > 90 MB, ≤ 100 files) and writes out/endlesssky.zip
 ```
+
+`make port` doesn't re-stage: after `make build` or a change in `port/`, run `make stage port`. In the zip,
+`gamedata/` becomes `endlesssky/gamedata.tar.gz.00`, `.01`, … (a gzipped tar split in 80 MB parts, by
+`tools/port_zip.py`; PortMaster allows 100 files per package and 90 MB per file); `Endless Sky.sh` extracts it on
+the first launch. The staged folder keeps `gamedata/` unpacked for the preview and manual copies.
 
 ## Testing without the device
 

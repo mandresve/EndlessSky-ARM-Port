@@ -8,7 +8,8 @@ who adapted it to handhelds: every screen works with the controller alone, with 
 interface for 4:3 screens and help texts that name the controller's buttons. Thanks to the PortMaster team and
 the testers.
 
-Ready to run: all game data is included. Needs OpenGL ES 3.0 and a controller with two analog sticks.
+Ready to run: all game data is included and is extracted on the first start (a few minutes, about 400 MB of free
+space). Needs OpenGL ES 3.0 and a controller with two analog sticks.
 
 **Beta.** Developed and played on a TrimUI Brick Pro (1024×768, 1 GB of RAM). Other devices, firmwares and screen
 sizes still need testing; see "Compatibility" below.

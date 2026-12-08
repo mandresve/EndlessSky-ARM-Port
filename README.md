@@ -40,7 +40,8 @@ Download `endlesssky.zip` (about 96 MB) from the [beta 1 release](https://github
 
 1. Copy `endlesssky.zip` as is (don't unzip and re-zip it) into PortMaster's `autoinstall` folder.
 2. Open PortMaster; it installs the game.
-3. Launch **Endless Sky** from your device's Ports menu. The first start takes a little longer.
+3. Launch **Endless Sky** from your device's Ports menu. The first start extracts the game data (a few minutes;
+   about 400 MB free space needed).
 
 Alternatively, extract the ZIP into your firmware's `ports` folder, so that it holds `Endless Sky.sh` and the
 `endlesssky/` folder. All game data is included.

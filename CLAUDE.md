@@ -21,6 +21,10 @@ Only the current state goes here; the history (what was done, in order, and why)
   (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1; zip SHA-256 c25c9b98…, binary md5
   b7302ef6…, patches 0001–0032) and the **PortMaster Discord testing thread** is open:
   https://discord.com/channels/1122861252088172575/1579960924767523017 (post text: `docs/testing-discord.md`).
+- **PortMaster bot warnings on beta 1 fixed (not released yet):** more than 100 files → `gamedata/` ships as
+  `gamedata.tar.gz.00/.01` (80 MB parts) that `Endless Sky.sh` extracts on the first launch; `<releasedate>` (today,
+  the port's date) in `gameinfo.xml`. Verified on the Brick by the owner (extracted and started). Goes out with
+  `beta2`.
 - **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*), fix, re-check on the Brick, release `beta2` and announce it in the same thread.
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
@@ -153,6 +157,7 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **The Brick has no GLVND:** link `libGLESv2.so.2`/`libEGL.so.1` directly, not `libOpenGL`.
 - **`control.txt` reports `ANALOG_STICKS=0`** on the Brick Pro (it has two). Don't decide controls from it.
 - **SDL's Guide/Menu button doesn't exist on the Brick** (raw button 15, unmapped). Bind nothing to it.
+- **BusyBox 1.27's `tar` (the Brick) has no `--no-same-owner`** (PortMaster's bot suggests it): use `tar -xf -`.
 - **`make port` doesn't re-stage:** after `make build`, run `make stage port`, or the zip keeps the old binary.
 - The device's BusyBox has no `timeout` or `nohup`: background a process and `kill` it after `sleep`.
 - **SSH with `expect` was rejected on 2026-12-08** with the right password. Workaround: the owner runs the

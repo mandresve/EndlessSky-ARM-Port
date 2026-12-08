@@ -17,7 +17,7 @@ and how tester reports are handled.
 | Display stack | fbdev/KMS (most), sway/Wayland (ROCKNIX) | `SDL_WINDOW_FULLSCREEN_DESKTOP`, follow window-size events, `pm_platform_helper` | the diagnostics: window and drawable size, after any resize |
 | Screen shape | 640×480 and 1024×768 (4:3), 720×720 (1:1), 1280×720 / 1920×1080 (16:9), 480×320 / 960×640 (3:2) | the game draws at the real resolution; UI zoom chosen from the screen size (Phase 5) | screenshots of the main panels at each size (Phase 5), then on devices |
 | Controller | built-in pads reported as Xbox 360 or vendor pads; Nintendo (A right) or Xbox (A bottom) labels; 0, 1 or 2 sticks; analog or digital L2/R2; no Guide button on some | SDL GameController API with PortMaster's mapping; **minimum: the Brick Pro's pad — D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analog sticks** (devices with fewer controls are not supported); L3/R3, F1/F2 and Guide only as extras; every game action can be rebound in Preferences → Controls; extra buttons a firmware's mapping leaves out come from `port/controller extras.txt` (by GUID and raw button count) | the diagnostics: pad name, GUID, raw button count and mapping |
-| Packaging | autoinstall zip, manual extraction, exFAT/FAT32/ext4 SD cards | no symlinks; script and folder at the zip root; data under `gamedata/` | `make port` checks (Phase 7) |
+| Packaging | autoinstall zip, manual extraction, exFAT/FAT32/ext4 SD cards | no symlinks; script and folder at the zip root; data as a split `.tar.gz` extracted on the first launch | `make port` checks (Phase 7) |
 
 Rules that follow from this:
 
@@ -71,6 +71,7 @@ button did what.
 | Exit hotkey doesn't work | gptokeyb2 hotkey on that CFW | which buttons they pressed; PortMaster's hotkey for the device |
 | No sound | OpenAL backend vs the CFW's audio (ALSA, PulseAudio, PipeWire) | `errors.txt` |
 | Slow | GPU/CPU or the firmware's CPU frequency cap | FPS (performance info), `scaling_max_freq` if they can read it |
+| "Extraction failed" on the first launch | not enough free space, or a part missing / damaged | free space (about 400 MB); reinstall from the original zip |
 | Didn't install from `autoinstall` | the zip was re-compressed or has an extra folder | ask them to use the zip as downloaded |
 
 ## 4. Checking screen shapes without the device

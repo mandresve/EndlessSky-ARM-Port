@@ -246,3 +246,12 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   plan, text-entry options), the launch script copy and an outdated repo tree replaced by the current state;
   README, BUILD.md and TESTING.md tightened (wrong log-line names fixed: `sdl:`, `Added controller`). This log and
   port/README.md (shipped in the zip) kept as they are.
+- PortMaster's bot on beta 1: WARN `structure.too-many-files` (3897 files, limit 100: pack bulk data in a .tar.gz
+  extracted on first launch), WARN `gameinfo.field` (no `<releasedate>`), INFO no cover.png (the screenshot is
+  used). A single gamedata.tar.gz is 94 MB (> 90 MB per file), so `tools/port_zip.py` writes a reproducible
+  gzipped tar split in 80 MB parts (2 parts, 87 MB), and `Endless Sky.sh` joins and extracts them on the first
+  launch, then deletes them. The bot's sample uses `tar --no-same-owner`, which BusyBox 1.27 (the Brick) rejects;
+  plain `tar -xf -` works on the exFAT SD (tested in a scratch folder, removed). `<releasedate>` = 2026-12-08 (owner:
+  the port's date in PortMaster). `make port` now fails above 100 files; the zip has 21. Deployed to the Brick as an
+  update (gamedata/ removed, parts + new script copied, owner's conf/ kept): the owner launched it, it extracted and
+  started. Not checked over SSH afterwards (the SSH socket had closed).

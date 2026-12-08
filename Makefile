@@ -131,6 +131,7 @@ port:
 	  && unzip -Z1 "$(OUT)/endlesssky.zip" | grep -qx 'endlesssky/endlesssky.aarch64' \
 	  && unzip -Z1 "$(OUT)/endlesssky.zip" | grep -qx 'endlesssky/README.md' \
 	  || { echo "ERROR: the zip must hold Endless Sky.sh and endlesssky/ (with README.md) at its root"; exit 1; }
+	@test "$$(unzip -Z1 "$(OUT)/endlesssky.zip" | grep -vc '/$$')" -le 100 || { echo "ERROR: more than 100 files in the zip"; exit 1; }
 	@ls -la "$(OUT)/endlesssky.zip"
 
 shell:
