@@ -33,12 +33,13 @@ One row per device + firmware + screen. Add it when a report arrives; the log go
 | Device | Firmware | Screen | Build | 1 Starts | 2 Read | 3 Controls | 4 Plays | 5 Stays up | 6 Sound, saves | Extras | Source / notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ ¹ | ✅ | ✅ | ✅ ² | ✅ | ◐ ³ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
-| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | ? | ◐ ⁴ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works" |
+| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ◐ ⁴ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works" |
 
 1. Known: the conversation panel sits left of centre at 120 % and its name labels overlap the fields.
 2. ~71 MB RAM free in flight; Phase 3 aims for 100 MB at the worst moment.
 3. Not yet: hailing, boarding, conversations with choices, *Fleet orders*, R1 weapon swap.
-4. Starts. Still to ask: beta, firmware version, screen, and questions 2–6 (follow-up message in
+4. Starts, so the first-launch extraction of beta 2 worked. Still to ask: firmware version, screen, whether the
+   picture fills the screen, and questions 2–6 (follow-up message in
    `docs/testing-discord.md`).
 
 ## 3. Coverage

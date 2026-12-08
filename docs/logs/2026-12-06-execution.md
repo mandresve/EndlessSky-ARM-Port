@@ -277,3 +277,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: the checks are too heavy for testers. §1 of docs/TEST-MATRIX.md is now six questions (starts, readable,
   controls, how it plays, stays up, sound and saves) plus optional extras; the reports table, the Discord
   follow-up and the references in CLAUDE.md, PLAN.md, docs/TESTING.md and the RP5 log follow them.
+- Owner: the RP5 / ROCKNIX report was on beta 2 (first-launch extraction works there). Matrix, README, tester log
+  and CLAUDE.md updated.

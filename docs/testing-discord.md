@@ -97,7 +97,7 @@ the answers into `docs/TEST-MATRIX.md` §2.
 
 ---
 
-Thanks for testing on the <device>! 🙌 Which beta, firmware version and screen resolution? And if you can:
+Thanks for testing on the <device>! 🙌 Which beta, firmware version and screen resolution? (Skip what you already said.) And if you can:
 1. Can you read the text, and does everything fit (planet, shops, map)?
 2. Do the controls respond (A / B, flying, L2 / R2, L1 menu)?
 3. How does it play: **smooth**, **playable** or **too slow**?
