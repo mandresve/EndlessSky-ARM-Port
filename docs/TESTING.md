@@ -54,7 +54,7 @@ button did what.
 1. **Record it as received**: save the tester's log to `docs/logs/testers/<date>-<device>-<cfw>.txt` (no personal
    data: no names other than the public handle they chose, no IPs) and add or update its row in README.md →
    *Tested platforms* (result ✅ works / ⚠️ works with problems / ❌ fails, with the problem in a few words), and add or update its row in
-   [`TEST-MATRIX.md`](TEST-MATRIX.md) §2 (checks A–H; a platform only gets a row once someone reports on it).
+   [`TEST-MATRIX.md`](TEST-MATRIX.md) §2 (its six questions; a platform only gets a row once someone reports on it).
    A bare "works" covers only A (it starts): ask for the rest with the follow-up in `docs/testing-discord.md`.
 2. **Classify it** with the table below; reproduce what can be reproduced on the Mac (screen sizes) or the Brick.
 3. **Fix it generally** (a capability check, a layout rule), as a small commit on `portmaster` or in `port/`.
@@ -72,7 +72,7 @@ button did what.
 | Controller not detected | no mapping for that pad in PortMaster's database | the GUID in the log; `SDL_GAMECONTROLLERCONFIG` from the CFW |
 | Exit hotkey doesn't work | gptokeyb2 hotkey on that CFW | which buttons they pressed; PortMaster's hotkey for the device |
 | No sound | OpenAL backend vs the CFW's audio (ALSA, PulseAudio, PipeWire) | `errors.txt` |
-| Slow motion, stutter or lagging controls | GPU/CPU or the firmware's CPU frequency cap | in which scene (flight, battle, map); their rating (smooth / playable / too slow, TEST-MATRIX.md group D); `scaling_max_freq` if they can read it |
+| Slow motion, stutter or lagging controls | GPU/CPU or the firmware's CPU frequency cap | in which scene (flight, battle, map); their rating (smooth / playable / too slow, TEST-MATRIX.md question 4); `scaling_max_freq` if they can read it |
 | "Extraction failed" on the first launch | not enough free space, or a part missing / damaged | free space (about 400 MB); reinstall from the original zip |
 | Didn't install from `autoinstall` | the zip was re-compressed or has an extra folder | ask them to use the zip as downloaded |
 

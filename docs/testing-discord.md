@@ -97,12 +97,11 @@ the answers into `docs/TEST-MATRIX.md` §2.
 
 ---
 
-Thanks for testing on the <device>! 🙌 Could you tell me a bit more?
-• Which beta, firmware version and screen resolution?
-• Is the text readable, and does everything fit on the screen (planet, shops, map, job board)?
-• Do the controls respond: A / B in menus, flying with the D-Pad and the stick, L2 / R2 to fire, L1 radial menu?
-• How does it play: **smooth**, **playable** (a bit slow sometimes) or **too slow**? In normal flight, in a battle, on the map?
-• Did it ever close by itself? Sound OK? Is your pilot still there after quitting and relaunching?
+Thanks for testing on the <device>! 🙌 Which beta, firmware version and screen resolution? And if you can:
+1. Can you read the text, and does everything fit (planet, shops, map)?
+2. Do the controls respond (A / B, flying, L2 / R2, L1 menu)?
+3. How does it play: **smooth**, **playable** or **too slow**?
+4. Did it ever close by itself? Sound OK? Pilot still there after relaunching?
 `ports/endlesssky/log.txt` would help a lot too 🌠
 
 ---

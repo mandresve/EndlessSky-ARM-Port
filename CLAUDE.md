@@ -25,12 +25,12 @@ Only the current state goes here; the history (what was done, in order, and why)
   (first post and the update posts: `docs/testing-discord.md`).
 - **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
-  the Brick, release the next beta and announce it in the same thread. Testing is platform-agnostic (checks A–H in
+  the Brick, release the next beta and announce it in the same thread. Testing is platform-agnostic (six questions in
   the matrix; a platform gets a row only once reported) and rates playability, not FPS.
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
   name, on-screen keyboard), planet screens and shops at 120 % zoom, job board, flight with D-Pad and sticks, map,
   L1 radial menu, Start/Select, B = back, pad-only Controls page, F1/F2, audio, quitting and saves.
-- **Brick Pro, NXRedux, 1024×768:** checks A–G pass (owner, 2026-12-08, beta 1 and beta 2). Not yet (group H):
+- **Brick Pro, NXRedux, 1024×768:** all six questions pass (owner, 2026-12-08, beta 1 and beta 2). Extras not yet tried:
   *Fleet orders* (needs escorts), boarding, hailing, conversations with choices, weapon swap.
 - **Other devices:** Retroid Pocket 5 on ROCKNIX: a tester says "works" (it starts); everything else not reported
   (follow-up message in `docs/testing-discord.md`).

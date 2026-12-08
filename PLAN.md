@@ -282,7 +282,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 FPS is hard to measure on a handheld and doesn't say whether the game plays well (owner, 2026-12-08), so the port is
 judged by how it plays: **smooth** · **playable** (some slowdown, nothing that gets in the way) · **too slow** (slow
 motion, stutter or lagging controls). ES ties game speed to the frame rate, so a device that can't keep up shows as
-slow motion. The checks are group D of `docs/TEST-MATRIX.md`.
+slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
 
 - [ ] Rate the Brick Pro in four scenes: an empty system, a battle with more than 10 ships, nebulae, many projectiles.
 - [ ] Levers if a scene is too slow, least to most invasive: drop the menu's animated background, lower the star/dust density, lower effect quality (existing preferences), limit the view zoom, set `--tq-threads` (TaskQueue threads) to the core count.

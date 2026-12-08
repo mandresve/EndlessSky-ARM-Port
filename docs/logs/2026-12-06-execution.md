@@ -274,3 +274,6 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   "Wanted" device table replaced by a pointer to the coverage; RP5 row added to *Tested platforms*. PLAN.md
   Phase 6 is now "Playability" (no FPS targets), decision 8. docs/TESTING.md: report template and "slow" symptom
   ask for the rating. docs/testing-discord.md: a follow-up message for short reports. Tester log saved.
+- Owner: the checks are too heavy for testers. §1 of docs/TEST-MATRIX.md is now six questions (starts, readable,
+  controls, how it plays, stays up, sound and saves) plus optional extras; the reports table, the Discord
+  follow-up and the references in CLAUDE.md, PLAN.md, docs/TESTING.md and the RP5 log follow them.
