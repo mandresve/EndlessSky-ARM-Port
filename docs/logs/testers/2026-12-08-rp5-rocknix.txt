@@ -12,3 +12,7 @@ docs/testing-discord.md.
 Follow-up (relayed by the owner, 2026-12-08): "so yeah you can mark off rocknix adreno and higher resolution".
 Ticked in docs/TEST-MATRIX.md: ROCKNIX -> Adreno (Optional), Higher resolutions. Questions 2-6 still not answered
 one by one; screen resolution still not stated.
+
+Second follow-up (relayed by the owner, 2026-12-08): "it worked well i can read it saved like i said works rocknix rp5".
+Matrix row: questions 1-5 yes (from "worked well" and "i can read it"), 6 partly (saves yes, sound not mentioned).
+No more questions asked: the tester has answered enough.

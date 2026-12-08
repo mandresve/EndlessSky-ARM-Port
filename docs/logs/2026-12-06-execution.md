@@ -299,3 +299,5 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   the README.
 - RP5 tester (beta 2): "you can mark off rocknix adreno and higher resolution" → both ticked in the matrix's PR
   list; README row and tester log updated.
+- RP5 tester: "it worked well i can read it saved" → row 1-5 ✅, 6 partly (sound not mentioned); no more
+  questions for them.
