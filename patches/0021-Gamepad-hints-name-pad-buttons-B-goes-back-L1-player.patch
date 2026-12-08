@@ -1,0 +1,324 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 11:58:29 -0500
+Subject: [PATCH 21/24] Gamepad: hints name pad buttons, B goes back, L1 player
+ info when landed, logbook
+
+- Command: "press <command>" hints (help, messages) name the pad's
+  button when a controller is connected ("D-Pad up", "L2", "RS left",
+  "L1 menu: ..." for radial commands); the controls page uses the same
+  names (axes showed as button names, L2 as "x +").
+- UI: B is "back" (Android's back key, which the panels already handle)
+  everywhere but the flight view, where it still boards. The shop keeps
+  B's long click on ship icons only.
+- PlanetPanel: L1 opens the player info (in flight it's in the L1 menu).
+- LogbookPanel: categories and entries are cursor zones; the D-Pad and
+  the left stick move between them instead of panning the map.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/Command.cpp      | 93 ++++++++++++++++++++++++++++++++++++-----
+ source/Command.h        |  5 +++
+ source/LogbookPanel.cpp | 25 +++++++++++
+ source/LogbookPanel.h   |  1 +
+ source/MainPanel.h      |  1 +
+ source/Panel.h          |  2 +
+ source/PlanetPanel.cpp  | 11 +++++
+ source/PlanetPanel.h    |  1 +
+ source/ShopPanel.cpp    |  6 ++-
+ source/UI.cpp           | 10 +++++
+ 10 files changed, 142 insertions(+), 13 deletions(-)
+
+diff --git a/source/Command.cpp b/source/Command.cpp
+index 9688c9e..aa756bd 100644
+--- a/source/Command.cpp
++++ b/source/Command.cpp
+@@ -142,15 +142,92 @@ bool Command::simulated_command_skip = false;
+ // with key names (in quotes).
+ string Command::ReplaceNamesWithKeys(const string &text)
+ {
++	// With a game controller (handhelds have no keyboard), name the pad's
++	// button instead of the key. Commands without a button are in the L1
++	// radial menu, or not available on the pad.
++	const bool pad = UsesGamePad();
+ 	map<string, string> subs;
+ 	for(const auto &it : description)
+-		subs['<' + it.second + '>'] = '"' + keyName[it.first] + '"';
++	{
++		if(!pad)
++		{
++			subs['<' + it.second + '>'] = '"' + keyName[it.first] + '"';
++			continue;
++		}
++		string name = it.first.ButtonName();
++		if(name == "(Not Set)")
++		{
++			static const Command RADIAL = FIGHT | GATHER | HOLD_POSITION | HOLD_FIRE | HARVEST | DEPLOY | HAIL
++				| CLOAK | FASTFORWARD | INFO;
++			name = (RADIAL.Has(it.first) ? "L1 menu: " + it.second : "(no button)");
++		}
++		subs['<' + it.second + '>'] = '"' + name + '"';
++	}
+ 
+ 	return Format::Replace(text, subs);
+ }
+ 
+ 
+ 
++// True if hints and help should name game controller buttons.
++bool Command::UsesGamePad()
++{
++#ifdef __ANDROID__
++	return false;
++#else
++	return SDL_NumJoysticks() > 0;
++#endif
++}
++
++
++
++// Player-facing names of the controller's buttons and axes, as printed on
++// handhelds (SDL's names are "leftshoulder", "dpup", "back"...).
++string Command::PadButtonName(int button)
++{
++	switch(button)
++	{
++		case SDL_CONTROLLER_BUTTON_A: return "A";
++		case SDL_CONTROLLER_BUTTON_B: return "B";
++		case SDL_CONTROLLER_BUTTON_X: return "X";
++		case SDL_CONTROLLER_BUTTON_Y: return "Y";
++		case SDL_CONTROLLER_BUTTON_BACK: return "Select";
++		case SDL_CONTROLLER_BUTTON_GUIDE: return "Menu";
++		case SDL_CONTROLLER_BUTTON_START: return "Start";
++		case SDL_CONTROLLER_BUTTON_LEFTSTICK: return "L3";
++		case SDL_CONTROLLER_BUTTON_RIGHTSTICK: return "R3";
++		case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: return "L1";
++		case SDL_CONTROLLER_BUTTON_RIGHTSHOULDER: return "R1";
++		case SDL_CONTROLLER_BUTTON_DPAD_UP: return "D-Pad up";
++		case SDL_CONTROLLER_BUTTON_DPAD_DOWN: return "D-Pad down";
++		case SDL_CONTROLLER_BUTTON_DPAD_LEFT: return "D-Pad left";
++		case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: return "D-Pad right";
++		default: break;
++	}
++	const char *name = GamePad::ButtonDescription(button);
++	return name ? name : "(unknown)";
++}
++
++
++
++string Command::PadAxisName(int axis, bool positive)
++{
++	switch(axis)
++	{
++		case SDL_CONTROLLER_AXIS_LEFTX: return positive ? "LS right" : "LS left";
++		case SDL_CONTROLLER_AXIS_LEFTY: return positive ? "LS down" : "LS up";
++		case SDL_CONTROLLER_AXIS_RIGHTX: return positive ? "RS right" : "RS left";
++		case SDL_CONTROLLER_AXIS_RIGHTY: return positive ? "RS down" : "RS up";
++		case SDL_CONTROLLER_AXIS_TRIGGERLEFT: return "L2";
++		case SDL_CONTROLLER_AXIS_TRIGGERRIGHT: return "R2";
++		default: break;
++	}
++	const char *name = SDL_GameControllerGetStringForAxis(static_cast<SDL_GameControllerAxis>(axis));
++	return string(name ? name : "(unknown)") + (positive ? " +" : " -");
++}
++
++
++
+ // Create a command representing whatever is mapped to the given key code.
+ Command::Command(SDL_Keycode keycode)
+ {
+@@ -537,21 +614,15 @@ const std::string Command::ButtonName() const
+ 	for(auto& kv: commandForControllerButton)
+ 	{
+ 		if(kv.second == *this)
+-		{
+-			const char* description = GamePad::ButtonDescription(kv.first);
+-			return description ? description : "(unknown)";
+-
+-		}
++			return PadButtonName(kv.first);
+ 	}
+ 
++	// Axes and triggers have their own names (this used the button names
++	// before, so L2 showed as "x +").
+ 	for(auto& kv: commandForControllerTrigger)
+ 	{
+ 		if(kv.second == *this)
+-		{
+-			const char* description = GamePad::ButtonDescription(kv.first.first);
+-			if(description)
+-				return std::string(description ? description : "(unknown)") + (kv.first.second ? " +" : " -");
+-		}
++			return PadAxisName(kv.first.first, kv.first.second);
+ 	}
+ 	return "(Not Set)";
+ }
+diff --git a/source/Command.h b/source/Command.h
+index a618ac5..778f5ee 100644
+--- a/source/Command.h
++++ b/source/Command.h
+@@ -110,6 +110,11 @@ public:
+ 	// In the given text, replace any instances of command names (in angle
+ 	// brackets) with key names (in quotes).
+ 	static std::string ReplaceNamesWithKeys(const std::string &text);
++	// True if hints should name game controller buttons (one is connected).
++	static bool UsesGamePad();
++	// Player-facing names of controller buttons and axes ("L1", "D-Pad up").
++	static std::string PadButtonName(int button);
++	static std::string PadAxisName(int axis, bool positive);
+ 
+ public:
+ 	Command() = default;
+diff --git a/source/LogbookPanel.cpp b/source/LogbookPanel.cpp
+index c7cf411..9975fdb 100644
+--- a/source/LogbookPanel.cpp
++++ b/source/LogbookPanel.cpp
+@@ -94,6 +94,20 @@ void LogbookPanel::Draw()
+ 	DrawSelectedEntry();
+ 	DrawLogbook();
+ 	FinishDrawing("is ports");
++
++	// The category list and the entries are only hit-tested in Click(): make
++	// them gamepad cursor zones (those on the screen).
++	const Rectangle screen(Point(), Point(Screen::Width(), Screen::Height()));
++	auto addRowZone = [this, &screen](const Rectangle &row)
++	{
++		const Point center = row.Center();
++		if(screen.Contains(center))
++			AddZone(row, [this, center]() { Click(center.X(), center.Y(), MouseButton::LEFT, 1); });
++	};
++	for(const auto &zone : selectionZones)
++		addRowZone(zone);
++	for(const auto &zone : logZones)
++		addRowZone(zone);
+ }
+ 
+ 
+@@ -232,6 +246,17 @@ bool LogbookPanel::Drag(double dx, double dy)
+ 
+ 
+ 
++// The left stick and the D-Pad move the cursor between the entries instead
++// of panning the map behind them.
++bool LogbookPanel::ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive)
++{
++	if(axis == SDL_CONTROLLER_AXIS_LEFTX || axis == SDL_CONTROLLER_AXIS_LEFTY)
++		return false;
++	return MapPanel::ControllerTriggerPressed(axis, positive);
++}
++
++
++
+ bool LogbookPanel::Scroll(double dx, double dy)
+ {
+ 	if(hoverPoint.X() - Screen::Left() > WIDTH)
+diff --git a/source/LogbookPanel.h b/source/LogbookPanel.h
+index d604c0d..28bde6b 100644
+--- a/source/LogbookPanel.h
++++ b/source/LogbookPanel.h
+@@ -44,6 +44,7 @@ protected:
+ 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
+ 	virtual bool Drag(double dx, double dy) override;
+ 	virtual bool Scroll(double dx, double dy) override;
++	virtual bool ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive) override;
+ 	virtual bool Hover(int x, int y) override;
+ 
+ 
+diff --git a/source/MainPanel.h b/source/MainPanel.h
+index 5ff2f3b..1f5acbd 100644
+--- a/source/MainPanel.h
++++ b/source/MainPanel.h
+@@ -35,6 +35,7 @@ class ShipEvent;
+ // needed to move the ships around and to figure out where they should be drawn.
+ class MainPanel : public Panel {
+ public:
++	bool IsFlightPanel() const override { return true; }
+ 	explicit MainPanel(PlayerInfo &player);
+ 
+ 	virtual void Step() override;
+diff --git a/source/Panel.h b/source/Panel.h
+index 0b92b62..467f297 100644
+--- a/source/Panel.h
++++ b/source/Panel.h
+@@ -76,6 +76,8 @@ public:
+ 	// The gamepad cursor stays on this panel's zones (an on-screen keyboard
+ 	// that lets events through but must keep the cursor).
+ 	virtual bool TrapGamepadCursor() const { return false; }
++	// The flight view: there B boards instead of going back.
++	virtual bool IsFlightPanel() const { return false; }
+ 	// Check if this panel can be "interrupted" to return to the main menu.
+ 	bool IsInterruptible() const noexcept;
+ 
+diff --git a/source/PlanetPanel.cpp b/source/PlanetPanel.cpp
+index f76fd87..3041e2e 100644
+--- a/source/PlanetPanel.cpp
++++ b/source/PlanetPanel.cpp
+@@ -253,6 +253,17 @@ void PlanetPanel::UpdateTextDisplay()
+ 
+ 
+ 
++// L1 opens the player info while landed (in flight it is in the L1 radial
++// menu): handhelds have no key for it.
++bool PlanetPanel::ControllerButtonDown(SDL_GameControllerButton button)
++{
++	if(button == SDL_CONTROLLER_BUTTON_LEFTSHOULDER && !player.IsDead() && !selectedPanel)
++		return DoKey('i');
++	return false;
++}
++
++
++
+ // Only override the ones you need; the default action is to return false.
+ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress)
+ {
+diff --git a/source/PlanetPanel.h b/source/PlanetPanel.h
+index 073479c..1bb86f7 100644
+--- a/source/PlanetPanel.h
++++ b/source/PlanetPanel.h
+@@ -53,6 +53,7 @@ public:
+ protected:
+ 	// Only override the ones you need; the default action is to return false.
+ 	virtual bool KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress) override;
++	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
+ 
+ 	virtual void Resize() override;
+ 
+diff --git a/source/ShopPanel.cpp b/source/ShopPanel.cpp
+index ac13a6f..8253ea8 100644
+--- a/source/ShopPanel.cpp
++++ b/source/ShopPanel.cpp
+@@ -677,9 +677,11 @@ bool ShopPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ 			Release(p.X(), p.Y(), MouseButton::LEFT);
+ 			return ret;
+ 		}
+-		else if(button == SDL_CONTROLLER_BUTTON_B)
++		else if(button == SDL_CONTROLLER_BUTTON_B && std::any_of(shipZones.begin(), shipZones.end(),
++			[](const auto &zone) { return zone.Center().X() == GamepadCursor::Position().X()
++				&& zone.Center().Y() == GamepadCursor::Position().Y(); }))
+ 		{
+-			// Act like a long click
++			// Act like a long click (on a ship; elsewhere B leaves the shop)
+ 			const Point& p = GamepadCursor::Position();
+ 			bool ret = Click(p.X(), p.Y(), MouseButton::LEFT, 1);
+ 			lastShipClickTime = SDL_GetTicks() - LONG_CLICK_DURATION - 1;
+diff --git a/source/UI.cpp b/source/UI.cpp
+index dfbe38e..7906482 100644
+--- a/source/UI.cpp
++++ b/source/UI.cpp
+@@ -222,6 +222,16 @@ bool UI::Handle(const SDL_Event &event)
+ 				handled = (*it)->ControllerTriggerPressed(horizontal ? SDL_CONTROLLER_AXIS_LEFTX : SDL_CONTROLLER_AXIS_LEFTY,
+ 					button == SDL_CONTROLLER_BUTTON_DPAD_DOWN || button == SDL_CONTROLLER_BUTTON_DPAD_RIGHT);
+ 			}
++			// B is "back" in every panel but the flight view (where it boards):
++			// the panels handle Android's back key, which handhelds lack.
++			if(!handled && button == SDL_CONTROLLER_BUTTON_B && !(*it)->IsFlightPanel())
++			{
++				handled = (*it)->DoKey(SDLK_AC_BACK);
++				if(!handled && (*it)->TrapAllEvents())
++					break;
++				if(!handled)
++					continue;
++			}
+ 			// A on a zone under the gamepad cursor activates the zone (below),
+ 			// even if this panel's KeyDown would accept every key.
+ 			bool onZone = false;

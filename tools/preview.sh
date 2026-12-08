@@ -10,6 +10,7 @@
 # STEPs:
 #   pad:BUTTON[:SECONDS]       press a button: a b x y lb rb back start ls rs up down left right (D-Pad)
 #   stick:AXIS:VALUE[:SECONDS] push a stick or trigger: lx ly rx ry (-1..1, ly/ry -1 = up), lt rt (0..1)
+#   down:BUTTON / up:BUTTON    hold a button down / let it go (e.g. L1 + stick for the radial menu)
 #   wait:SECONDS
 #   shot:NAME                  saves $WORK/preview/shots/NAME.png
 #
@@ -30,7 +31,7 @@ while getopts s:z:c: opt; do
 	esac
 done
 shift $((OPTIND - 1))
-[ $# -ge 1 ] || { sed -n '2,17p' "$0"; exit 2; }
+[ $# -ge 1 ] || { sed -n '2,18p' "$0"; exit 2; }
 NAME=$1; shift
 
 mkdir -p "$WORK/preview/shots"
@@ -76,6 +77,7 @@ docker run --rm --privileged -v /dev/input:/dev/input --device /dev/uinput -v "$
 			stick:*) rest=${step#stick:}; a=${rest%%:*}; rest=${rest#*:}; v=${rest%%:*}; t=0.3
 				[ "$rest" != "$v" ] && t=${rest#*:}
 				echo "axis $a $v $t" >&3; sleep 0.6 ;;
+			down:*|up:*) echo "${step%%:*} ${step#*:}" >&3; sleep 0.6 ;;
 			wait:*) sleep "${step#wait:}" ;;
 			shot:*) sleep 0.4; import -window root "$WORK/preview/shots/${step#shot:}.png"; echo "shot ${step#shot:}" ;;
 			*) echo "unknown step $step (mouse and keyboard steps are not allowed)"; exit 2 ;;

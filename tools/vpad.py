@@ -7,7 +7,9 @@ Creates the controller, then reads commands from FIFO, one per line:
 
   press BUTTON [SECONDS]      press and release (default 0.1 s held)
   hold BUTTON SECONDS         same, explicit
-  axis AXIS VALUE [SECONDS]   move an axis (-1..1; triggers 0..1), then centre it after SECONDS (default 0.3)
+  down BUTTON / up BUTTON     press / release only (to combine with a stick)
+  axis AXIS VALUE [SECONDS]   move an axis (-1..1; triggers 0..1), then centre it after SECONDS (default 0.3;
+                              0 leaves it there)
   quit
 
 BUTTON: a b x y lb rb back start guide ls rs up down left right
@@ -59,6 +61,8 @@ def main() -> None:
         code, info = AXES[name]
         raw = int(value * (info.max if value >= 0 else -info.min))
         pad.write(e.EV_ABS, code, raw); pad.syn()
+        if secs <= 0:
+            return  # leave it there (centre it later with VALUE 0)
         time.sleep(secs)
         pad.write(e.EV_ABS, code, 0); pad.syn()
 
@@ -71,7 +75,15 @@ def main() -> None:
                 if words[0] == "quit":
                     pad.close()
                     return
-                if words[0] in ("press", "hold"):
+                if words[0] in ("down", "up"):
+                    value = 1 if words[0] == "down" else 0
+                    if words[1] in HAT:
+                        code, v = HAT[words[1]]
+                        pad.write(e.EV_ABS, code, v * value)
+                    else:
+                        pad.write(e.EV_KEY, BUTTONS[words[1]], value)
+                    pad.syn()
+                elif words[0] in ("press", "hold"):
                     press(words[1], float(words[2]) if len(words) > 2 else 0.1)
                 elif words[0] == "axis":
                     axis(words[1], float(words[2]), float(words[3]) if len(words) > 3 else 0.3)

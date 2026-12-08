@@ -201,3 +201,9 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   Game Controllers button; pad help text), A keeps / Start unbinds while editing, Select cancels dialogs (also
   found: a text dialog couldn't be cancelled with the pad), deletion is an OK/Cancel dialog. Previewed with the
   virtual pad. Deployed md5 b4aca1e7… + interfaces.txt.
+- Owner: audit every screen with the pad; hints must name pad buttons (there's no keyboard). Pad-only audit
+  with the virtual pad; fixes in patches 0021-0024 (see CLAUDE.md status) and `port/plugin/help.txt`.
+  Findings worth remembering: hints are built by `Command::ReplaceNamesWithKeys` from `<command>` names, so one
+  code change covers most of them; help/tip nodes in a plugin replace the game's; endless-mobile's panels
+  already handle Android's back key (`SDLK_AC_BACK`), so B maps onto it; the info panel's fleet table needs
+  750 px and was silently skipped at 4:3 120 %; the build has no RTTI (no dynamic_cast).

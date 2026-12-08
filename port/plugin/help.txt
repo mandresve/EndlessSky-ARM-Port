@@ -1,0 +1,133 @@
+# Help messages for handheld game controllers (no keyboard, no mouse).
+# Part of the "Handheld layout" plugin, copied by `make stage`. A plugin's "help" and "tip" nodes replace the
+# game's ones with the same name. Only the texts that mention keys, clicks or the mouse are here; the rest are
+# the game's. <Command> names are replaced by the pad's button (or "L1 menu: ...") by the game.
+# Pad defaults: D-Pad / left stick move the cursor, A selects, B goes back, Start = game menu, Select = map,
+# L1 = radial menu (in flight) or player info (landed), right stick scrolls text, Y = keyboard space / rename.
+
+help "dead"
+	`Uh-oh! You just died. The universe can be a dangerous place for new captains!`
+	`Fortunately, your game is automatically saved every time you leave a planet. To load your most recent saved game, press <Show main menu> to return to the main menu, then select "Manage Pilots" and "Enter Ship."`
+
+help "lost 1"
+	`There's nothing out here. The only way to get to another star system is by jumping through hyperspace. Unless you are out of fuel, you can jump by pressing <Initiate hyperspace jump>. To select which system you want to jump to, bring up the map by pressing <View star map>.`
+	`At any time, you can return to the main menu by pressing <Show main menu>. All the controller buttons can be viewed, and changed, in Preferences > Controls.`
+
+help "lost 2"
+	`You seem to be lost. The universe is a big and complicated place, and no one is going to hold your hand out here. You might want to review the controls (press <Show main menu> to bring up the main menu, then select "Preferences") to figure out what is going on. There is also a player's manual with much more information at endless-sky.github.io (under "Manual").`
+
+help "map"
+	`This map shows all the star systems you know about and the hyperspace links between them. Move over the systems with the left stick and press A on the one you want to travel to. To initiate a jump to that system, close the map (B) and press <Initiate hyperspace jump>.`
+	`Push the right stick to the right to reach the buttons in the lower right corner (with "Find" you can search for a system or planet), and to the left to come back to the map.`
+
+help "map advanced"
+	`As you explore more of the galaxy, the star map will quickly become a very powerful tool. Selecting a distant system will automatically plot the quickest route to it.`
+	`There are many other useful modes the map can be set to. Select one of the buttons in the lower right corner (right stick to the right, then the D-Pad and A) to learn more.`
+
+help "map advanced ports"
+	`The ports panel shows you where systems with spaceports are, as well as a plethora of other information. Selecting the name of the system, the government of the system, the lines under the name of each planet, or any trade commodity will color the map differently, the key to which can be seen on the right side of the screen.`
+	`Selecting the name of a planet will show that planet's description if you have visited it already. Push the right stick to the left to reach the panel on the left side, and to the right for the map and its buttons.`
+
+help "map advanced shops"
+	`The shipyard and outfitter map panels respectively display the ships and outfits sold on any planets that you have seen. Ships and outfits are displayed in categories which can be collapsed by selecting the category name.`
+	`Each ship or outfit can be selected, displaying that item's stats while also highlighting any planets where it is sold.`
+	`You can also use "Find" to search the shipyard and outfitter maps for a specific ship or outfit.`
+
+help "map advanced stars"
+	`The starry map mode displays the stars on the system map. The stars present in a system affect the amount of solar power and solar wind available for use by solar collectors and ramscoops respectively.`
+
+help "map advanced danger"
+	`The galaxy can be a dangerous place! Pirates raid some systems more frequently or in greater strength than others, and a poorly defended convoy risks attracting them in many systems. To get an idea of the relative danger of different systems, select the alert icon next to the system name.`
+
+help "multiple ships"
+	`Now that you have more than one ship, you can reorder the ships in your fleet in the shipyard or outfitter, as long as you are landed: move the cursor to a ship icon on the right, press Y to pick it up, move it with the D-Pad and press any button to drop it. You will use the first ship in the list as your flagship.`
+	`You can also "park" escorts in the player info panel (L1 while landed).`
+
+help "shop with multiple ships"
+	`On a ship icon in the right column: A selects only that ship, B adds it to (or removes it from) the selection, and X also selects the ships of the same model with the same outfits.`
+
+help "player info"
+	`The player info panel contains a wide variety of information about your pilot, including their net worth, combat rating, salary, and licenses.`
+	`It also contains a list of all ships you currently own. Press A on a ship to select it, and A again to bring up more information about that ship.`
+	`Your pilot's logbook and current missions can be accessed with the buttons below the panel.`
+	`The player info panel can be brought up at any time: L1 while landed, or "L1 menu: View player info" in flight. However, some functionalities of the panel can only be accessed while landed.`
+
+help "fleet management"
+	`You can press A on the column headers to temporarily sort your fleet. To make this order permanent, press the "Save Order" button.`
+	`You can also park your ships by selecting them and pressing "Park", or by pressing "Park Local" or "Park All". Parked ships will not launch or follow you, and do not require any crew salaries. You cannot park or unpark ships mid-flight.`
+
+help "ship info"
+	`The ship info tab lets you view detailed information about ships in your fleet at any time. This includes any information you could see at a shipyard or outfitter, as well as the cargo and passengers distributed among each ship.`
+	`Press Y to rename the ship. While landed on a planet, you can rearrange guns and turrets: press A on a weapon's hardpoint, then A on another gun or turret location to swap them. While in flight, you can jettison cargo: select it with A, then use the button below.`
+
+help "multiple ship controls"
+	`Once you're in space with multiple ships that you own, you can give orders to your escorts from the L1 radial menu: hold L1, push a stick towards "Fleet orders" and let go of L1, then aim at an order with a stick and press A (B closes the menu).`
+	`Ship group management can be done while flying around or while in the shipyard, outfitter, or player info panel.`
+
+help "fleet asteroid mining shortcuts"
+	`Shortcuts for asteroid targeting:`
+	`	<Select nearest asteroid> selects the nearest asteroid if you have an asteroid scanner.`
+	`	<Fleet: Fight my target> will focus your fleet on mining a targeted asteroid.`
+	`	<Fleet: Harvest flotsam> will toggle whether your fleet tries to pick up flotsam.`
+
+help "navigation"
+	`Welcome to the sky! To travel to another star system, press <View star map> to view your map, move over the systems with the left stick and press A on the one you want to travel to. Your hyperdrive can only travel along the "links" shown on your map. After selecting a destination, close your map (B) and press <Initiate hyperspace jump> to jump to that system.`
+	`Your ship does not jump until you release the jump button. Once you have escorts, you can hold the button to get them ready to jump, then release it to have them all jump simultaneously.`
+	`When you reach a new system, you can press <Land on planet / station> to land on any inhabited planets that are there.`
+	`Also, don't worry about crashing into asteroids or other ships; your ship will fly safely below or above them.`
+
+help "outfitter"
+	`Here, you can buy new equipment for your ship. Your ship has a limited amount of "outfit space," and most outfits use up some of that space.`
+	`Some types of outfits have other requirements as well. For example, only some of your outfit space can be used for engines or weapons; this is your ship's "engine capacity" and "weapon capacity." Guns and missile launchers also require a free "gun port," and turrets require a free "turret mount." Also, missiles can only be bought if you have the right launcher installed.`
+	`Choose an item with the D-Pad and press A to reach the buttons on the right; the right stick scrolls the description. To buy, sell or move several at once, press A on the Quantity box and type the number with the on-screen keyboard (Start accepts).`
+	`You can also use the search button to search the outfitter for a specific item.`
+
+help "shipyard"
+	`Here, you can buy new ships.`
+	`Choose a ship with the D-Pad and press A to reach the buttons on the right; the right stick scrolls the description.`
+	`To buy several ships at once, press A on the Quantity box and type the number with the on-screen keyboard (Start accepts).`
+	`You can also use the search button to search the shipyard for a specific ship.`
+
+help "cargo management"
+	`Sometimes you may want to buy outfits directly into your cargo hold instead of having them installed.`
+	`Use the buttons on the right to move outfits around:`
+	`- "Buy" to buy and install outfits`
+	`- "Sell" to sell outfits from cargo, planetary storage, or your ship (in that order)`
+	`- "Install" to install outfits from cargo and/or storage (in that order)`
+	`- "Uninstall" to uninstall outfits from your ship and leave them in planetary storage, or unload outfits from cargo to planetary storage (in that order)`
+	`- "Cargo" to move outfits from planetary storage and/or the outfitter (after paying) and move them into cargo`
+	`- "Store" to move outfits from your cargo hold (if any are there) or else to uninstall to planetary storage`
+	`Outfits that are in your cargo hold can be installed at any outfitter without cost.`
+
+help "outfitter with multiple ships"
+	`You can manage outfits on multiple ships at the same time. On a ship icon in the right column, B adds the ship to your selection (A selects only that ship).`
+	`When you have more than one ship selected, you can install or remove outfits from all of those ships at once. Additionally, all selected ships with the currently selected outfit installed are marked with a pointer next to their sidebar icon.`
+
+help "trading"
+	`This is the trading panel. Earn money by buying commodities at a low price in one system, and selling at a higher price elsewhere. To view your map of commodity prices in other systems, press <View star map>. To buy or sell, move to [buy] or [sell] with the D-Pad and press A.`
+	`To buy or sell more than one ton at a time, press A on the "x 1" boxes above the columns and choose or type an amount.`
+	`Sell other items in your cargo hold with the buttons to the left. "Sell Minables" sells materials mined from asteroids and other space debris. "Sell Outfits" sells all the other outfits present in cargo hold.`
+
+tip "outfitter: b"
+	`Buy from the outfitter and install onto the currently selected ship(s). The Quantity box sets how many.`
+
+tip "outfitter: s"
+	`Sell from cargo, storage, or the currently selected ship(s), in that order. The Quantity box sets how many.`
+
+tip "outfitter: i"
+	`Install on the currently selected ship(s) from cargo or storage, in that order. The Quantity box sets how many.`
+
+tip "outfitter: u"
+	`Uninstall from the currently selected ship(s) to cargo if there is space or to storage if there isn't. The Quantity box sets how many.`
+
+tip "outfitter: c"
+	`Transfer the outfit from planetary storage to cargo if possible. Otherwise, buy it from the outfitter. The Quantity box sets how many.`
+
+tip "outfitter: r"
+	`Move the outfit from cargo, the currently selected ship(s), or the outfitter into planetary storage, in that order. The Quantity box sets how many.`
+
+tip "shipyard: b"
+	`Buy this ship. The Quantity box sets how many.`
+
+message "basics 2"
+	text `For the main menu, press <Show main menu>. The controller buttons can be viewed and changed in Preferences > Controls.`

@@ -1,0 +1,209 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 12:16:56 -0500
+Subject: [PATCH 23/24] Gamepad: fleet list and ship info work with the pad;
+ fleet table fits 4:3
+
+- PlayerInfoPanel: the fleet table wasn't drawn at all below 750 px of
+  width (a 4:3 handheld at 120 % zoom leaves ~600): the columns now
+  shrink to fit. Ship rows and column headers are cursor zones (A
+  selects a ship, A again opens its ship info; A on a header sorts).
+- ShipInfoPanel: cargo / outfit rows and weapon hardpoints are cursor
+  zones (A on a hardpoint, then A on another swaps their weapons, which
+  is dragging with a mouse); Y renames the ship.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/PlayerInfoPanel.cpp | 47 +++++++++++++++++++++++++++++++++-----
+ source/ShipInfoPanel.cpp   | 47 ++++++++++++++++++++++++++++++++++++++
+ source/ShipInfoPanel.h     |  3 +++
+ 3 files changed, 91 insertions(+), 6 deletions(-)
+
+diff --git a/source/PlayerInfoPanel.cpp b/source/PlayerInfoPanel.cpp
+index 0b18ffb..b538c53 100644
+--- a/source/PlayerInfoPanel.cpp
++++ b/source/PlayerInfoPanel.cpp
+@@ -44,6 +44,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "UI.h"
+ 
+ #include <algorithm>
++#include <tuple>
+ #include <cmath>
+ #include <utility>
+ 
+@@ -729,9 +730,18 @@ void PlayerInfoPanel::DrawPlayer(const Rectangle &bounds)
+ 
+ void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
+ {
+-	// Check that the specified area is big enough.
+-	if(bounds.Width() < 750.)
++	// Check that the specified area is big enough. On small screens (a 4:3
++	// handheld at 120 % zoom leaves ~600 px) squeeze the columns instead of
++	// not drawing the fleet at all.
++	if(bounds.Width() < 400.)
+ 		return;
++	const double scale = min(1., (bounds.Width() - 20.) / 730.);
++	auto scaled = [scale](const SortableColumn &col)
++	{
++		Layout layout = col.layout;
++		layout.width = static_cast<int>(layout.width * scale);
++		return make_tuple(col.offset * scale, col.endX * scale, layout);
++	};
+ 
+ 	// Colors to draw with.
+ 	const Color &back = *GameData::Colors().Get("faint");
+@@ -746,9 +756,12 @@ void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
+ 	// Table attributes.
+ 	Table table;
+ 	for(const auto &col : columns)
+-		table.AddColumn(col.offset, col.layout);
++	{
++		const auto [offset, endX, layout] = scaled(col);
++		table.AddColumn(offset, layout);
++	}
+ 
+-	table.SetUnderline(0, 730);
++	table.SetUnderline(0, 730 * scale);
+ 	table.DrawAt(bounds.TopLeft() + Point(10., 8.));
+ 	table.DrawUnderline(dim);
+ 
+@@ -756,9 +769,10 @@ void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
+ 	const Point tablePoint = table.GetPoint();
+ 	for(const auto &column : columns)
+ 	{
++		const auto [offset, endX, layout] = scaled(column);
+ 		Rectangle zone = Rectangle(
+-			tablePoint + Point((column.offset + column.endX) / 2, table.GetRowSize().Y() / 2),
+-			Point(column.layout.width, table.GetRowSize().Y())
++			tablePoint + Point((offset + endX) / 2, table.GetRowSize().Y() / 2),
++			Point(layout.width, table.GetRowSize().Y())
+ 		);
+ 
+ 		// Highlight the column header if it is under the mouse
+@@ -770,6 +784,9 @@ void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
+ 		table.Draw(column.name, columnHeaderColor);
+ 
+ 		menuZones.emplace_back(zone, column.shipSort);
++		// Gamepad: A on a column header sorts by it.
++		const Point center = zone.Center();
++		AddZone(zone, [this, center]() { Click(center.X(), center.Y(), MouseButton::LEFT, 1); });
+ 	}
+ 
+ 	table.DrawGap(5);
+@@ -792,6 +809,24 @@ void PlayerInfoPanel::DrawFleet(const Rectangle &bounds)
+ 		Rectangle shipZone = Rectangle(table.GetCenterPoint(), table.GetRowSize());
+ 		bool isHovered = shipZone.Contains(isDragging ? dragPoint : hoverPoint);
+ 
++		// Gamepad: A on a ship selects it; A on the selected ship (or any ship
++		// in flight) opens its ship info, like a double click.
++		{
++			const Rectangle &nameColumn = menuZones.front();
++			const Point center(nameColumn.Center().X(), shipZone.Center().Y());
++			AddZone(Rectangle(center, Point(nameColumn.Width(), shipZone.Height())), [this, index]()
++			{
++				if(panelState.CanEdit() && panelState.SelectedIndex() != index)
++					panelState.SelectOnly(index);
++				else
++				{
++					panelState.SetSelectedIndex(index);
++					GetUI().Pop(this);
++					GetUI().Push(new ShipInfoPanel(player, std::move(panelState)));
++				}
++			});
++		}
++
+ 		const Ship &ship = **sit;
+ 		bool isElsewhere = (ship.GetSystem() != player.GetSystem());
+ 		isElsewhere |= ((ship.CanBeCarried() || ship.GetPlanet() != player.GetPlanet()) && player.GetPlanet());
+diff --git a/source/ShipInfoPanel.cpp b/source/ShipInfoPanel.cpp
+index a3833ad..ebd4e34 100644
+--- a/source/ShipInfoPanel.cpp
++++ b/source/ShipInfoPanel.cpp
+@@ -145,12 +145,58 @@ void ShipInfoPanel::Draw()
+ 	DrawWeapons(infoPanelUi->GetBox("weapons"));
+ 	DrawCargo(cargoBounds);
+ 
++	// Gamepad: cargo and outfit rows (select, then Dump / Jettison) and the
++	// weapon hardpoints are cursor zones. A on a hardpoint picks its weapon,
++	// A on another hardpoint of the same kind swaps them (dragging, with a
++	// mouse). Y renames the ship.
++	auto addClickZone = [this](const Rectangle &rect)
++	{
++		const Point center = rect.Center();
++		AddZone(rect, [this, center]() { Click(center.X(), center.Y(), MouseButton::LEFT, 1); });
++	};
++	for(const auto &zone : commodityZones)
++		addClickZone(zone);
++	for(const auto &zone : plunderZones)
++		addClickZone(zone);
++	for(const auto &zone : outfitZones)
++		addClickZone(zone);
++	for(const auto &zone : zones)
++	{
++		const int index = zone.Value();
++		AddZone(zone, [this, index]()
++		{
++			const auto &weapons = (*shipIt)->Weapons();
++			if(padSwapIndex < 0)
++			{
++				if(panelState.CanEdit() && (*shipIt)->GetSystem() == player.GetSystem() && !(*shipIt)->IsDisabled())
++					padSwapIndex = index;
++			}
++			else
++			{
++				if(index != padSwapIndex && weapons[index].IsTurret() == weapons[padSwapIndex].IsTurret())
++					(*shipIt)->GetArmament().Swap(index, padSwapIndex);
++				padSwapIndex = -1;
++			}
++		});
++	}
++	if(padSwapIndex >= 0)
++		hoverIndex = padSwapIndex;
++
+ 	// If the player hovers their mouse over a ship attribute, show its tooltip.
+ 	info.DrawTooltips();
+ }
+ 
+ 
+ 
++bool ShipInfoPanel::ControllerButtonDown(SDL_GameControllerButton button)
++{
++	if(button == SDL_CONTROLLER_BUTTON_Y)
++		return DoKey('r');
++	return false;
++}
++
++
++
+ bool ShipInfoPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool /* isNewPress */)
+ {
+ 	bool control = (mod & (KMOD_CTRL | KMOD_GUI));
+@@ -364,6 +410,7 @@ bool ShipInfoPanel::Release(int /* x */, int /* y */, MouseButton button)
+ 
+ void ShipInfoPanel::UpdateInfo()
+ {
++	padSwapIndex = -1;
+ 	draggingIndex = -1;
+ 	hoverIndex = -1;
+ 	ClearZones();
+diff --git a/source/ShipInfoPanel.h b/source/ShipInfoPanel.h
+index d83fb54..c58066f 100644
+--- a/source/ShipInfoPanel.h
++++ b/source/ShipInfoPanel.h
+@@ -51,6 +51,7 @@ public:
+ protected:
+ 	// Only override the ones you need; the default action is to return false.
+ 	virtual bool KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, bool isNewPress) override;
++	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
+ 	virtual bool Click(int x, int y, MouseButton button, int clicks) override;
+ 	virtual bool Hover(int x, int y) override;
+ 	virtual bool Drag(double dx, double dy) override;
+@@ -98,6 +99,8 @@ private:
+ 	// currently being dragged.
+ 	int hoverIndex = -1;
+ 	int draggingIndex = -1;
++	// Gamepad: the hardpoint picked to swap its weapon with another one.
++	int padSwapIndex = -1;
+ 	std::string hoverCommodity;
+ 	const Outfit *hoverPlunder = nullptr;
+ 	const Outfit *hoverOutfit = nullptr;

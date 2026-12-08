@@ -97,6 +97,19 @@ continue from what is in this repository alone. Read, in this order:
   unbinds, A/Start can't be rebound), Select cancels dialogs, pilot deletion is OK/Cancel (Cancel default).
   Previewed pad-only (rebind, delete in a throwaway config). Deployed binary md5 b4aca1e7… and
   `gamedata/data/_ui/interfaces.txt` (md5 18e954b2…); not yet verified on the device.
+  Owner then asked for a full pad-only audit and hints that name pad buttons (no keyboard). Done with the
+  virtual pad (`tools/vpad.py`, now with `down:`/`up:` steps to hold L1 while aiming): main/load/preferences
+  menus, planet (trading, job board, bank, spaceport, hiring, shipyard, outfitter), player/ship info, logbook,
+  flight, radial menus, map. Patches `0021`–`0024`: hints name pad buttons ("D-Pad up", "L2", "RS left",
+  "L1 menu: …"; also fixes L2/R2 shown as "x +"); B = back everywhere but flight (Android's back key); L1 on
+  the planet = player info; logbook, fleet list (the fleet table wasn't drawn at all at 4:3 120 %), ship info
+  (cargo, hardpoint swap with A–A, Y rename), boarding rows and shop Find are cursor zones; L1 radial gets every
+  command without a button (help, message log, pause, turrets, nearest asteroid) and a "Fleet orders"
+  sub-menu (stick + A); R3 = afterburner (was nearest asteroid); A presses a dialog's highlighted button.
+  `port/plugin/help.txt` (copied into the handheld_layout plugin by `make stage`) rewrites the help texts and
+  shop tooltips that talk about keys, clicks or the mouse. Deployed md5 55162ea9…, not yet verified on the
+  device. Not previewed (needs a game state): boarding, hailing, conversations with choices, fleet orders with
+  real escorts, weapon swap (the Shuttle has one gun port).
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

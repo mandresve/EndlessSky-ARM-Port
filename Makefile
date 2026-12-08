@@ -91,6 +91,8 @@ else
 	    cp "$$f" "$(OUT)/endlesssky/endlesssky/gamedata/sounds/$$f"; }; done
 endif
 	python3 tools/make_layout.py "$(SRC)" "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout"
+	@# Help texts and tooltips for the pad (no keyboard or mouse on handhelds).
+	cp port/plugin/help.txt "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/data/help.txt"
 	@# 16 px UI font: the 18 px atlas (98 glyphs of 36x36) scaled to 32x32 glyphs (patch "Gamepad: …16 px font").
 	mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font"
 	docker run --rm -v "$(WORK)":"$(WORK)" $(PREVIEW_IMAGE) convert "$(SRC)/images/font/ubuntu18r.png" \

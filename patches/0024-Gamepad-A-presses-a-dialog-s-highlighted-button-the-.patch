@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 12:21:11 -0500
+Subject: [PATCH 24/24] Gamepad: A presses a dialog's highlighted button; the
+ shop's Find is a zone
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/DialogPanel.cpp | 10 ++++++++++
+ source/ShopPanel.cpp   |  2 ++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/source/DialogPanel.cpp b/source/DialogPanel.cpp
+index b7fe30a..b2c351e 100644
+--- a/source/DialogPanel.cpp
++++ b/source/DialogPanel.cpp
+@@ -25,6 +25,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "text/Font.h"
+ #include "text/FontSet.h"
+ #include "GameData.h"
++#include "GamepadCursor.h"
+ #include "MapDetailPanel.h"
+ #include "OnScreenKeyboard.h"
+ #include "PlayerInfo.h"
+@@ -411,6 +412,15 @@ bool DialogPanel::ControllerButtonDown(SDL_GameControllerButton button)
+ {
+ 	if(button == SDL_CONTROLLER_BUTTON_BACK && canCancel)
+ 		return DoKey(SDLK_ESCAPE);
++	// A with the cursor off the buttons presses the highlighted one (OK).
++	if(button == SDL_CONTROLLER_BUTTON_A)
++	{
++		const Point &cursor = GamepadCursor::Position();
++		for(const Point &zone : GetUI().ZonePositions())
++			if(zone.X() == cursor.X() && zone.Y() == cursor.Y())
++				return false;
++		return DoKey(SDLK_RETURN);
++	}
+ 	return false;
+ }
+ 
+diff --git a/source/ShopPanel.cpp b/source/ShopPanel.cpp
+index 8253ea8..53bf8c1 100644
+--- a/source/ShopPanel.cpp
++++ b/source/ShopPanel.cpp
+@@ -194,6 +194,8 @@ void ShopPanel::Draw()
+ 	const Sprite *findIcon = SpriteSet::Get(hoverButton == 'f' ? "ui/find selected" : "ui/find unselected");
+ 	SpriteShader::Draw(findIcon, findCenter);
+ 	buttonZones.emplace_back(Rectangle(findCenter, {findIcon->Width(), findIcon->Height()}), 'f');
++	// Gamepad: the Find button is a cursor zone too.
++	AddZone(Rectangle(findCenter, {findIcon->Width(), findIcon->Height()}), [this]() { DoKey('f'); });
+ 	static const string FIND = "_Find";
+ 
+ 	shipInfo.DrawTooltips();

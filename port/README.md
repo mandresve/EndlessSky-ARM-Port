@@ -22,15 +22,15 @@ Needs a controller with D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analo
 | D-Pad | Thrust (up), reverse (down), turn (left / right) | Move the selection |
 | Left stick | Steer and thrust | Move the selection |
 | A | Land on a planet or station (press again for another one) | Press the selected button |
-| B | Board the selected ship (disabled ships only) | — |
+| B | Board the selected ship (disabled ships only) | Back / close (on the planet: back to its description) |
 | X | Scan the selected ship | — |
-| Y | Hyperspace jump (to the system picked on the map) | — |
+| Y | Hyperspace jump (to the system picked on the map) | Ship info: rename the ship |
 | L2 / R2 | Fire primary / secondary weapons | — |
-| L1 (hold) | Radial menu: fleet orders, fighters, hail, cloak, fast-forward, player info | Conversations: page up |
+| L1 (hold) | Radial menu (push a stick to an icon, let go of L1): fighters, hail, cloak, fast-forward, player info, turret tracking, nearest asteroid, message log, help, pause, *Fleet orders* | Landed: player info. Conversations: page up |
 | R1 | Select the next secondary weapon | Conversations: page down |
 | Right stick ← / → | Select the next ship / the nearest hostile ship | Map: switch between side panel, map and buttons |
 | Right stick ↑ / ↓ | — | Scroll text and lists |
-| L3 / R3 | Stop the ship / select the nearest asteroid | — |
+| L3 / R3 | Stop the ship / afterburner (hold) | — |
 | Select | Star map | — |
 | Start | Game menu (save, preferences, quit to the main menu) | — |
 | Select + Start | Quit the game | Quit the game |
@@ -45,6 +45,12 @@ again.
 delete `conf/keys.txt` in the port's folder.
 
 **On the map** (Select): the left stick moves over the systems, A picks the destination, Y (in flight) jumps.
+
+**Fleet orders:** in the L1 radial menu pick *Fleet orders*; a second menu opens: aim at an order with a stick and
+press A (B closes it). Orders go to all your escorts.
+
+**Dialogs and help:** A presses the highlighted button, B closes. The help texts name the pad's buttons
+("L1 menu: …" for the radial menu).
 
 **Getting started:** you begin landed on New Boston. A pilot's first steps: *Job Board* for missions (A on
 "Accept"), *Trading* to buy cargo cheap and sell it elsewhere, *Shipyard* and *Outfitter* to upgrade, *Depart* to

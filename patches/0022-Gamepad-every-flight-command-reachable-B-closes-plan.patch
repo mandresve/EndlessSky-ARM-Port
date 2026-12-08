@@ -1,0 +1,217 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 12:08:48 -0500
+Subject: [PATCH 22/24] Gamepad: every flight command reachable, B closes
+ planet panels, boarding rows
+
+- L1 radial menu: adds turret tracking, nearest asteroid, message log,
+  help and pause (no button on handhelds); fleet orders move to a
+  "Fleet orders" sub-menu (aim with a stick, A picks, B closes) with
+  ammo usage, scan my target and formation added.
+- R3 fires the afterburner (held: it needs a button); the nearest
+  asteroid moves to the radial menu.
+- Hints name radial commands "L1 menu: ..." / "L1 menu > Fleet orders".
+- PlanetPanel: B closes trading, bank, spaceport or hiring.
+- BoardingPanel: the plunder rows are cursor zones.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/BoardingPanel.cpp        |  4 ++++
+ source/Command.cpp              | 13 ++++++++++---
+ source/GameData.cpp             |  4 +++-
+ source/MainPanel.cpp            | 29 ++++++++++++++++++++++-------
+ source/PlanetPanel.cpp          |  4 +++-
+ source/RadialSelectionPanel.cpp | 30 ++++++++++++++++++++++++++++++
+ source/RadialSelectionPanel.h   |  5 +++++
+ 7 files changed, 77 insertions(+), 12 deletions(-)
+
+diff --git a/source/BoardingPanel.cpp b/source/BoardingPanel.cpp
+index 5f04a5f..5b8371c 100644
+--- a/source/BoardingPanel.cpp
++++ b/source/BoardingPanel.cpp
+@@ -177,6 +177,10 @@ void BoardingPanel::Draw()
+ 		bool isSelected = (index == selected);
+ 		if(isSelected)
+ 			FillShader::Fill(plunderZone, back);
++		// Rows are gamepad cursor zones (A selects; then the Take / Capture
++		// buttons, also zones, act on the selected item).
++		if(plunderTableInner.Contains(plunderZone.Center()))
++			AddZone(plunderZone, [this, index]() { selected = index; });
+ 
+ 		// Draw the icon representing whether this item is in cargo or installed, and
+ 		// determine if the player is hovering over this item.
+diff --git a/source/Command.cpp b/source/Command.cpp
+index aa756bd..14ee4f4 100644
+--- a/source/Command.cpp
++++ b/source/Command.cpp
+@@ -157,9 +157,16 @@ string Command::ReplaceNamesWithKeys(const string &text)
+ 		string name = it.first.ButtonName();
+ 		if(name == "(Not Set)")
+ 		{
+-			static const Command RADIAL = FIGHT | GATHER | HOLD_POSITION | HOLD_FIRE | HARVEST | DEPLOY | HAIL
+-				| CLOAK | FASTFORWARD | INFO;
+-			name = (RADIAL.Has(it.first) ? "L1 menu: " + it.second : "(no button)");
++			static const Command RADIAL = DEPLOY | HAIL | CLOAK | FASTFORWARD | INFO | TURRET_TRACKING
++				| NEAREST_ASTEROID | MESSAGE_LOG | HELP | PAUSE;
++			static const Command FLEET = FIGHT | GATHER | HOLD_POSITION | HOLD_FIRE | HARVEST | AMMO | SCAN_ORDER
++				| FLEET_FORMATION;
++			if(RADIAL.Has(it.first))
++				name = "L1 menu: " + it.second;
++			else if(FLEET.Has(it.first))
++				name = "L1 menu > Fleet orders: " + it.second.substr(it.second.find(':') + 2);
++			else
++				name = "(no button)";
+ 		}
+ 		subs['<' + it.second + '>'] = '"' + name + '"';
+ 	}
+diff --git a/source/GameData.cpp b/source/GameData.cpp
+index 1fcde48..5f7a97c 100644
+--- a/source/GameData.cpp
++++ b/source/GameData.cpp
+@@ -231,7 +231,9 @@ void GameData::LoadSettings()
+ 		Command::SetControllerButton(Command::MENU, SDL_CONTROLLER_BUTTON_START);
+ 		Command::SetControllerButton(Command::MAP, SDL_CONTROLLER_BUTTON_BACK);
+ 		Command::SetControllerButton(Command::STOP, SDL_CONTROLLER_BUTTON_LEFTSTICK);
+-		Command::SetControllerButton(Command::NEAREST_ASTEROID, SDL_CONTROLLER_BUTTON_RIGHTSTICK);
++		// R3: afterburner (held, so it needs a button); the nearest asteroid
++		// is in the L1 radial menu.
++		Command::SetControllerButton(Command::AFTERBURNER, SDL_CONTROLLER_BUTTON_RIGHTSTICK);
+ 		Command::SetControllerButton(Command::SELECT, SDL_CONTROLLER_BUTTON_RIGHTSHOULDER);
+ 		// Port: the D-Pad flies the ship like the left stick, so devices
+ 		// without sticks can play. Deploy, cloak and fast-forward are in the
+diff --git a/source/MainPanel.cpp b/source/MainPanel.cpp
+index 2ec79b6..82501a0 100644
+--- a/source/MainPanel.cpp
++++ b/source/MainPanel.cpp
+@@ -591,14 +591,24 @@ bool MainPanel::ControllerButtonDown(SDL_GameControllerButton	button)
+ 
+ 		auto selection = new RadialSelectionPanel();
+ 		selection->ReleaseWithButtonUp(button);
++		// Fleet orders are a second radial menu (aim with a stick, then A;
++		// B closes it), so the first one keeps room for the commands that
++		// have no button on handhelds.
+ 		if(hasFleet)
+-		{
+-			selection->AddOption(Command::FIGHT);
+-			selection->AddOption(Command::GATHER);
+-			selection->AddOption(Command::HOLD_POSITION);
+-			selection->AddOption(Command::HOLD_FIRE);
+-			selection->AddOption(Command::HARVEST);
+-		}
++			selection->AddOption("ui/icon_fleet", "Fleet orders", [this]()
++			{
++				auto fleet = new RadialSelectionPanel();
++				fleet->SelectWithA();
++				fleet->AddOption(Command::FIGHT);
++				fleet->AddOption(Command::GATHER);
++				fleet->AddOption(Command::HOLD_POSITION);
++				fleet->AddOption(Command::HOLD_FIRE);
++				fleet->AddOption(Command::HARVEST);
++				fleet->AddOption(Command::AMMO);
++				fleet->AddOption(Command::SCAN_ORDER);
++				fleet->AddOption(Command::FLEET_FORMATION);
++				GetUI().Push(fleet);
++			});
+ 		if(hasFighters)
+ 		{
+ 			if(hasReservedFighters)
+@@ -614,6 +624,11 @@ bool MainPanel::ControllerButtonDown(SDL_GameControllerButton	button)
+ 		// Select opens the map instead of the player info.
+ 		selection->AddOption(Command::FASTFORWARD);
+ 		selection->AddOption(Command::INFO);
++		selection->AddOption(Command::TURRET_TRACKING);
++		selection->AddOption(Command::NEAREST_ASTEROID);
++		selection->AddOption(Command::MESSAGE_LOG);
++		selection->AddOption(Command::HELP);
++		selection->AddOption(Command::PAUSE);
+ 		GetUI().Push(selection);
+ 		return true;
+ 	}
+diff --git a/source/PlanetPanel.cpp b/source/PlanetPanel.cpp
+index 3041e2e..1c84ac3 100644
+--- a/source/PlanetPanel.cpp
++++ b/source/PlanetPanel.cpp
+@@ -297,7 +297,9 @@ bool PlanetPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &command, b
+ 		requestedLaunch = true;
+ 		return true;
+ 	}
+-	else if(key == 'l')
++	// B (the back key) closes trading, bank, spaceport or hiring and shows the
++	// planet's description again, like 'l'.
++	else if(key == 'l' || (key == SDLK_AC_BACK && selectedPanel))
+ 	{
+ 		sound = UI::UISound::NONE;
+ 		selectedPanel = nullptr;
+diff --git a/source/RadialSelectionPanel.cpp b/source/RadialSelectionPanel.cpp
+index 75fdcda..77e737e 100644
+--- a/source/RadialSelectionPanel.cpp
++++ b/source/RadialSelectionPanel.cpp
+@@ -251,8 +251,38 @@ bool RadialSelectionPanel::ControllerButtonUp(SDL_GameControllerButton button)
+ 
+ 
+ 
++bool RadialSelectionPanel::ControllerButtonDown(SDL_GameControllerButton button)
++{
++	if(!m_selectWithA)
++		return false;
++	if(button == SDL_CONTROLLER_BUTTON_A)
++	{
++		if(m_selected_idx >= 0)
++			ActivateOption();
++		return true;
++	}
++	if(button == SDL_CONTROLLER_BUTTON_B)
++	{
++		GetUI().Pop(this);
++		return true;
++	}
++	return false;
++}
++
++
++
+ bool RadialSelectionPanel::ControllerAxis(SDL_GameControllerAxis axis, int position)
+ {
++	// A sub-menu keeps the last option when the stick is let go, so that A
++	// can pick it.
++	if(m_selectWithA && (axis == SDL_CONTROLLER_AXIS_LEFTX || axis == SDL_CONTROLLER_AXIS_LEFTY
++			|| axis == SDL_CONTROLLER_AXIS_RIGHTX || axis == SDL_CONTROLLER_AXIS_RIGHTY))
++	{
++		const Point stick = (axis <= SDL_CONTROLLER_AXIS_LEFTY) ? GamePad::LeftStick() : GamePad::RightStick();
++		if(stick.Length() > GamePad::DeadZone())
++			MoveCursor(m_position + stick * m_radius / 32767);
++		return true;
++	}
+ 	if(m_triggered_axis == axis)
+ 	{
+ 		if(SDL_abs(position) < GamePad::DeadZone())
+diff --git a/source/RadialSelectionPanel.h b/source/RadialSelectionPanel.h
+index 229090a..9401e89 100644
+--- a/source/RadialSelectionPanel.h
++++ b/source/RadialSelectionPanel.h
+@@ -32,6 +32,9 @@ public:
+ 	void ReleaseWithFingerUp(const Point& position, int fid);
+ 	void ReleaseWithButtonUp(SDL_GameControllerButton button);
+ 	void ReleaseWithAxisZero(SDL_GameControllerAxis axis);
++	// Opened without a held button (a sub-menu): aim with a stick, A picks
++	// the option, B closes the menu.
++	void SelectWithA() { m_selectWithA = true; }
+ 
+ 	void AddOption(const std::string& icon, const std::string& description, std::function<void()> callback);
+ 	void AddOption(Command command);
+@@ -53,6 +56,7 @@ protected:
+ 	virtual bool FingerMove(int x, int y, int fid) override;
+ 	virtual bool FingerUp(int x, int y, int fid) override;
+ 	virtual bool ControllerButtonUp(SDL_GameControllerButton button) override;
++	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
+ 	virtual bool ControllerAxis(SDL_GameControllerAxis axis, int position) override;
+ 	virtual bool ControllerTriggerReleased(SDL_GameControllerAxis axis, bool positive) override;
+ 
+@@ -92,6 +96,7 @@ private:
+ 	// release.
+ 	SDL_GameControllerAxis m_triggered_axis = SDL_CONTROLLER_AXIS_INVALID;
+ 	SDL_GameControllerButton m_triggered_button = SDL_CONTROLLER_BUTTON_INVALID;
++	bool m_selectWithA = false;
+ 	SDL_Keycode m_triggered_key = SDLK_UNKNOWN;
+ 	int m_triggered_finger_id = -1;
+ 	int m_triggered_mouse_button = -1;
