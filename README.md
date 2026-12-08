@@ -25,37 +25,30 @@ by M.A. Vélez-Guerrero ([@mandresve](https://github.com/mandresve)), who adapte
 usable with the controller alone, an on-screen keyboard for names and quantities, a larger interface with 4:3
 layouts, and help texts and hints that name the controller's buttons.
 
-> **Status: first beta.** Playable on the TrimUI Brick Pro with the controller alone: creating a pilot, the
-> planet's screens, the shops and flying. Other devices and firmwares are not tested yet: that is what the beta is
-> for. See [Tested platforms](#tested-platforms) and [PLAN.md](PLAN.md) for the roadmap.
->
-> **Testing thread:** [Endless Sky on the PortMaster Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) (`#testing-n-dev`; join the
-> [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open). Reports welcome!
+> **Status: beta 1.** Playable on the TrimUI Brick Pro with the controller alone; other devices and firmwares are
+> what the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) is for (join the
+> [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open). Roadmap: [PLAN.md](PLAN.md).
 
 ## Screenshots
 
 ![In flight on the TrimUI Brick Pro](port/screenshot.png)
 
-In flight on the TrimUI Brick Pro (captured on the device, scaled to 640×480).
-
 ## Downloads & Installation
 
-The beta is the standard PortMaster package, `endlesssky.zip` (about 96 MB), from the
-[beta 1 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1) (a testing build for
-the [PortMaster Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017), not yet in PortMaster's catalogue):
+Download `endlesssky.zip` (about 96 MB) from the [beta 1 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta1)
+(not yet in PortMaster's catalogue):
 
 1. Copy `endlesssky.zip` as is (don't unzip and re-zip it) into PortMaster's `autoinstall` folder.
 2. Open PortMaster; it installs the game.
 3. Launch **Endless Sky** from your device's Ports menu. The first start takes a little longer.
 
 Alternatively, extract the ZIP into your firmware's `ports` folder, so that it holds `Endless Sky.sh` and the
-`endlesssky/` folder. The game is ready to run: all of its data is included.
+`endlesssky/` folder. All game data is included.
 
 ## Controls
 
-The minimum controller is the TrimUI Brick Pro's: D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog
-sticks** (the game has too many actions for fewer controls). The game reads the controller through PortMaster's SDL
-mapping. Every screen works with the controller alone; there is no mouse or keyboard on a handheld. Default layout:
+Minimum controller: D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog sticks** (the game has too many
+actions for fewer). Defaults:
 
 | Button | In flight | In menus and panels |
 |---|---|---|
@@ -104,15 +97,13 @@ https://github.com/endless-sky/endless-sky/wiki/PlayersManual
 
 ## Compatibility
 
-The port is meant to be device-agnostic: one AArch64 binary that uses each firmware's own SDL2 and OpenGL ES
-driver, reads controllers through PortMaster's mappings and adapts its interface to the screen size. It needs
-**OpenGL ES 3.0**, **glibc 2.29** or newer, libstdc++ from GCC 9 or newer (`GLIBCXX_3.4.26`) and a controller with
-**two analog sticks**. Extra buttons that a firmware's mapping leaves out (the TrimUI Brick's F1 / F2) are added
-from [`port/controller extras.txt`](port/controller%20extras.txt), matched by the controller's GUID.
+One AArch64 binary for every device: it uses the firmware's own SDL2 and OpenGL ES driver, PortMaster's controller
+mappings, and adapts its interface to the screen size. It needs **OpenGL ES 3.0**, **glibc 2.29** or newer,
+libstdc++ from GCC 9 or newer (`GLIBCXX_3.4.26`) and two analog sticks. Buttons a firmware's mapping leaves out (the
+TrimUI Brick's F1 / F2) are added from [`port/controller extras.txt`](port/controller%20extras.txt).
 
-Memory is the main constraint: Endless Sky was written for desktops, and handhelds with 1 GB of RAM share it with
-the GPU. On the Brick Pro the game uses about 400 MB and leaves about 90 MB free in the menus and on a planet (in flight
-and in large battles it is still to be measured).
+Memory is the main constraint: on 1 GB devices the GPU shares the RAM. On the Brick Pro the game uses about 420 MB
+and leaves 70–90 MB free (large battles not yet measured).
 
 ### Tested platforms
 
@@ -120,7 +111,7 @@ Only what has actually run is listed. "Not tested" means nobody has tried it yet
 
 | Device | SoC / GPU | Firmware | PortMaster | Screen | Controller | Result | Date | By |
 |---|---|---|---|---|---|---|---|---|
-| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ beta checklist passed with the controller (docs/logs/brick-beta-checklist.txt): new pilot, planet screens, shops, job board, flight, map, radial menu, F1/F2, audio; no freezes or slowdowns seen; *Fleet orders* not tried; memory tight (~71 MB free in flight) | 2026-12-08 | developer |
+| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ [beta checklist](docs/logs/brick-beta-checklist.txt) passed with the controller; *Fleet orders* not tried; ~71 MB RAM free in flight | 2026-12-08 | developer |
 
 Wanted (PortMaster requires several firmwares and 640×480 before accepting a port):
 
@@ -132,8 +123,6 @@ Wanted (PortMaster requires several firmwares and 640×480 before accepting a po
 | Snapdragon, 16:9 | Retroid Pocket 5 / Odin (ROCKNIX) | Wayland/sway, wide screen, more RAM |
 | TrimUI Brick / Brick Pro, other firmwares | stock, Knulli, muOS, NextUI | same device, other system libraries |
 
-If you test it, please report as described in [Testing & Feedback](#testing--feedback).
-
 ## Saves & Logs
 
 | What | Where |
@@ -141,8 +130,6 @@ If you test it, please report as described in [Testing & Feedback](#testing--fee
 | Saved games, preferences, key bindings | `ports/endlesssky/conf/` (`saves/`, `preferences.txt`, `keys.txt`) |
 | Launch log (script, SDL, display, GPU, memory, controller) | `ports/endlesssky/log.txt` |
 | Game warnings and errors | `ports/endlesssky/conf/errors.txt` |
-
-The game data stays in `ports/endlesssky/gamedata/`, so saves never depend on the firmware's home folder.
 
 ## Technical Details
 
@@ -168,8 +155,7 @@ Details: [docs/BUILD.md](docs/BUILD.md).
 
 ## Testing & Feedback
 
-Please report in the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) (or open a GitHub issue).
-When reporting a result, please include:
+Report in the [Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017) or in a GitHub issue, with:
 
 - device, firmware (and version), screen resolution;
 - what happened (a photo of the screen helps);

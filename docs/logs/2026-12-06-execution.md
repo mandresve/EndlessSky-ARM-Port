@@ -241,3 +241,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner opened the PortMaster Discord testing thread with beta 1:
   https://discord.com/channels/1122861252088172575/1579960924767523017 — linked from README (status, downloads,
   feedback), PLAN.md Phase 8, docs/TESTING.md and docs/testing-discord.md.
+- Owner: remove redundant or unneeded text from the docs. CLAUDE.md's status section (a second copy of this log)
+  became a short current-state summary; PLAN.md: stale status, superseded proposals (first pad mapping, first zoom
+  plan, text-entry options), the launch script copy and an outdated repo tree replaced by the current state;
+  README, BUILD.md and TESTING.md tightened (wrong log-line names fixed: `sdl:`, `Added controller`). This log and
+  port/README.md (shipped in the zip) kept as they are.

@@ -1,10 +1,8 @@
 # PLAN — Porting Endless Sky to PortMaster (TrimUI Brick Pro and similar devices)
 
-**Date:** 2026-12-06 · **Status:** Phase 0 done; Phase 1 in progress.
-**Scope (owner's decision, 2026-12-06):** the PortMaster release only. **No NextUI pak.**
+**Started:** 2026-12-06 · **Status (2026-12-08):** beta 1 released and in the Discord testing thread (Phase 8);
+phases 0–1 done, 2–7 partly done (current state: CLAUDE.md).
 **Goal:** publish Endless Sky in PortMaster's official catalogue (`PortsMaster/PortMaster-New`) as a *Ready to Run* (RTR) port, playable with a gamepad, working on the Brick Pro (1024×768, 1 GB) and on the other devices and CFWs the PR template requires.
-
-**Language:** every document and `.md` file in this repository is written in English, strictly.
 
 Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verified · 🔁 reused from 0rbe
 
@@ -17,11 +15,11 @@ Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verif
 3. **Graphics:** `ES_GLES=ON` (GLES 3.0 context). CMake must be patched to link `libGLESv2`/`libEGL` by SONAME instead of GLVND (`libOpenGL`).
 4. **Third-party libraries linked statically** (png, jpeg, mad, flac, minizip, avif, uuid, openal-soft). Only SDL2, GLES/EGL and libc/libstdc++ stay dynamic, as PortMaster requires.
 5. **Memory (1 GB shared by CPU and GPU):** ETC2 images (4× less VRAM than RGBA) + deferred image loading on by default. Measured in Phase 3.
-6. **Small screens:** endless-mobile's UI zoom goes down to 50 %, so 640×480 and 1280×720 fit (small text). Upstream now only **warns** when the screen is smaller than 1024×768; it no longer refuses to start.
-7. **Controls:** SDL's GameController API with PortMaster's controller mapping, gptokeyb2 only for the exit hotkey. Minimum pad: the Brick Pro's, with two analog sticks (owner, 2026-12-08); the D-pad also flies the ship.
+6. **Small screens:** endless-mobile's UI zoom (50 % and up) plus a handheld layout plugin: 120 % on the Brick, 80 % at 640×480 (Phase 5).
+7. **Controls:** SDL's GameController API with PortMaster's controller mapping, gptokeyb2 only for the exit hotkey. Minimum pad: the Brick Pro's, with two analog sticks.
 8. **Port folder:** `endlesssky/`, binary `endlesssky.aarch64`, data in `gamedata/`, saves in `conf/` through `--config` (no symlinks).
 9. **Reused from 0rbe:** the infrastructure — Colima/Docker, the `Makefile` structure, the launch script, `port.json`, `gameinfo.xml`, `tools/port_zip.py`, the packaging checks, the testing-thread template and the hardware facts.
-10. **Phase 0 measured (2026-12-06):** libstdc++ up to GCC 10, GLES 3.2, textures up to 8192 px, ETC2 and ASTC available, ~750 MB free RAM, SDL's A = the physical A button. Results in Phase 0.
+10. **Device facts:** measured in Phase 0 (results table there).
 
 ---
 
@@ -52,7 +50,7 @@ Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verif
 | ✅ `Screen::SetZoom`: minimum zoom **50 %** (upstream: 100 %). The logical UI is `RAW × 100 / zoom`. | 640×480 at 60 % zoom → 1066×800 logical ≥ 1024×768. |
 | ✅ `source/image/KtxFile.cpp` + `Etc2RGBA.h`: loads `.ktx` (ETC2 RGBA, `0x9278`) on every platform, not only Android. Tool `android/app/jni/src/texture_tool/` (etc2comp) converts PNG → KTX. The repo already holds **3394 `.ktx` = 299 MB** in `android/app/src/main/assets/endless-sky-data/images/`, and the sounds as **mp3 (3.4 MB** against 45 MB of wav). | Reuse the Android asset pipeline: less VRAM and a smaller package. |
 | ✅ The Android build uses neither avif nor FLAC (its `jni/CMakeLists.txt` builds png, jpeg, openal-soft 1.22, SDL2 2.0.20 and minizip). | avif/FLAC could be dropped from the port if they get in the way. |
-| ✅ No on-screen keyboard (Android uses the system IME). | Text entry (pilot name, renaming ships) needs a solution. See Phase 4. |
+| ✅ No on-screen keyboard (Android uses the system IME). | The port draws its own (`patches/0011`). |
 
 ### 1.3 PortMaster (AGENTS.md and the PR template, read 2026-12-06)
 
@@ -107,30 +105,27 @@ Source: `~/Library/CloudStorage/OneDrive-uptc.edu.co/Documentos/R&D Personal/Tri
 **Git repository `EndlessSky-ARM-Port`** (decided 2026-12-06): public on GitHub, account `mandresve`, GPL-3.0. The local copy is **this OneDrive folder**. So OneDrive doesn't sync hundreds of MB, the repo holds only light files (plan, packaging, patches, scripts). endless-mobile's sources and the build live **outside OneDrive**, in `~/dev/endlesssky-port/`, and the exact starting commit is pinned in `UPSTREAM`.
 
 ```
-~/Library/CloudStorage/OneDrive-uptc.edu.co/Desktop/test/   ← git repo EndlessSky-ARM-Port (GitHub: mandresve)
-├── PLAN.md                             this file
-├── README.md                           repository overview
-├── LICENSE                             GPL-3.0
+EndlessSky-ARM-Port/                    ← this git repo (OneDrive; GitHub: mandresve)
+├── PLAN.md, CLAUDE.md, README.md, LICENSE (GPL-3.0)
 ├── UPSTREAM                            endless-mobile repo, branch, release and commit (release 64 = e97bd6d0)
-├── CLAUDE.md                           rules and commands (created in Phase 1)
-├── Makefile                            image | src | patches | build | check-bin | shell (later: assets | port | check)
-├── docker/Dockerfile                   build image (Ubuntu 20.04 arm64, g++-10)
+├── Makefile                            image | src | patches | build | check-bin | stage | port | shell
+├── docker/                             build image (Ubuntu 20.04 arm64, g++-10); preview/ (Xvfb + Mesa)
 ├── patches/                            `git format-patch` series on top of UPSTREAM: the port's changes to the game
-├── port/                               Endless Sky.sh, port.json, gameinfo.xml, README.md, endlesssky.ini,
-│                                       screenshot.png, cover.png, licenses/
-├── probe/                              probe.sh (platform probe over SSH), glesinfo.c, padtest/ (dev-only port)
-├── tools/                              check_catalog.sh, later port_zip.py (🔁 from 0rbe) and check_port.sh
-└── docs/                               BUILD.md, PORTMASTER.md, CHANGELOG.md, logs/ (decisions and device logs)
+├── port/                               Endless Sky.sh, endlesssky.ini, port.json, gameinfo.xml, README.md,
+│                                       screenshot.png, licenses/, plugin/help.txt, controller extras.txt
+├── probe/                              probe.sh, glesinfo.c, memlog.sh, padtest/ (dev-only port)
+├── tools/                              check_catalog.sh, make_layout.py, port_zip.py, preview.sh, vpad.py
+└── docs/                               BUILD.md, TESTING.md, testing-discord.md, logs/ (execution and device logs)
 
 ~/dev/endlesssky-port/                  ← LOCAL, outside OneDrive and outside the repo
-├── endless-mobile/                     endless-mobile clone at the UPSTREAM commit, local branch `portmaster`
-│                                       (`make patches` exports its commits to patches/; `make src` re-applies them)
+├── endless-mobile/                     clone at the UPSTREAM commit, local branch `portmaster`
 ├── build/                              CMake output (inside the container)
 ├── bin/                                small tools built for the device (glesinfo)
+├── backup/                             copies of the Brick's conf/ before deleting it
 └── out/                                assembled port: out/endlesssky/ (PR folder) and out/endlesssky.zip
 ```
 
-Flow: changes to the game are commits on the `portmaster` branch of the local clone. `make patches` exports them to the repo, and `make src` rebuilds the clone from `UPSTREAM` + `patches/` (this also serves the "Compile" section of the PortMaster README). The `~/dev` paths can be changed through `Makefile` variables.
+Flow: changes to the game are commits on the `portmaster` branch of the local clone; `make patches` exports them, `make src` rebuilds the clone from `UPSTREAM` + `patches/`.
 
 ---
 
@@ -144,16 +139,14 @@ Process and details: [`docs/TESTING.md`](docs/TESTING.md). The README's **Tested
 record of what has actually run; it is updated with every device result (ours or a tester's), and nothing untested
 is ever listed as working.
 
-- [x] **Startup diagnostics patch** (`patches/0026`, `0028`, 2026-12-08: controller name / GUID / raw buttons /
-      mapping; SDL version and video driver, display / window / drawable size, UI zoom, GL vendor / renderer /
-      version / max texture, RAM. Not yet: peak memory, re-print on resize). Planned: one block in `log.txt` with game version, RAM total/available,
-      SDL compiled/linked version and drivers, display mode / window / drawable size and aspect, UI zoom, GL vendor /
-      renderer / version / max texture / ETC2, and every pad's name, GUID and mapping. Re-printed on window resize.
+- [x] **Startup diagnostics** (`patches/0026`, `0028`): controller name / GUID / raw buttons / mapping; SDL version
+      and video driver, display / window / drawable size, UI zoom, GL vendor / renderer / version / max texture, RAM.
+      Not yet: peak memory, re-print on window resize.
 - [ ] **`ES_DEBUG_INPUT=1`** logs every controller event (Phase 4).
 - [x] **No device or CFW branches**, in the game or the script (kept so far; the Brick's F1/F2 are data in
       `port/controller extras.txt`, matched by GUID and raw button count); capabilities are detected (screen size, GL limits,
       RAM, pad features). The Brick's own data (e.g. `ANALOG_STICKS=0`) shows why.
-- [x] **Controls work with the minimum pad, the Brick Pro's** (pad-only audit of every screen, patches 0017–0026): D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog sticks** (owner, 2026-12-08: the game has too many actions for less). L3/R3 and Guide are extras. Accept/back follow SDL's `a`/`b` (Phase 4).
+- [x] **Controls work with the minimum pad, the Brick Pro's** (pad-only audit of every screen, patches 0017–0026): D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog sticks** (owner, 2026-12-08). L3/R3 and Guide are extras. Accept/back follow SDL's `a`/`b`.
 - [ ] **Screen shapes**: 4:3, 16:9, 1:1 and 3:2 checked on the Mac before testers (Phase 5), including a window that
       changes size after start (sway).
 - [ ] **Memory**: defaults that fit 1 GB without per-device switches (Phase 3); more RAM just means less culling.
@@ -220,8 +213,8 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 
 - [x] Assemble `endlesssky/` (`make stage`) with the binary and `gamedata/` = `data/`, `images/` (original PNGs for now), `sounds/`, `shaders/`, `credits.txt` and `keys.txt` from the endless-mobile tree.
 - [x] Launch with a minimal `.sh` (🔁 `0RBE.sh`): `./endlesssky.aarch64 --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"` → `port/Endless Sky.sh`.
-- [ ] Record in `docs/logs/`: load time, peak RSS (`/proc/<pid>/status` → `VmHWM`), `conf/errors.txt`, FPS ("Toggle performance info" command, F3 in `keys.txt`; map it to a temporary button).
-- [ ] Check the log for GLES shader errors. The GE8300 is strict about `precision`.
+- [x] Record load time, peak RSS and `conf/errors.txt` in `docs/logs/` (FPS: Phase 6).
+- [x] No GLES shader errors on the GE8300.
 
 **Done when:** it reaches the main menu and a game can be started (even if it runs out of memory later). If it dies earlier, the log says why.
 
@@ -230,23 +223,16 @@ Goal: measure on the Brick Pro what the plan takes for granted, before choosing 
 the loading screen, then **the kernel kills it for lack of memory** while it loads images: run 1 at 442 MB anon RSS
 with `MemAvailable` down from 770 MB to 133 MB (the rest is GPU/driver memory outside the RSS); run 2, with
 endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 451 MB and the system thrashed for
-~2 minutes (load 20) before the kill. 1.1 GB on the exFAT SD (128 KB clusters, ~7000 files). → Phase 3 now; the
-"Done when" above is retried with KTX images.
+~2 minutes before the kill. → Phase 3; with KTX images the "Done when" above is met.
 
 ### Phase 3 — Memory and assets (2–4 days; critical)
 
-- [x] **First experiment (from Phase 2):** images = Android's prebuilt `.ktx` (one file per sprite, 291 MB), sounds = Android's mp3 plus the 49 sounds that only exist as wav; measure peak memory. Then, if still short: apply endless-mobile's Android low-RAM default ("Reduce large graphics" when RAM < 4 GB) on Linux too, and fewer loader threads (`--tq-threads`).
-  **Result (2026-12-06, `docs/logs/brick-phase3-ktx-run1.txt`): it reaches the main menu** in ~10 s; at the menu
-  the game holds 404 MB RSS (peak 427 MB) and `MemAvailable` stays at ~90 MB — below the 100 MB target before even
-  starting a game. The owner could drive the menu with the stick; the D-Pad should work there too (Phase 4).
-  Next: measure in flight / landed / map; then the low-RAM defaults and fewer loader threads below.
-- [ ] Build `texture_tool` (etc2comp) for the host (Mac or container) and generate ETC2 `.ktx` files for **all** images of the pinned tree. Quick alternative: copy the 3394 `.ktx` already generated in `android/app/src/main/assets/endless-sky-data/images/`, checking they match the same commit.
-- [ ] Sounds: use the Android build's mp3 files (3.4 MB) instead of the wav files (45 MB), if endless-mobile's desktop loader accepts them ⚠️ (libmad is linked).
+- [x] **Assets from the Android build** (`make stage`): images = its prebuilt `.ktx` (one file per sprite, 291 MB), sounds = its mp3 plus the 49 sounds that only exist as wav. **Reaches the main menu** in ~10 s (2026-12-06, `docs/logs/brick-phase3-ktx-run1.txt`).
+- [x] Measured: menu 404 MB RSS / `MemAvailable` ~90 MB; landed ~407 / ~91 MB; in flight 417 MB (peak 428) / 71 MB (`docs/logs/brick-beta-checklist.txt`). Not yet: map, large battles.
+- [ ] Lower it: endless-mobile's Android low-RAM default ("Reduce large graphics" when RAM < 4 GB) on Linux too, fewer loader threads (`--tq-threads`).
 - [ ] Sprites larger than `GL_MAX_TEXTURE_SIZE` on other GPUs: split or downscale them in the asset step.
 - [ ] Port defaults (a code patch, not the script): `Defer loading images` on, VSync on, UI zoom from the resolution (Phase 5), no expensive effects ⚠️ (review the graphics options in `Preferences.cpp`).
-- [ ] Measure again: RSS + GPU memory (on the A133P VRAM comes out of RAM; watch `MemAvailable` before and during play) in four scenarios: menu, a system with many ships, landing (landscape + shop) and the map open.
 - [ ] If still tight: fewer preloaded landscapes (20 → 5), a smaller thumbnail cache, earlier `CullOldImages`.
-- [ ] `make assets`: a reproducible script (PNG → KTX, wav → mp3 if needed, copy `data/`, `shaders/` and `credits.txt`) producing `out/endlesssky/gamedata/`.
 
 **Done when:** 30 minutes of play on the Brick Pro (several jumps, landings, shop, map) without running out of memory, with `MemAvailable` > 100 MB at the worst moment, and a data package ≤ ~320 MB.
 
@@ -254,44 +240,18 @@ endless-mobile's crash recovery forcing "Reduce large graphics = all", reached 4
 
 Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by PortMaster's controller mapping.
 
-- [x] **D-Pad must move the selection in menus** (`patches/0004`: unhandled D-Pad presses move the gamepad cursor like the stick; to verify on the device) (owner, 2026-12-06: the menu was driven with the stick; check whether the D-Pad works there and fix it if not).
-- [x] **Every button reachable with the gamepad cursor** (pad-only audit with the virtual controller, 2026-12-08,
-  patches 0017–0026; boarding, hailing and conversation choices not yet seen in a real game). Panels that only handle mouse clicks have no zones, so the cursor can't select their buttons. Found: dialogs (shipyard help OK) → `patches/0005`; Preferences rows → `patches/0006` (2026-12-08). Go through every panel (shop, outfitter, map, missions, info, preferences, boarding, hail) and add zones where missing.
+- [x] **D-Pad moves the selection in menus** (`patches/0004`).
+- [x] **Every button reachable with the gamepad cursor**: panels that only handle mouse clicks get cursor zones (patches 0005, 0006, 0009, 0010, 0017–0026; pad-only audit with the virtual controller). Not yet seen in a real game: boarding, hailing, conversation choices.
 - [x] Check that the Brick Pro shows up as a game controller in the game and that A is the right-hand button (🔁 0rbe's checklist; ✅ true for SDL itself in Phase 0).
-- [x] Review endless-mobile's default pad bindings (final defaults: README → Controls; the table below was the
-  first proposal) (`keys.txt` / `Command.cpp`, `controller_button` and `controller_trigger`) and set the **port's mapping** (a proposal, to be validated by playing):
-
-  | Button | In flight | In menus and panels |
-  |---|---|---|
-  | Left stick / **D-pad** | turn (left/right), thrust (up), reverse (down) | move the gamepad cursor (jumping) |
-  | Right stick | ⚠️ view zoom / look | scroll lists |
-  | A | land / interact | accept |
-  | B | afterburner | back / cancel |
-  | X | hyperspace jump | — |
-  | Y | **radial menu** (scan, hail, board, fleet orders, cloak, fighters) | — |
-  | R2 | primary weapon | — |
-  | L2 | secondary weapon | — |
-  | R1 | next target / nearest hostile (long press) | next tab |
-  | L1 | select secondary weapon | previous tab |
-  | Select | star map | — |
-  | Start | main menu / pause | — |
-  | Menu (Guide) | **don't use**: SDL can't see it on the Brick (raw button 15, unmapped) | — |
-  | L3 / R3 | autopilot / deploy fighters | — |
-  | Select + Start | quit (gptokeyb2) | quit |
-
-  Requirement (changed by the owner, 2026-12-08): **the minimum pad is the Brick Pro's, with two analog sticks** — the game has too many actions for a D-pad-only device. L3/R3 and Menu still can't be essential. Done: D-pad flies (`patches/0013`), B boards, L1 radial menu (fleet, fighters, hail, cloak, fast-forward); right stick scrolls text (`0012`); L1/R1 page through conversations (`0014`).
-- [x] **Text entry — (1) done in `patches/0003` (random pre-filled name from the game's `human names` / `family names` phrases; ✅ verified on the Brick 2026-12-06), (2) replaced by an in-game on-screen keyboard (`patches/0011`, 2026-12-08; previewed, not yet verified on the device; `Edit` fields still to cover). Original report — BLOCKER (owner, 2026-12-06): a new game asks for first and last name and nothing can be typed**, so no game can start with the pad. `ConversationPanel.cpp` requires both names (Enter with an empty field just calls `SDL_StartTextInput()`, which on Android opens the IME and here does nothing). Planned fix: (1) pre-fill a random default name so "accept" is enough, and (2) gptokeyb2's built-in `text_input` state in `endlesssky.ini` (up/down change the letter, right/A add it, left/B delete; entered with Start + Down when only a `.gptk` is used — check that the game doesn't also act on those presses). Options, in order:
-  1. Pre-fill random default names so "accept" is enough ⚠️ (check what the opening conversation's dialog does).
-  2. An on-screen keyboard panel for the pad (C++, an endless-mobile `Panel` that opens when a text field wants input and there is no keyboard). A good contribution to offer back to endless-mobile.
-  3. The CFW's on-screen keyboard, if any (not portable; last resort).
+- [x] Port's default bindings (README → Controls): D-pad flies (`patches/0013`), B boards, L1 radial menu, right stick scrolls text (`0012`), L1/R1 page through conversations (`0014`), Start = game menu, Select = map (`0016`). Menu/Guide is never bound (SDL can't see it on the Brick).
+- [x] **Text entry** (a new game asks for a name and nothing could be typed with the pad): a random pre-filled name (`patches/0003`) and an in-game on-screen keyboard for names and quantity boxes (`0011`, `0015`). Verified on the Brick.
 - [ ] gptokeyb2 `endlesssky.ini`: only the exit hotkey (Select+Start, `-x` mode ⚠️ read gptokeyb2's docs and code), no emulated keys, so no input arrives twice.
 - [x] Fallback for a wrong mapping: every game action can be rebound in Preferences → Controls (README →
   "Changing the buttons"). endless-mobile's raw mapping editor (`GamepadPanel`) is hidden with a controller
   (`patches/0020`); a wrong mapping is reported to PortMaster's `gamecontrollerdb.txt`.
-- [x] **Extra buttons** (owner, 2026-12-08): the TrimUI Brick's F1 / F2 (raw buttons 11 / 12, KEY_F1 / KEY_F2 on
-  the pad's input device) are added to the mapping as `paddle1` / `paddle2` from `port/controller extras.txt`;
-  optional, unbound by default, assignable in Preferences → Controls (`patches/0026`; verified with the virtual
-  controller, not yet on the device).
+- [x] **Extra buttons**: the TrimUI Brick's F1 / F2 (raw buttons 11 / 12) are added to the mapping as `paddle1` /
+  `paddle2` from `port/controller extras.txt`; unbound by default, assignable in Preferences → Controls
+  (`patches/0026`, `0031`; verified on the Brick).
 - [ ] Debugging: an `ES_DEBUG_INPUT=1` variable that dumps `GamePad::DebugEvents` to the log (🔁 `ORBE_DEBUG_INPUT`).
 - [ ] Hide the system mouse cursor while the pad is in use.
 
@@ -301,20 +261,17 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 - [x] Default UI zoom from the screen size (done differently, `patches/0007`, `0008`): 120 % by default, limited
   by a 780 px minimum logical width → measured in the preview 2026-12-08: 640×480 → 80 %, 720×720 → 90 %,
-  1024×768 and 1280×720 → 120 %. First plan, kept for reference: 1024×768 → 100 %; 640×480 → 60 %; 1280×720 → 90 %; 720×720 → 70 % (square: check the panels); 480×320 → 50 % (optional, probably unreadable).
+  1024×768 and 1280×720 → 120 %.
 - [ ] Check in the headless preview (`tools/preview.sh -s WxH`) that no panel is cut off at those sizes: shop,
   outfitter, map, missions, player info, conversation, preferences. 2026-12-08, pad-only at 640×480, 720×720 and
   1280×720: planet, job board, outfitter and main menu fit (job board fixed for 1280×720 in `patches/0029`; at
   640×480 the HUD's "no target" label shows under the Bank button). Still to check: map, info, conversation,
   preferences; 1920×1080 and 480×320.
 - [ ] Fullscreen: `SDL_WINDOW_FULLSCREEN_DESKTOP` and `pm_platform_helper` (sway/ROCKNIX). 0rbe's lesson: test 16:9 and 1:1 against **real SDL2**, not the Mac's `sdl2-compat`.
-- [ ] Readable text at 640×480: consider larger fonts instead of such a low zoom ⚠️ (ES's fonts are bitmaps: `images/font`).
-- [ ] **Readable text on the Brick (owner, 2026-12-08: too small at 100 %).** Decision: higher UI zoom plus narrower
-  layouts, not larger fonts. `patches/0007`: zoom limit from a 780 px minimum logical width (130 % at 1024×768,
-  80 % at 640×480). `tools/make_layout.py` → plugin `handheld_layout` (main menu, load, start conditions: side
-  panels from x = ±360 to ±255; landed planet screen). Owner, 2026-12-08: 120 % and the 18 px font read well →
-  defaults (`patches/0008`). Checked with `tools/preview.sh`; remaining: map, missions, info, hiring, boarding,
-  conversation, HUD.
+- [x] **Readable text on the Brick** (owner: too small at 100 %): 120 % UI zoom plus the `handheld_layout` plugin
+  (`tools/make_layout.py`: menu side panels, planet screen and its sub-panels moved in for 4:3) and a 16 px UI font
+  by default (`patches/0007`, `0008`, `0014`, `0032`).
+- [ ] Readable text at 640×480 (80 %): check on a device.
 
 **Done when:** screenshots of the main panels at 640×480, 1024×768, 1280×720 and 720×720 with nothing cut off, saved in `docs/shots/`.
 
@@ -329,43 +286,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 
 ### Phase 7 — PortMaster packaging (1–2 days)
 
-- [x] `port/Endless Sky.sh` (add no lines without a reason; **line 1 the shebang, then directly the PortMaster header, nothing in between**):
-  ```bash
-  #!/bin/bash
-
-  XDG_DATA_HOME=${XDG_DATA_HOME:-$HOME/.local/share}
-
-  if [ -d "/opt/system/Tools/PortMaster/" ]; then
-    controlfolder="/opt/system/Tools/PortMaster"
-  elif [ -d "/opt/tools/PortMaster/" ]; then
-    controlfolder="/opt/tools/PortMaster"
-  elif [ -d "$XDG_DATA_HOME/PortMaster/" ]; then
-    controlfolder="$XDG_DATA_HOME/PortMaster"
-  else
-    controlfolder="/roms/ports/PortMaster"
-  fi
-
-  source $controlfolder/control.txt
-  [ -f "${controlfolder}/mod_${CFW_NAME}.txt" ] && source "${controlfolder}/mod_${CFW_NAME}.txt"
-  get_controls
-
-  GAMEDIR="/$directory/ports/endlesssky"
-  BINARY="endlesssky.${DEVICE_ARCH}"
-
-  cd "$GAMEDIR"
-  > "$GAMEDIR/log.txt" && exec > >(tee "$GAMEDIR/log.txt") 2>&1
-
-  mkdir -p "$GAMEDIR/conf"
-  export SDL_GAMECONTROLLERCONFIG="$sdl_controllerconfig"
-  $ESUDO chmod +x "$GAMEDIR/$BINARY"
-
-  $GPTOKEYB2 "$BINARY" -c "./endlesssky.ini" &
-  pm_platform_helper "$GAMEDIR/$BINARY"
-  ./$BINARY --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"
-
-  pm_finish
-  ```
-  If libraries must be bundled: `export LD_LIBRARY_PATH="$GAMEDIR/libs.${DEVICE_ARCH}:$LD_LIBRARY_PATH"`. Before settling the script, compare it with a recent native port (e.g. a C++/GLES one) in PortMaster's repo.
+- [x] `port/Endless Sky.sh`: the PortMaster header first (nothing between it and the shebang), `get_controls`, gptokeyb2 with `endlesssky.ini`, `pm_platform_helper`, `--resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`, `pm_finish`.
 - [x] Final layout (`make stage` + `make port`; `port.json`, `gameinfo.xml`, `README.md`, `licenses/` in `port/`):
   ```
   endlesssky/                         (PR folder: ports/endlesssky/)
@@ -387,16 +308,16 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
   ```
   Saves go in `endlesssky/conf/` (`saves/`, `preferences.txt`, `keys.txt`, `errors.txt`).
 - [x] Files > 90 MB: check `gamedata/` (none; `make port` checks it). The `.ktx` files are separate files (none over 90 MB ⚠️), so `build_data.py` shouldn't be needed.
-- [x] `make port` (🔁, 2026-12-08; `shellcheck` and image-size checks still to add): assembles `out/endlesssky/`, validates (CRLF, JSON, **the first non-empty line after the shebang starts with `XDG_DATA_HOME=`**, `shellcheck -S error`, `find -type l`, image sizes, files > 90 MB, `readelf` NEEDED) and writes `out/endlesssky.zip` with `tools/port_zip.py`.
+- [x] `make port` (🔁): checks CRLF, the script header, `port.json`, symlinks, files > 90 MB and stray files, writes `out/endlesssky.zip` and checks its layout. Still to add: `shellcheck -S error`, screenshot size.
 - [ ] Run the official checks on a PortMaster-New clone (🔁 as in 0rbe): `python3 tools/build_release.py --do-check` and `--quick-build endlesssky`, and `build_gameinfo.py`.
-- [x] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB (`pngquant`). Done 2026-12-08: in flight, 61 KB.
+- [x] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB: in flight, 61 KB.
 
 **Done when:** `build_release.py --do-check` is clean, and the zip installed through `autoinstall` on the Brick Pro starts, saves and quits with Select+Start.
 
 ### Phase 8 — Multi-CFW testing and PR (1–3 weeks, depends on testers)
 
 - [ ] Test on the Brick Pro with PortMaster on the firmwares the owner has (TrimUI stock, Knulli, muOS…). Never present as tested what hasn't been.
-- [x] Testing thread in `#testing-n-dev` (🔁 `testing-discord.md` template), asking explicitly for: rk3326 (640×480, Mali G31 GLES: **is 1 GB of RAM enough?**), h700 (RG35XX: 640×480, Mali G31), rk3566 (Mali G52, Panfrost and Libmali), sd865 (ROCKNIX, Adreno/Wayland) and square 720×720 screens. PortMaster requires this before accepting the PR. Opened 2026-12-08 by the owner with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017
+- [x] Testing thread in `#testing-n-dev` (PortMaster requires it before accepting the PR), opened 2026-12-08 with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017 — wanted: rk3326 and h700 at 640×480 (**is 1 GB enough?**), rk3566 (Panfrost and Libmali), sd865 (ROCKNIX, Wayland), 720×720.
 - [ ] Decide from the results whether the port needs a restriction in `port.json`'s `reqs` (e.g. minimum RAM ⚠️ check whether PortMaster supports that) or a note in the README.
 - [ ] Fork `PortsMaster/PortMaster-New`, branch `endlesssky`, copy the folder, open the PR with the template, honestly marking which parts an AI wrote. **The owner opens it** (or I do, with explicit permission).
 - [ ] Maintain the PR: fixes go to the same PR; never close and reopen.
@@ -434,7 +355,7 @@ The GLES-without-GLVND CMake patch, the on-screen keyboard for pads, zoom by res
 4. **Device access** → **decided:** SSH to the Brick (`root@<ip>`, NXRedux 2.5.1).
 5. **Git/GitHub** → **decided:** own public repo `mandresve/EndlessSky-ARM-Port` with `patches/`. A fork of endless-mobile is only needed if improvements are offered to its author (Phase 9).
 6. **Prior contact** → **decided:** nobody is asked beforehand; work starts directly.
-7. **Language** → **decided:** every document and `.md` file is in English.
+7. **Language** → **decided:** every document and `.md` file is in English (CLAUDE.md rule 1).
 
 ---
 
@@ -443,7 +364,7 @@ The GLES-without-GLVND CMake patch, the on-screen keyboard for pads, zoom by res
 - `make build` with no new warnings · `readelf -d` with only the allowed NEEDED entries · `min_glibc` measured and recorded in `port.json`
 - Tested on the Brick Pro (anything that depends on the device stays "not verified" until the owner confirms it) · the device log saved in `docs/logs/`
 - `make port` + `build_release.py --do-check` clean
-- Documentation up to date, in English: `docs/CHANGELOG.md`, this PLAN.md (finished tasks marked) and `CLAUDE.md` if a command or pitfall changes
+- Documentation up to date, in English: the execution log in `docs/logs/`, this PLAN.md (finished tasks marked) and `CLAUDE.md`
 
 ---
 

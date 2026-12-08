@@ -42,16 +42,16 @@ make stage && make port    # the PortMaster folder and zip (see Package)
 
 ## Patches (`patches/`, branch `portmaster`)
 
-28 patches on endless-mobile release 64; each file's header explains its change. By topic:
+32 patches on endless-mobile release 64; each file's header explains its change. By topic:
 
 | Topic | Patches | What |
 |---|---|---|
 | Build | 0001, 0002 | Link GLESv2 directly (no GLVND on handhelds); build against SDL 2.0.20 headers |
 | Startup and diagnostics | 0003, 0027, 0028 | Random pre-filled pilot name; screenshots on `SIGUSR1`; display / GL / RAM lines in the log |
-| Screen | 0007, 0008, 0014, 0025 | Zoom in on 4:3 screens (120 % default), 16 px UI font by default (14/16/18), job board fits narrow screens |
+| Screen | 0007, 0008, 0014, 0025, 0029, 0032 | Zoom in on 4:3 screens (120 % default), 16 px UI font by default (14/16/18), job board fits narrow screens |
 | Every screen with the pad | 0004–0006, 0009, 0010, 0015, 0017–0019, 0023, 0024 | Cursor zones for dialogs, preferences, scenarios, gamerules, shops, fleet list, ship info, logbook; D-Pad drives lists |
 | Typing | 0011, 0015 | On-screen keyboard for names and quantity boxes |
-| Pad bindings and hints | 0012, 0013, 0016, 0020–0022, 0026 | D-Pad flies, right stick scrolls, Start / Select / L1 / R3, B goes back, radial menu with every command and fleet orders, pad-only Controls page, hints name pad buttons, F1 / F2 from `controller extras.txt` |
+| Pad bindings and hints | 0012, 0013, 0016, 0020–0022, 0026, 0030, 0031 | D-Pad flies, right stick scrolls, Start / Select / L1 / R3, B goes back, radial menu with every command and fleet orders, pad-only Controls page, hints name pad buttons, F1 / F2 from `controller extras.txt` |
 
 To change the game: commit on branch `portmaster` in `~/dev/endlesssky-port/endless-mobile`, then `make patches`
 and commit `patches/` here. `make src` rebuilds the clone from scratch with them.
@@ -78,7 +78,7 @@ make port     # adds port.json, gameinfo.xml, README.md, the screenshot and lice
 
 - NEEDED: `libSDL2-2.0.so.0`, `libGLESv2.so.2`, `libstdc++.so.6`, `libm.so.6`, `libgcc_s.so.1`, `libc.so.6`,
   `libpthread.so.0`, `libdl.so.2`, `ld-linux-aarch64.so.1` — only system libraries PortMaster allows.
-- Highest `GLIBC_2.29`, `GLIBCXX_3.4.26`, `CXXABI_1.3.9` (unchanged by every patch so far). About 5.6 MB stripped.
+- Highest `GLIBC_2.29`, `GLIBCXX_3.4.26`, `CXXABI_1.3.9`. About 5.7 MB stripped.
 - All 81 SDL functions it imports exist in SDL 2.0.20.
 
 ## Harmless messages

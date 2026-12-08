@@ -2,9 +2,9 @@
 
 The port is developed on one device (TrimUI Brick Pro), but PortMaster players use many: other SoCs and GPUs,
 other firmwares (CFWs), 4:3, 16:9, 1:1 and 3:2 screens, and controllers whose buttons are laid out and mapped
-differently. 0rbe taught that each of these breaks something the developer's device never shows (on a Retroid
-Pocket 5 with ROCKNIX the picture wasn't fullscreen on 16:9; a tester's re-zipped archive didn't autoinstall).
-This document says how the port is made ready for that, and how tester reports are handled.
+differently, and each breaks something the developer's device never shows (0rbe: not fullscreen on a 16:9
+ROCKNIX device; a re-zipped archive that didn't autoinstall). This document covers how the port prepares for that
+and how tester reports are handled.
 
 ## 1. What varies, and what the port must do about it
 
@@ -19,7 +19,7 @@ This document says how the port is made ready for that, and how tester reports a
 | Controller | built-in pads reported as Xbox 360 or vendor pads; Nintendo (A right) or Xbox (A bottom) labels; 0, 1 or 2 sticks; analog or digital L2/R2; no Guide button on some | SDL GameController API with PortMaster's mapping; **minimum: the Brick Pro's pad — D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analog sticks** (devices with fewer controls are not supported); L3/R3, F1/F2 and Guide only as extras; every game action can be rebound in Preferences → Controls; extra buttons a firmware's mapping leaves out come from `port/controller extras.txt` (by GUID and raw button count) | the diagnostics: pad name, GUID, raw button count and mapping |
 | Packaging | autoinstall zip, manual extraction, exFAT/FAT32/ext4 SD cards | no symlinks; script and folder at the zip root; data under `gamedata/` | `make port` checks (Phase 7) |
 
-Rules that follow from this (also in CLAUDE.md):
+Rules that follow from this:
 
 - **Never branch on the device or the CFW** (`CFW_NAME`, `DEVICE_NAME`, `ANALOG_STICKS`): they are unreliable (the
   Brick Pro reports `ANALOG_STICKS=0`) and PortMaster rejects it. Detect capabilities at run time instead (screen
@@ -34,9 +34,8 @@ Rules that follow from this (also in CLAUDE.md):
 
 ## 2. Diagnostics the port prints (so a tester's log is enough)
 
-A tester's `log.txt` answers "what device, what screen, what GPU, what pad, how much memory" without asking. The
-game prints at start (the format; the SDL version, texture size and GLES version shown are the Brick Pro's from
-Phase 0):
+A tester's `log.txt` answers "what device, screen, GPU, pad and memory" without asking. At start the game prints
+(values shown are the Brick Pro's):
 
 ```
 | I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux <kernel>.
@@ -46,9 +45,9 @@ gl: <GL_VENDOR> | <GL_RENDERER> | OpenGL ES 3.2 …; max texture 8192
 memory: RAM total <MB> MB, available <MB> MB
 ```
 
-A line `INFO: Controller extras for <guid>: …` means `port/controller extras.txt` added buttons to the mapping.
-Still to do (PLAN.md §4.0): peak memory, and `ES_DEBUG_INPUT=1` to log every controller event. Until then, ask
-which physical button did what.
+`INFO: Controller extras for <guid>: …` means `port/controller extras.txt` added buttons to the mapping. Not yet
+logged: peak memory and every controller event (`ES_DEBUG_INPUT=1`, PLAN.md §4.0); until then, ask which physical
+button did what.
 
 ## 3. Handling a report
 
@@ -63,14 +62,14 @@ which physical button did what.
 | Symptom | Usual cause | What to ask / do |
 |---|---|---|
 | Doesn't start, log mentions a `.so` or `GLIBC_`/`GLIBCXX_` | firmware libraries older than the binary needs | their CFW version; `ldd endlesssky.aarch64` output; consider a lower baseline |
-| Starts, then quits during loading; `dmesg` shows "Out of memory" | not enough RAM | RAM size; the `memory:` diagnostics; tune Phase 3 defaults |
+| Starts, then quits during loading; `dmesg` shows "Out of memory" | not enough RAM | RAM size; the `memory:` line; tune Phase 3 defaults |
 | Black screen, sound plays | GL context / driver (Panfrost vs Libmali) or shader rejected | the `gl:` line and `errors.txt`; try the other driver if the CFW offers it |
-| Picture not fullscreen, offset or stretched | window size changed after start (sway), or viewport assumptions | the `display:` lines, a photo; check resize handling |
+| Picture not fullscreen, offset or stretched | window size changed after start (sway), or viewport assumptions | the `sdl:` line (display / window / drawable), a photo; check resize handling |
 | UI cut off or text unreadable | screen shape / size vs UI zoom | resolution, a photo; adjust the zoom rule (Phase 5) |
-| Buttons do the wrong thing, A/B swapped | that device's SDL mapping | the `pad:` line and an `ES_DEBUG_INPUT=1` log; in-game remap; report the mapping to PortMaster |
-| Controller not detected | no mapping for that pad in PortMaster's database | the `pad:` line (GUID); `SDL_GAMECONTROLLERCONFIG` from the CFW |
+| Buttons do the wrong thing, A/B swapped | that device's SDL mapping | the `Added controller` line; in-game remap; report the mapping to PortMaster |
+| Controller not detected | no mapping for that pad in PortMaster's database | the GUID in the log; `SDL_GAMECONTROLLERCONFIG` from the CFW |
 | Exit hotkey doesn't work | gptokeyb2 hotkey on that CFW | which buttons they pressed; PortMaster's hotkey for the device |
-| No sound | OpenAL backend vs the CFW's audio (ALSA, PulseAudio, PipeWire) | `errors.txt`, the `sdl:` audio line |
+| No sound | OpenAL backend vs the CFW's audio (ALSA, PulseAudio, PipeWire) | `errors.txt` |
 | Slow | GPU/CPU or the firmware's CPU frequency cap | FPS (performance info), `scaling_max_freq` if they can read it |
 | Didn't install from `autoinstall` | the zip was re-compressed or has an extra folder | ask them to use the zip as downloaded |
 
@@ -84,7 +83,7 @@ start, as sway does.
 
 ## 5. Report template for testers
 
-To paste in the [Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017) (Phase 8) and in the README:
+For the [Discord testing thread](https://discord.com/channels/1122861252088172575/1579960924767523017):
 
 ```
 Device:            (e.g. Anbernic RG35XX H)
@@ -98,14 +97,14 @@ Files:             ports/endlesssky/log.txt and ports/endlesssky/conf/errors.txt
 
 ## 6. Screenshots on the device
 
-PortMaster wants screenshots captured on a real device. The game saves its next frame as a BMP in its config
-folder when it receives `SIGUSR1`, so no button is needed:
+PortMaster wants screenshots captured on a real device. On `SIGUSR1` the game saves its next frame as a BMP in
+`conf/`:
 
 ```sh
 ssh root@<ip> 'kill -USR1 $(pidof endlesssky.aarch64)'      # while the owner plays the scene
-# → ports/endlesssky/conf/screenshot-<n>.bmp (and "Saved …" in errors.txt)
+# → ports/endlesssky/conf/screenshot-<n>.bmp (and "Saved …" in log.txt)
 ```
 
 Copy the BMP to the Mac, then scale and compress it: `sips -s format png -z 480 640 shot.bmp --out port/screenshot.png`
-and `pngquant` until it is under 100 KB (without `pngquant`: Pillow, `resize((640, 480), LANCZOS)` then
-`quantize(256)` and `save(optimize=True)`; the first one came out at 61 KB). Delete the BMPs from the device afterwards.
+and `pngquant` until it is under 100 KB (or Pillow: `resize((640, 480), LANCZOS)`, `quantize(256)`,
+`save(optimize=True)`). Delete the BMPs from the device afterwards.
