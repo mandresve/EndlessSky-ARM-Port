@@ -139,3 +139,15 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner asked to reset the Brick's settings as for a first install. Backed up `conf/` (12 files, pilot "Jaina
   Osborne") to `~/dev/endlesssky-port/backup/brick-conf-2026-12-08/`, deployed binary (md5 a0dcda8f…) and plugin,
   deleted `conf/`.
+- Owner: menus selectable now; the start-scenario list and the Gamerules panel weren't. Both drew `ClickZone`
+  rows hit-tested only in `Click()`: `patches/0009` (StartConditionsPanel, visible entries as zones) and
+  `patches/0010` (GamerulesPanel, same as Preferences). Previewed at 120 %: both screens fit.
+- Owner asked for text entry; the firmware shows its own keyboard when it needs text. Searched the Brick: the
+  keyboard is part of `nextui.elf` (skins `bg-wifi-keyboard.png`, `search-keyboard-bg.png`), with no separate
+  program; PortMaster has none either, and calling it would be firmware-specific (rule 9). So: an in-game
+  keyboard, `patches/0011`. Lesson: the dialogs and the conversation panel read characters from `SDL_KEYDOWN`
+  (sym + shift), only `Edit` reads `SDL_TEXTINPUT`, so each key sends both, like a physical keyboard (first
+  version sent only text: Del worked, letters didn't). Preview with `ES_ONSCREEN_KEYBOARD=1` and mouse clicks:
+  delete and typing work in the pilot name. `tools/preview.sh` gained `wheel:N` and passes ES_ONSCREEN_KEYBOARD.
+- README.md starts with Endless Sky's own introduction (owner's request).
+- Deployed binary md5 466b1926… (conf kept).

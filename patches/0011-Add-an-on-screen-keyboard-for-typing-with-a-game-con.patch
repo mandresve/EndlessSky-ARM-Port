@@ -1,0 +1,408 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:28:39 -0500
+Subject: [PATCH 11/11] Add an on-screen keyboard for typing with a game
+ controller
+
+Linux handhelds have no physical keyboard and no system keyboard the game
+can call. Where Android would pop up its IME (dialogs with a text field, the
+pilot name fields), OnScreenKeyboard::Show() now also pushes a keyboard
+panel if a game controller is connected (or ES_ONSCREEN_KEYBOARD=1). Its
+keys send ordinary SDL key and text events to the panel below; B deletes,
+Y types a space, X toggles shift, Start presses enter. It closes when text
+input stops. Dialogs with a text field open it as soon as they show.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/CMakeLists.txt        |   2 +
+ source/ConversationPanel.cpp |  10 +-
+ source/DialogPanel.cpp       |   9 +-
+ source/OnScreenKeyboard.cpp  | 224 +++++++++++++++++++++++++++++++++++
+ source/OnScreenKeyboard.h    |  58 +++++++++
+ 5 files changed, 298 insertions(+), 5 deletions(-)
+ create mode 100644 source/OnScreenKeyboard.cpp
+ create mode 100644 source/OnScreenKeyboard.h
+
+diff --git a/source/CMakeLists.txt b/source/CMakeLists.txt
+index eacd6bc..d89a6a0 100644
+--- a/source/CMakeLists.txt
++++ b/source/CMakeLists.txt
+@@ -242,6 +242,8 @@ target_sources(EndlessSkyLib PRIVATE
+ 	NPCAction.h
+ 	News.cpp
+ 	News.h
++	OnScreenKeyboard.cpp
++	OnScreenKeyboard.h
+ 	OptionalInputDialogPanel.cpp
+ 	OptionalInputDialogPanel.h
+ 	OrderedMap.h
+diff --git a/source/ConversationPanel.cpp b/source/ConversationPanel.cpp
+index d8ffdae..cb6984b 100644
+--- a/source/ConversationPanel.cpp
++++ b/source/ConversationPanel.cpp
+@@ -15,6 +15,8 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ 
+ #include "ConversationPanel.h"
+ 
++#include "OnScreenKeyboard.h"
++
+ #include "text/Alignment.h"
+ #include "audio/Audio.h"
+ #include "BoardingPanel.h"
+@@ -188,7 +190,7 @@ void ConversationPanel::Draw()
+ 			if(side != choice)
+ 			{
+ 				AddZone(Rectangle(center, fieldSize), [this, side](){
+-					SDL_StartTextInput(); // trigger the keyboard if needed
++					OnScreenKeyboard::Show(GetUI()); // trigger the keyboard if needed
+ 					this->ClickName(side); });
+ 				continue;
+ 			}
+@@ -196,8 +198,8 @@ void ConversationPanel::Draw()
+ 			{
+ 				// If they click in the field that *is* selected, pop up the
+ 				// keyboard
+-				AddZone(Rectangle(center, fieldSize), [](){
+-					SDL_StartTextInput(); });
++				AddZone(Rectangle(center, fieldSize), [this](){
++					OnScreenKeyboard::Show(GetUI()); });
+ 			}
+ 
+ 			// Color selected text box, or flicker if user attempts an error.
+@@ -329,7 +331,7 @@ bool ConversationPanel::KeyDown(SDL_Keycode key, Uint16 mod, const Command &comm
+ 		{
+ 			// One of the fields is blank. pop up the keyboard, and try again
+ 			choice = !choice;
+-			SDL_StartTextInput();
++			OnScreenKeyboard::Show(GetUI());
+ 		}
+ 		else if((key == SDLK_RETURN || key == SDLK_KP_ENTER) && (firstName.empty() || lastName.empty()))
+ 			flickerTime = 18;
+diff --git a/source/DialogPanel.cpp b/source/DialogPanel.cpp
+index 0dd3743..9c68911 100644
+--- a/source/DialogPanel.cpp
++++ b/source/DialogPanel.cpp
+@@ -26,6 +26,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "text/FontSet.h"
+ #include "GameData.h"
+ #include "MapDetailPanel.h"
++#include "OnScreenKeyboard.h"
+ #include "PlayerInfo.h"
+ #include "Point.h"
+ #include "Preferences.h"
+@@ -255,6 +256,12 @@ void DialogPanel::Draw()
+ 	// Draw the input, if any.
+ 	if(AcceptsInput())
+ 	{
++		// A gamepad can't click the field: open the on-screen keyboard as soon
++		// as the dialog shows. Pressing the field opens it again if it was closed.
++		if(!hasInput)
++			OnScreenKeyboard::Show(GetUI());
++		AddZone(Rectangle(inputPos, Point(Width() - HORIZONTAL_PADDING, INPUT_HEIGHT)),
++			[this]() { OnScreenKeyboard::Show(GetUI()); });
+ 		hasInput = true;
+ 		FillShader::Fill(inputPos, Point(Width() - HORIZONTAL_PADDING, INPUT_HEIGHT), (flickerTime % 6 > 3) ? dim : back);
+ 		if(flickerTime)
+@@ -568,7 +575,7 @@ bool DialogPanel::Click(int x, int y, MouseButton button, int clicks)
+ 	if (hasInput)
+ 	{
+ 		// Clicked on edit field. popup touchscreen keyboard if needed.
+-		SDL_StartTextInput();
++		OnScreenKeyboard::Show(GetUI());
+ 	}
+ 
+ 	return true;
+diff --git a/source/OnScreenKeyboard.cpp b/source/OnScreenKeyboard.cpp
+new file mode 100644
+index 0000000..11ce9bd
+--- /dev/null
++++ b/source/OnScreenKeyboard.cpp
+@@ -0,0 +1,224 @@
++/* OnScreenKeyboard.cpp
++Copyright (c) 2026 by the Endless Sky PortMaster port contributors
++
++Endless Sky is free software: you can redistribute it and/or modify it under the
++terms of the GNU General Public License as published by the Free Software
++Foundation, either version 3 of the License, or (at your option) any later version.
++
++Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
++WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++PARTICULAR PURPOSE. See the GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License along with
++this program. If not, see <https://www.gnu.org/licenses/>.
++*/
++
++#include "OnScreenKeyboard.h"
++
++#include "Color.h"
++#include "shader/FillShader.h"
++#include "text/Font.h"
++#include "text/FontSet.h"
++#include "GameData.h"
++#include "Point.h"
++#include "Rectangle.h"
++#include "Screen.h"
++#include "UI.h"
++
++#include <SDL2/SDL.h>
++
++#include <cstdlib>
++#include <cstring>
++#include <vector>
++
++using namespace std;
++
++namespace {
++	// Only one keyboard is shown at a time.
++	bool isOpen = false;
++
++	// The character keys, one string per row.
++	const vector<string> ROWS = {
++		"1234567890",
++		"qwertyuiop",
++		"asdfghjkl'",
++		"zxcvbnm-.,",
++	};
++
++	const double KEY_WIDTH = 40.;
++	const double KEY_HEIGHT = 32.;
++	const double GAP = 4.;
++	const double MARGIN = 8.;
++	// The bottom row: shift, space, backspace, enter (in key widths).
++	const double SPECIAL_WIDTHS[] = {2., 4., 2., 2.};
++	const char *SPECIAL_LABELS[] = {"Shift (X)", "Space (Y)", "Del (B)", "OK (Start)"};
++
++	string Upper(const string &s)
++	{
++		string result = s;
++		for(char &c : result)
++			if(c >= 'a' && c <= 'z')
++				c = c - 'a' + 'A';
++		return result;
++	}
++}
++
++
++
++void OnScreenKeyboard::Show(UI &ui)
++{
++	SDL_StartTextInput();
++	// ES_ONSCREEN_KEYBOARD=1 shows it even without a controller (for testing).
++	const char *force = getenv("ES_ONSCREEN_KEYBOARD");
++	if(!isOpen && (SDL_NumJoysticks() > 0 || (force && *force == '1')))
++		ui.Push(new OnScreenKeyboard());
++}
++
++
++
++OnScreenKeyboard::OnScreenKeyboard()
++{
++	isOpen = true;
++	SetTrapAllEvents(false);
++	SetInterruptible(false);
++}
++
++
++
++OnScreenKeyboard::~OnScreenKeyboard()
++{
++	isOpen = false;
++}
++
++
++
++void OnScreenKeyboard::Step()
++{
++	// Whoever asked for text input is done with it.
++	if(!SDL_IsTextInputActive())
++		GetUI().Pop(this);
++}
++
++
++
++void OnScreenKeyboard::Draw()
++{
++	const Color &back = *GameData::Colors().Get("panel background");
++	const Color &keyBack = *GameData::Colors().Get("faint");
++	const Color &label = *GameData::Colors().Get("bright");
++	const Color &hint = *GameData::Colors().Get("medium");
++	const Font &big = FontSet::Get(18);
++	const Font &small = FontSet::Get(14);
++
++	const double rowWidth = ROWS[0].size() * (KEY_WIDTH + GAP) - GAP;
++	const double height = (ROWS.size() + 1) * (KEY_HEIGHT + GAP) - GAP;
++	const Point size(rowWidth + 2. * MARGIN, height + 2. * MARGIN);
++	const Point topLeft(-.5 * size.X(), Screen::Bottom() - size.Y());
++	FillShader::Fill(Rectangle::FromCorner(topLeft, size), back);
++
++	// The character keys. Zones are added in reverse so that the first key
++	// ("1") is the first zone, where the gamepad cursor starts.
++	Point rowStart = topLeft + Point(MARGIN, MARGIN);
++	vector<pair<Rectangle, string>> keys;
++	for(const string &row : ROWS)
++	{
++		for(size_t i = 0; i < row.size(); ++i)
++		{
++			string text(1, row[i]);
++			if(shift)
++				text = Upper(text);
++			Rectangle key = Rectangle::FromCorner(rowStart + Point(i * (KEY_WIDTH + GAP), 0.),
++				Point(KEY_WIDTH, KEY_HEIGHT));
++			FillShader::Fill(key, keyBack);
++			big.Draw(text, key.Center() - .5 * Point(big.Width(text), big.Height()), label);
++			keys.emplace_back(key, text);
++		}
++		rowStart += Point(0., KEY_HEIGHT + GAP);
++	}
++
++	// The special keys.
++	vector<Rectangle> special;
++	Point pos = rowStart;
++	for(size_t i = 0; i < 4; ++i)
++	{
++		double width = SPECIAL_WIDTHS[i] * (KEY_WIDTH + GAP) - GAP;
++		Rectangle key = Rectangle::FromCorner(pos, Point(width, KEY_HEIGHT));
++		FillShader::Fill(key, (i == 0 && shift) ? hint : keyBack);
++		string text = SPECIAL_LABELS[i];
++		small.Draw(text, key.Center() - .5 * Point(small.Width(text), small.Height()), label);
++		special.push_back(key);
++		pos += Point(width + GAP, 0.);
++	}
++
++	AddZone(special[3], [this]() { PressKey(SDLK_RETURN); });
++	AddZone(special[2], [this]() { PressKey(SDLK_BACKSPACE); });
++	AddZone(special[1], [this]() { Type(" "); });
++	AddZone(special[0], [this]() { shift = !shift; });
++	for(auto it = keys.rbegin(); it != keys.rend(); ++it)
++	{
++		const string text = it->second;
++		AddZone(it->first, [this, text]() { Type(text); });
++	}
++}
++
++
++
++bool OnScreenKeyboard::ControllerButtonDown(SDL_GameControllerButton button)
++{
++	if(button == SDL_CONTROLLER_BUTTON_B)
++		PressKey(SDLK_BACKSPACE);
++	else if(button == SDL_CONTROLLER_BUTTON_Y)
++		Type(" ");
++	else if(button == SDL_CONTROLLER_BUTTON_X)
++		shift = !shift;
++	else if(button == SDL_CONTROLLER_BUTTON_START)
++		PressKey(SDLK_RETURN);
++	else
++		return false;
++	return true;
++}
++
++
++
++// Send a character as a physical keyboard would: a key press (which the
++// dialogs and the conversation panel read), the text (which Edit fields read)
++// and the key release.
++void OnScreenKeyboard::Type(const string &text) const
++{
++	char c = text.empty() ? ' ' : text[0];
++	bool upper = (c >= 'A' && c <= 'Z');
++	SDL_Keycode key = upper ? c - 'A' + 'a' : c;
++
++	SDL_Event event{};
++	event.type = SDL_KEYDOWN;
++	event.key.state = SDL_PRESSED;
++	event.key.keysym.sym = key;
++	event.key.keysym.scancode = SDL_GetScancodeFromKey(key);
++	event.key.keysym.mod = upper ? KMOD_LSHIFT : KMOD_NONE;
++	SDL_PushEvent(&event);
++
++	SDL_Event textEvent{};
++	textEvent.type = SDL_TEXTINPUT;
++	strncpy(textEvent.text.text, text.c_str(), sizeof(textEvent.text.text) - 1);
++	SDL_PushEvent(&textEvent);
++
++	event.type = SDL_KEYUP;
++	event.key.state = SDL_RELEASED;
++	SDL_PushEvent(&event);
++}
++
++
++
++// Send a key press and release, as if made on a keyboard.
++void OnScreenKeyboard::PressKey(SDL_Keycode key) const
++{
++	SDL_Event event{};
++	event.type = SDL_KEYDOWN;
++	event.key.state = SDL_PRESSED;
++	event.key.keysym.sym = key;
++	event.key.keysym.scancode = SDL_GetScancodeFromKey(key);
++	SDL_PushEvent(&event);
++	event.type = SDL_KEYUP;
++	event.key.state = SDL_RELEASED;
++	SDL_PushEvent(&event);
++}
+diff --git a/source/OnScreenKeyboard.h b/source/OnScreenKeyboard.h
+new file mode 100644
+index 0000000..46ad56c
+--- /dev/null
++++ b/source/OnScreenKeyboard.h
+@@ -0,0 +1,58 @@
++/* OnScreenKeyboard.h
++Copyright (c) 2026 by the Endless Sky PortMaster port contributors
++
++Endless Sky is free software: you can redistribute it and/or modify it under the
++terms of the GNU General Public License as published by the Free Software
++Foundation, either version 3 of the License, or (at your option) any later version.
++
++Endless Sky is distributed in the hope that it will be useful, but WITHOUT ANY
++WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
++PARTICULAR PURPOSE. See the GNU General Public License for more details.
++
++You should have received a copy of the GNU General Public License along with
++this program. If not, see <https://www.gnu.org/licenses/>.
++*/
++
++#pragma once
++
++#include "Panel.h"
++
++#include <string>
++
++class UI;
++
++
++
++// A keyboard drawn at the bottom of the screen for typing with a game
++// controller, on devices that have no physical keyboard and no system on-screen
++// keyboard (Linux handhelds). It doesn't trap events: its keys send ordinary
++// SDL text and key events, which reach the panel below it as if typed. It
++// closes itself when text input stops.
++//
++// Controls: move with the D-Pad or the stick and press A on a key, or use
++// B = backspace, Y = space, X = shift, Start = enter.
++class OnScreenKeyboard : public Panel {
++public:
++	// Start text input and, if a game controller is connected, show the
++	// keyboard on the given UI. Call this where Android would pop up its IME.
++	static void Show(UI &ui);
++
++	OnScreenKeyboard();
++	virtual ~OnScreenKeyboard() override;
++
++	virtual void Step() override;
++	virtual void Draw() override;
++
++
++protected:
++	virtual bool ControllerButtonDown(SDL_GameControllerButton button) override;
++
++
++private:
++	void Type(const std::string &text) const;
++	void PressKey(SDL_Keycode key) const;
++
++
++private:
++	bool shift = false;
++};

@@ -51,8 +51,19 @@ continue from what is in this repository alone. Read, in this order:
   compact_layout's "planet (small screen)", dialog centred). Preview at 120 %: planet, trading, bank, shipyard,
   outfitter fit. The Brick's `conf/` was backed up to `~/dev/endlesssky-port/backup/brick-conf-2026-12-08/` and
   **deleted** (owner's request: start as a first install to check nothing else changed); binary md5 a0dcda8f….
-  Next: owner's first-install check; then the panels not yet previewed (map, missions, info, hiring, boarding,
-  conversation, HUD in flight).
+  Owner: menus selectable; the start-scenario list ("New Pilot") and the Gamerules rows weren't →
+  `patches/0009`, `0010` (rows as zones; previewed, deployed, not yet verified).
+  **On-screen keyboard** (`patches/0011`, `source/OnScreenKeyboard.*`): the firmware's keyboard lives inside
+  `nextui.elf` (Wi-Fi menu) and can't be called by a port, so the game draws its own. It opens where Android pops up
+  its IME (dialog text fields as soon as they show, the pilot name fields when pressed), if a controller is
+  connected or `ES_ONSCREEN_KEYBOARD=1`; keys send SDL key + text events; B = delete, Y = space, X = shift,
+  Start = enter. Previewed (typing and delete work in the name fields), deployed (md5 466b1926…), **not yet verified
+  on the device**. Not covered yet: `Edit` fields (shop/trade quantity boxes) — they call `SDL_StartTextInput` in
+  `Edit::OnFocus` and have no zones. Known: the conversation panel sits left of centre at 120 %, and its name
+  labels overlap the fields.
+  README.md now starts with Endless Sky's own introduction (owner's request), then "About this port".
+  Next: owner's device check of the keyboard; then the panels not yet previewed (map, missions, info, hiring,
+  boarding, HUD in flight).
 - The test copy of the port is on the Brick's SD card (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`,
   1.1 GB); remove it when testing ends unless the owner wants to keep it.
 - Phases 4–8: not started (compatibility support, §4.0, runs across them).

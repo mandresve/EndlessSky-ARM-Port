@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Tue, 8 Dec 2026 10:18:13 -0500
+Subject: [PATCH 09/11] StartConditionsPanel: make the start scenarios
+ selectable with the gamepad cursor
+
+The list was only hit-tested in Click(); each visible entry is now also a
+zone that selects it, like a click.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/StartConditionsPanel.cpp | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/source/StartConditionsPanel.cpp b/source/StartConditionsPanel.cpp
+index c047430..e762ba5 100644
+--- a/source/StartConditionsPanel.cpp
++++ b/source/StartConditionsPanel.cpp
+@@ -147,6 +147,15 @@ void StartConditionsPanel::Draw()
+ 
+ 		const auto name = DisplayText(it->GetDisplayName(), Truncate::BACK);
+ 		font.Draw(name, pos + entryTextPadding, (isHighlighted ? bright : medium).Transparent(opacity));
++
++		// Make the entry a zone too, so the gamepad cursor can select it
++		// (only Click() hit-tested the list). Same action as a click.
++		if(opacity > 0.)
++			AddZone(zone, [this, it]() {
++				if(startIt != it)
++					Select(it);
++				UI::PlaySound(UI::UISound::NORMAL);
++			});
+ 	}
+ }
+ 

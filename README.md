@@ -1,4 +1,21 @@
-# Endless Sky for PortMaster (EndlessSky-ARM-Port)
+# Endless Sky
+
+Explore other star systems. Earn money by trading, carrying passengers, or completing missions. Use your earnings to
+buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates. Take sides in a civil
+war. Or leave human space behind and hope to find some friendly aliens whose culture is more civilized than your
+own...
+
+Endless Sky is a sandbox-style space exploration game similar to Elite, Escape Velocity, or Star Control. You start
+out as the captain of a tiny spaceship and can choose what to do from there. The game includes a major plot line and
+many minor missions, but you can choose whether you want to play through the plot or strike out on your own as a
+merchant or bounty hunter or explorer.
+
+See the [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual) for more information, or
+the [home page](https://endless-sky.github.io/) for screenshots and the occasional blog post.
+
+*(Introduction from [Endless Sky's README](https://github.com/endless-sky/endless-sky#readme).)*
+
+## About this port (EndlessSky-ARM-Port)
 
 A port of **[Endless Sky](https://github.com/endless-sky/endless-sky)** — the free, open-source space exploration,
 trading and combat game — to ARM64 handhelds through **[PortMaster](https://portmaster.games/)**. It is developed
@@ -8,9 +25,9 @@ The port is built from **[endless-mobile](https://github.com/thewierdnut/endless
 adds gamepad play, a UI zoom for small screens and ETC2-compressed textures to Endless Sky. Packaged for PortMaster
 by M.A. Vélez-Guerrero ([@mandresve](https://github.com/mandresve)).
 
-> **Status: in development — not released yet.** Phases 0–1 are done (device probe, build environment). Phase 2
-> (first start on the Brick Pro) is under way: with compressed textures the game reaches its main menu, with
-> little memory to spare.
+> **Status: in development — not released yet.** The game runs on the TrimUI Brick Pro: a new pilot can be
+> created and played with the pad, with a larger UI (120 % zoom, 4:3 menu layouts) and an on-screen keyboard.
+> Controls, memory and the remaining screens are being worked on.
 > See [PLAN.md](PLAN.md) for the roadmap and [Tested platforms](#tested-platforms) for what has actually run.
 
 ## Screenshots

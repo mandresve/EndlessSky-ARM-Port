@@ -5,7 +5,8 @@
 #
 #   tools/preview.sh [-s WxH] [-z ZOOM] [-c CONFDIR] NAME [STEP ...]
 #
-# A STEP is either `key:<xdotool key>` (e.g. key:p, key:Escape), `click:X,Y` (window pixels), `wait:SECONDS` or
+# A STEP is either `key:<xdotool key>` (e.g. key:p, key:Escape), `click:X,Y` (window pixels), `wheel:N` (scroll N notches
+# down, negative: up), `wait:SECONDS` or
 # `shot:NAME` (saves $WORK/preview/shots/NAME.png). The game starts with a fresh config unless -c names a config
 # directory under $WORK (kept between runs, so a saved pilot can be reused). -z sets the UI zoom (default: the game's).
 set -eu
@@ -41,7 +42,7 @@ W=${SIZE%x*}
 H=${SIZE#*x}
 STEPS=$*
 docker run --rm -v "$WORK":"$WORK" -e WORK="$WORK" -e W="$W" -e H="$H" -e CONF="$CONF" -e STEPS="$STEPS" \
-	-e NAME="$NAME" endlesssky-preview:jammy sh -c '
+	-e NAME="$NAME" -e ES_ONSCREEN_KEYBOARD="${ES_ONSCREEN_KEYBOARD:-}" endlesssky-preview:jammy sh -c '
 	GAME="$WORK/out/endlesssky/endlesssky"
 	Xvfb :1 -screen 0 "${W}x${H}x24" >/dev/null 2>&1 &
 	export DISPLAY=:1 SDL_VIDEO_X11_FORCE_EGL=1 LIBGL_ALWAYS_SOFTWARE=1
@@ -57,6 +58,8 @@ docker run --rm -v "$WORK":"$WORK" -e WORK="$WORK" -e W="$W" -e H="$H" -e CONF="
 		case $step in
 			key:*) xdotool key --window "$WIN" "${step#key:}"; sleep 1 ;;
 			click:*) xy=${step#click:}; xdotool mousemove --window "$WIN" "${xy%,*}" "${xy#*,}" click 1; sleep 1 ;;
+			wheel:*) n=${step#wheel:}; b=5; [ "$n" -lt 0 ] && { b=4; n=$((-n)); }
+				xdotool mousemove --window "$WIN" $((W / 2)) $((H / 2)) click --repeat "$n" --delay 50 "$b"; sleep 1 ;;
 			wait:*) sleep "${step#wait:}" ;;
 			shot:*) import -window root "$WORK/preview/shots/${step#shot:}.png"; echo "shot ${step#shot:}" ;;
 		esac
