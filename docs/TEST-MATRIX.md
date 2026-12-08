@@ -57,10 +57,10 @@ your screen, GPU, memory and controller, so we can usually tell what happened fr
 
 ## 2. Reports
 
-| Device | Firmware | Screen | Build | 1 Starts | 2 Read | 3 Controls | 4 Plays | 5 Stays up | 6 Sound, saves | Extras | Source / notes |
+| Device | Firmware | Screen | Build | 1 Starts | 2 Read | 3 Controls | 4 Plays | 5 Stays up | 6 Sound, saves | Extras | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
-| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | ⬜ | tester, Discord thread, 2026-12-08: "it worked well i can read it saved" (sound not mentioned) |
+| Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | ⬜ | tester, 2026-12-08; `docs/logs/testers/2026-12-08-rp5-rocknix.txt` |
 
 ## 3. Screen sizes
 
