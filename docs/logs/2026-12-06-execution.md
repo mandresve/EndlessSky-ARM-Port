@@ -294,3 +294,6 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   checkboxes follow the same list.
 - Owner: add what was tested on their console to the PR lists as extra items: NXRedux (TrimUI Brick Pro) under
   CFW Tests, 1024x768 under Resolution Tests, both ticked.
+- Owner: simplify the Discord first post and add the testing matrix. docs/testing-discord.md now has one short
+  first post (beta 2, link to docs/TEST-MATRIX.md, files to attach) instead of the two-part draft; controls are in
+  the README.

@@ -1,73 +1,31 @@
 # Discord testing thread — draft
 
-For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). **Posted 2026-12-08 (beta 1):**
+For PortMaster's `#testing-n-dev` channel (PLAN.md Phase 8). **Posted 2026-12-08 (beta 1), simplified for beta 2:**
 https://discord.com/channels/1122861252088172575/1579960924767523017
 For each new beta, post a short update in the same thread (template at the end) and point the links below at the
 new release, so the first post stays correct. The owner posts.
 
-Discord cuts a message at 2000 characters, so the post is in **two parts**: paste part 1 as the thread's first
-message and part 2 as the next one. Copy only what is between the `---` lines.
+The first post is one message (Discord cuts at 2000 characters). Copy only what is between the `---` lines.
 
-## Part 1 — what it is, and how to get it
+## First post
 
 ---
-
-# 🚀 Endless Sky — testing thread
 
 Hi everyone! I'd love some help testing a port of **Endless Sky** 🌌
 
-**What's Endless Sky?**
-A free, open-source sandbox space game, in the spirit of *Escape Velocity*, *Elite* and *Star Control*. You start as the captain of a tiny ship, then trade, carry passengers, take missions, hunt pirates, upgrade your ship, follow the big storyline or just wander off and find some aliens. 👽 It's a big game: hundreds of systems and thousands of missions.
-🔗 <https://endless-sky.github.io/>
+**What's Endless Sky?** A free, open-source sandbox space game: start as the captain of a tiny ship, then trade, take missions, hunt pirates or wander off and find some aliens 👽 <https://endless-sky.github.io/>
 
-**About the port**
-It's built from **endless-mobile** by thewierdnut (the Android version, which already adds gamepad play and a zoomable UI), compiled natively for aarch64 with the firmware's SDL2 and GLES. All game data is included, ready to play.
-On top of that I adapted it to handhelds 🎮:
-• every screen works with the **controller alone**, no mouse or keyboard needed
-• an **on-screen keyboard** for pilot names and quantities
-• a **bigger interface** with layouts for 4:3 screens
-• a **radial menu** (hold L1) for everything that has no button
-• help texts that name your controller's buttons
+**About the port:** built from endless-mobile by thewierdnut (the Android version, with gamepad play and a zoomable UI), compiled natively for aarch64 and adapted to handhelds 🎮. All game data is included.
 
-**📥 Download and install**
-Latest: **beta 2** <https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta2/endlesssky.zip> (~95 MB)
-Drop the zip **as is** (don't unzip and re-zip it) into PortMaster's `autoinstall` folder and open PortMaster.
-Or over SSH: `harbourmaster install "https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta2/endlesssky.zip"`
-The first launch extracts the game data (a few minutes, ~400 MB free space).
+**📥 Download (beta 2, ~95 MB):** <https://github.com/mandresve/EndlessSky-ARM-Port/releases/download/beta2/endlesssky.zip>
+Drop the zip as is into PortMaster's `autoinstall` folder and open PortMaster. The first launch extracts the game data (a few minutes, ~400 MB free).
 
-**Needs:** aarch64, GLES 3.0, glibc ≥ 2.29, a controller with **two analog sticks**.
-Developed on a TrimUI Brick Pro (NXRedux, 1024×768, 1 GB RAM). Source and README: <https://github.com/mandresve/EndlessSky-ARM-Port>
+**Needs:** aarch64, GLES 3.0, glibc ≥ 2.29, two analog sticks. Developed on a TrimUI Brick Pro (NXRedux, 1024×768, 1 GB).
 
----
+**🧪 How to help:** any device, any firmware, even "it starts / it doesn't" helps! The **testing matrix** has 6 quick questions, a report template and what's still missing (640×480 and most CFWs): <https://github.com/mandresve/EndlessSky-ARM-Port/blob/main/docs/TEST-MATRIX.md>
+Please attach `ports/endlesssky/log.txt` and `ports/endlesssky/conf/errors.txt` 📎
 
-## Part 2 — controls, and what to report
-
----
-
-**🕹️ Controls** (change them in Preferences → Controls)
-**D-Pad**: fly (up thrust, down reverse, left/right turn) · in menus: move
-**Left stick**: point the ship · **A**: land / select · **B**: board / back
-**X**: scan · **Y**: jump · **L2 / R2**: fire · **R1**: next secondary weapon
-**L1 (hold)**: radial menu (player info, pause, help, fleet orders…)
-**Right stick**: targets (← →), scroll text (↑ ↓) · **L3**: stop · **R3**: afterburner
-**Select**: map · **Start**: game menu · **Select + Start**: quit
-Keyboard: A types, B deletes, Y space, X shift, Start accepts
-
-**🧪 How you can help**
-Any device, any firmware, even just "it starts / it doesn't" is useful! I'm especially curious about:
-• Does it start, and how long does the first start take? Does the picture fill the screen?
-• Is the text readable, and is anything cut off (main menu, planet, shops, map, job board)? A photo helps 📸
-• Do A / B, the sticks and L2 / R2 do what they should?
-• Sound OK? Does quitting work, and is your pilot still there after relaunching?
-• **1 GB devices:** does the game close by itself (out of memory)? It's tight on the Brick Pro.
-
-If something goes wrong, please attach `ports/endlesssky/log.txt` and `ports/endlesssky/conf/errors.txt`: they list your display, GPU, memory and controller, so I can usually tell what happened from those alone.
-
-**CFW tested:**
-[] AmberELEC  [] dArkOS  [] muOS  [] Knulli
-[] ROCKNIX Libmali  [] ROCKNIX Panfrost  [] ROCKNIX Adreno (optional)
-**Resolutions:**
-[] 480x320 (optional)  [] 640x480  [] 720x720 (optional)  [] Higher (e.g. 1280x720)
+Source and README: <https://github.com/mandresve/EndlessSky-ARM-Port>
 
 Thanks a lot for testing, and have fun out there! 🌠
 
