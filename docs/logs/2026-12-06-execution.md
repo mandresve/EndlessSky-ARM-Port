@@ -303,3 +303,4 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   questions for them.
 - Owner: the screen-size table is for any source (preview, the Brick, testers), ticked as sizes get tested →
   "3. Screen sizes", no preview/device labels, columns from smallest to largest.
+- Owner: mark the panels a normal game shows at 1920x1080 from the RP5 report → main menu, planet, map, flight HUD.

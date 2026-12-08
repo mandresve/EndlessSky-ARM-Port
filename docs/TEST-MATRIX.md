@@ -64,19 +64,20 @@ your screen, GPU, memory and controller, so we can usually tell what happened fr
 
 ## 3. Screen sizes
 
-| Panel | 480×320 | 640×480 (80 %) | 720×720 (90 %) | 1024×768 (120 %) | 1280×720 (120 %) | 1920×1080 |
+| Panel | 480×320 | 640×480 (80 %) | 720×720 (90 %) | 1024×768 (120 %) | 1280×720 (120 %) | 1920×1080 ³ |
 |---|---|---|---|---|---|---|
-| Main menu | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ |
-| Planet | ⬜ | ⚠️ ¹ | ✅ | ✅ | ✅ | ⬜ |
+| Main menu | ⬜ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Planet | ⬜ | ⚠️ ¹ | ✅ | ✅ | ✅ | ✅ |
 | Job Board | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ |
 | Outfitter | ⬜ | ✅ | ✅ | ✅ | ✅ | ⬜ |
 | Shipyard, Trading, Bank, Hire Crew, Spaceport | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
-| Map | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| Map | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ✅ |
 | Player info | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
 | Conversation | ⬜ | ⬜ | ⬜ | ⚠️ ² | ⬜ | ⬜ |
 | Preferences (Controls) | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
 | On-screen keyboard | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
-| Flight HUD | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ⬜ |
+| Flight HUD | ⬜ | ⬜ | ⬜ | ✅ | ⬜ | ✅ |
 
 1. The HUD's "no target" label shows under the planet's Bank button.
 2. The panel sits left of centre and its name labels overlap the fields.
+3. Retroid Pocket 5 (ROCKNIX), tester: "it worked well, i can read it".
