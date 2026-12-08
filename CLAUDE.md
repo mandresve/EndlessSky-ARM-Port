@@ -25,7 +25,8 @@ Only the current state goes here; the history (what was done, in order, and why)
   (first post and the update posts: `docs/testing-discord.md`).
 - **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
-  the Brick, release the next beta and announce it in the same thread. Testing is platform-agnostic (six questions in
+  the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list
+  at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); 640×480 and every listed CFW are still open. Testing is platform-agnostic (six questions in
   the matrix; a platform gets a row only once reported) and rates playability, not FPS.
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
   name, on-screen keyboard), planet screens and shops at 120 % zoom, job board, flight with D-Pad and sticks, map,

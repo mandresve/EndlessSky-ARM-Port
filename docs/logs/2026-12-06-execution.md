@@ -284,3 +284,7 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   instead of keeping its own template.
 - Owner: drop the notes under the reports table of docs/TEST-MATRIX.md (known issues, memory and open items stay in
   CLAUDE.md and PLAN.md).
+- A PortMaster dev pointed at the PR template's testing list (CFWs: AmberELEC, dArkOS, muOS, ROCKNIX Libmali /
+  Panfrost / Adreno optional, Knulli; resolutions: 480x320 optional, 640x480, 720x720 optional, higher). It is now
+  at the top of docs/TEST-MATRIX.md, ticked from the reports (only "higher resolutions": the Brick Pro at
+  1024x768; Adreno partly, RP5). It replaces the matrix's coverage table.

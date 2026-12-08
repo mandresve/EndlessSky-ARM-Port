@@ -1,11 +1,34 @@
 # Testing matrix — what to test, and what has been reported
 
 PortMaster players use many devices, firmwares and screens, so testing is **platform-agnostic**: §1 is the same
-six questions for any device, and a platform only gets a row in §2 once someone reports on it. §3 shows which kinds
-of hardware are still missing. README.md → *Tested platforms* is the public summary; `docs/TESTING.md` covers how
-reports are handled.
+six questions for any device, and a platform only gets a row in §2 once someone reports on it. The list below is
+what PortMaster needs before it accepts the port. README.md → *Tested platforms* is the public summary;
+`docs/TESTING.md` covers how reports are handled.
 
 Legend: ✅ yes · ◐ partly answered · ⚠️ with problems · ❌ no · ⬜ not reported.
+
+## What the PortMaster PR needs
+
+PortMaster's PR template asks for this list; it decides whether the port is accepted. A box is ticked when someone
+has played on it (questions 1–6 below) and it is playable. Filled from §2.
+
+**CFW tests**
+
+- [ ] AmberELEC
+- [ ] dArkOS
+- [ ] muOS
+- ROCKNIX
+  - [ ] Libmali
+  - [ ] Panfrost
+  - [ ] Adreno (optional) — Retroid Pocket 5, beta 2: starts; questions 2–6 not answered yet
+- [ ] Knulli
+
+**Resolutions**
+
+- [ ] 480×320 (optional)
+- [ ] 640×480
+- [ ] 720×720 (RGB30) (optional)
+- [x] Higher resolutions (e.g. 1280) — 1024×768, TrimUI Brick Pro (NXRedux, not in the list above)
 
 ## 1. What to test (any device)
 
@@ -49,21 +72,7 @@ One row per device + firmware + screen. Add it when a report arrives; the log go
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
 | Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ◐ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | ⬜ | tester, Discord thread, 2026-12-08: "works" |
 
-## 3. Coverage
-
-Which kinds of hardware have reported (from §2), so it's clear what kind of device is still missing. PortMaster
-wants **640×480** and **several firmwares** before it accepts the port.
-
-| Dimension | Values | Covered by | Still missing |
-|---|---|---|---|
-| Screen | 640×480 · 4:3 larger · 16:9 · 1:1 · 3:2 | 4:3 1024×768 (Brick Pro) ✅; 16:9 (RP5) ◐ | **640×480**, 1:1, 3:2 |
-| GPU / driver | PowerVR · Mali (Libmali) · Mali (Panfrost) · Adreno | PowerVR ✅; Adreno ◐ | Mali, both drivers |
-| RAM | 1 GB · 2 GB+ | 1 GB ✅ | 2 GB+ (in full), 1 GB with Mali |
-| Display stack | fbdev / KMS · Wayland (sway) | fbdev / KMS ✅; Wayland ◐ | Wayland in full (window resized after start) |
-| Firmware | one per family | NXRedux ✅; ROCKNIX ◐ | ArkOS / dArkOS, AmberELEC, muOS, Knulli, other TrimUI firmwares |
-| Controller labels | Nintendo (A right) · Xbox (A bottom) | Nintendo ✅ | Xbox labels; digital L2 / R2 |
-
-## 4. Screen sizes in the headless preview (Mac)
+## 3. Screen sizes in the headless preview (Mac)
 
 Checked before testers report, with `tools/preview.sh -s WxH`, pad only (`tools/vpad.py`). UI zoom in brackets.
 Device results count too (1024×768 = the Brick Pro).

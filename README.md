@@ -117,9 +117,8 @@ still missing).
 | TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ [beta checklist](docs/logs/brick-beta-checklist.txt) passed with the controller; *Fleet orders* not tried; ~71 MB RAM free in flight | 2026-12-08 | developer |
 | Retroid Pocket 5 | Snapdragon 865 / Adreno 650 | ROCKNIX | ? | 1920×1080 (16:9) | built-in | ✅ beta 2 starts ("works"); controls and playability not reported yet | 2026-12-08 | tester (Discord) |
 
-Any device is welcome. PortMaster requires **640×480** and **several firmwares** before it accepts a port; Mali GPUs
-(Libmali and Panfrost), 1:1 screens and 2 GB+ devices haven't reported yet either
-([coverage](docs/TEST-MATRIX.md#3-coverage)).
+Any device is welcome. PortMaster needs AmberELEC, dArkOS, muOS, Knulli and ROCKNIX (Libmali, Panfrost) and
+**640×480** before it accepts a port ([what is still missing](docs/TEST-MATRIX.md#what-the-portmaster-pr-needs)).
 
 ## Saves & Logs
 
