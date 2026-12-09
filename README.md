@@ -1,19 +1,31 @@
-# Endless Sky ARM Handhelds Port
+<p align="center">
+  <img src="port/screenshot.png" alt="Endless Sky on the TrimUI Brick Pro" width="560">
+</p>
 
-Explore other star systems. Earn money by trading, carrying passengers, or completing missions. Use your earnings to
-buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates. Take sides in a civil
-war. Or leave human space behind and hope to find some friendly aliens whose culture is more civilized than your
-own...
+<h1 align="center">Endless Sky — ARM handhelds port</h1>
 
-Endless Sky is a sandbox-style space exploration game similar to Elite, Escape Velocity, or Star Control. You start
-out as the captain of a tiny spaceship and can choose what to do from there. The game includes a major plot line and
-many minor missions, but you can choose whether you want to play through the plot or strike out on your own as a
-merchant or bounty hunter or explorer.
+<p align="center"><i>Explore the galaxy, trade, fight and take sides in a civil war — on a handheld, with the controller alone.</i></p>
 
-See the [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual) for more information, or
-the [home page](https://endless-sky.github.io/) for screenshots and the occasional blog post.
+<p align="center">
+  <img src="https://img.shields.io/badge/status-beta%202-f0a020?style=flat-square" alt="Beta 2">
+  <img src="https://img.shields.io/badge/release-PortMaster-f0a020?style=flat-square" alt="PortMaster">
+  <img src="https://img.shields.io/badge/arch-AArch64-1f6feb?style=flat-square" alt="AArch64">
+  <img src="https://img.shields.io/badge/OpenGL%20ES-3.0-1f6feb?style=flat-square" alt="OpenGL ES 3.0">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-2ea043?style=flat-square" alt="GPL-3.0">
+  <a href="https://discord.com/channels/1122861252088172575/1579960924767523017"><img src="https://img.shields.io/badge/testing-Discord-5865f2?style=flat-square" alt="Testing thread"></a>
+</p>
 
-## About this port (EndlessSky-ARM-Port)
+<p align="center">
+  <a href="https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta2"><b>Download beta 2</b></a> ·
+  <a href="https://discord.com/channels/1122861252088172575/1579960924767523017"><b>Testing thread</b></a> ·
+  <a href="docs/TEST-MATRIX.md">Test matrix</a> ·
+  <a href="PLAN.md">Plan</a> ·
+  <a href="https://github.com/endless-sky/endless-sky/wiki/PlayersManual">Player's manual</a>
+</p>
+
+---
+
+## About this port
 
 A port of **[Endless Sky](https://github.com/endless-sky/endless-sky)** — the free, open-source space exploration,
 trading and combat game — to ARM64 handhelds through **[PortMaster](https://portmaster.games/)**. It is developed
@@ -29,9 +41,20 @@ layouts, and help texts and hints that name the controller's buttons.
 > what the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) is for (join the
 > [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open). Roadmap: [PLAN.md](PLAN.md).
 
-## Screenshots
+## The game
 
-![In flight on the TrimUI Brick Pro](port/screenshot.png)
+Explore other star systems. Earn money by trading, carrying passengers, or completing missions. Use your earnings to
+buy a better ship or to upgrade the weapons and engines on your current one. Blow up pirates. Take sides in a civil
+war. Or leave human space behind and hope to find some friendly aliens whose culture is more civilized than your
+own...
+
+Endless Sky is a sandbox-style space exploration game similar to Elite, Escape Velocity, or Star Control. You start
+out as the captain of a tiny spaceship and can choose what to do from there. The game includes a major plot line and
+many minor missions, but you can choose whether you want to play through the plot or strike out on your own as a
+merchant or bounty hunter or explorer.
+
+See the [player's manual](https://github.com/endless-sky/endless-sky/wiki/PlayersManual) for more information, or
+the [home page](https://endless-sky.github.io/) for screenshots and the occasional blog post.
 
 ## Downloads & Installation
 
@@ -180,3 +203,10 @@ The port's code and scripts are GPL-3.0, like Endless Sky. Endless Sky is by Mic
 its art and sounds keep their own licenses (Creative Commons and public domain, listed in its `copyright` file,
 shipped as `endlesssky/licenses/LICENSE.endlesssky-assets.txt`). endless-mobile is by thewierdnut. Thanks to the
 PortMaster team for the tooling.
+
+---
+
+<p align="center">
+  Ported by <b>M.A. Vélez-Guerrero</b> (<a href="https://github.com/mandresve">@mandresve</a>) ·
+  Endless Sky by Michael Zahniser and contributors · endless-mobile by thewierdnut
+</p>
