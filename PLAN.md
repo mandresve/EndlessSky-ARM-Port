@@ -329,7 +329,9 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
 - [x] Testing thread in `#testing-n-dev` (PortMaster requires it before accepting the PR), opened 2026-12-08 with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017 — wanted: rk3326 and h700 at 640×480 (**is 1 GB enough?**), rk3566 (Panfrost and Libmali), sd865 (ROCKNIX, Wayland), 720×720.
 - [x] Every CFW and resolution in the PR template reported (2026-12-10): RG353V dArkOS, RG351V AmberELEC (rk3326, 1 GB), RGSP muOS, RG CubeXX Knulli (720×720), X55 ROCKNIX Libmali and Panfrost, plus RP5 ROCKNIX Adreno and the Brick Pro. dArkOS didn't exit properly → gptokeyb2 gets `"endlesssky"` (next beta).
 - [x] Release folder in the repo (owner, 2026-12-10): `make release` → `release/endlesssky/`, the PR's `ports/endlesssky/`; `make pmcheck` runs `build_release.py --do-check` on it (clean).
-- [ ] Next release with the gptokeyb2 fix and `reqs`, re-checked on the Brick Pro by the owner (exit with Select+Start, the port still listed in PortMaster), announced in the thread; ask for a dArkOS re-check.
+- [x] Next release with the gptokeyb2 fix and `reqs`, re-checked on the Brick Pro by the owner: 0.11.4, the first release (2026-12-10, `v0.11.4`).
+- [ ] Announce 0.11.4 in the thread; ask for a dArkOS re-check of the exit.
+- [ ] PortMaster-New PR (`docs/release/release-runbook.md` §4, text in `docs/release/portmaster-pr.md`).
 - [ ] Decide from the results whether the port needs a restriction in `port.json`'s `reqs` (e.g. minimum RAM ⚠️ check whether PortMaster supports that) or a note in the README.
 - [ ] Fork `PortsMaster/PortMaster-New`, branch `endlesssky`, copy the folder, open the PR with the template, honestly marking which parts an AI wrote. **The owner opens it** (or I do, with explicit permission).
 - [ ] Maintain the PR: fixes go to the same PR; never close and reopen.

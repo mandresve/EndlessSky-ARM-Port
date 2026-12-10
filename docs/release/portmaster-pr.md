@@ -28,8 +28,9 @@ fits 4:3 handhelds. Ready to run: all game data is included.
 AI disclosure: the game patches, the packaging (launch script, `endlesssky.ini`, `port.json`, `gameinfo.xml`, README)
 and the build scripts were written with the help of an AI coding assistant (Claude) and reviewed and tested by me on
 my TrimUI Brick Pro. Checked on the submitted files: `tools/build_release.py --do-check` (no errors or warnings),
-`tools/build_gameinfo.py`, `shellcheck -S error`, LF line endings, no symlinks, no file over 90 MB, 21 files,
-screenshot 640×480 under 100 KB captured on the device.
+`tools/build_gameinfo.py`, `shellcheck -S error`, LF line endings, no symlinks, no file over 90 MB, 22 files,
+screenshot and cover 640×480 under 100 KB, both captured on the device;
+`build_release.py --quick-build endlesssky` gives the same files as my zip.
 
 Non-standard lines in `Endless Sky.sh` (47 lines):
 - The first-start block: the game data (3,900 files, 315 MB) ships as a `.tar.gz` split in two parts
@@ -61,7 +62,7 @@ Ensure your game has been tested on all major CFWs:
 
 - [x] AmberELEC — RG351V (RK3326, 640×480, 1 GB)
 - [x] dArkOS — RG353V (RK3566, 640×480); the exit fix above came from this test
-- [x] muOS — RG35XX SP / RG34XX SP class (H700)
+- [x] muOS — RGSP (Anbernic RG35XX SP or RG34XX SP, H700)
 - [x] Knulli — RG CubeXX (H700, 720×720)
 - ROCKNIX
 -> [x] Libmali — Powkiddy X55 (RK3566, 1280×720)
@@ -84,7 +85,8 @@ The UI zoom adapts to the screen (80 % at 640×480, 90 % at 720×720, 120 % from
 - endlesssky/
   - port.json
   - README.md
-  - screenshot.png
+  - screenshot.png (in flight, captured on the Brick Pro)
+  - cover.png (main menu, captured on the Brick Pro)
   - gameinfo.xml
   - Endless Sky.sh
   - endlesssky/

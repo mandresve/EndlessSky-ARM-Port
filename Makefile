@@ -122,6 +122,7 @@ port:
 	@# Screenshots must be captured on a device (docs/TESTING.md → Screenshots); the zip is valid without one.
 	if [ -f port/screenshot.png ]; then cp port/screenshot.png "$(OUT)/endlesssky/"; \
 	else echo "WARNING: port/screenshot.png is missing (needed for the pull request, not for testing)"; fi
+	if [ -f port/cover.png ]; then cp port/cover.png "$(OUT)/endlesssky/"; fi
 	rm -rf "$(OUT)/endlesssky/endlesssky/licenses" && cp -R port/licenses "$(OUT)/endlesssky/endlesssky/licenses"
 	find "$(OUT)/endlesssky" -type d -exec chmod 755 {} + && find "$(OUT)/endlesssky" -type f -exec chmod 644 {} +
 	chmod 755 "$(OUT)/endlesssky/endlesssky/endlesssky.aarch64"
@@ -134,10 +135,10 @@ port:
 	@python3 -c "import json; json.load(open('$(OUT)/endlesssky/port.json'))"
 	@if command -v shellcheck >/dev/null; then shellcheck -S error "$(OUT)/endlesssky/Endless Sky.sh"; \
 	else echo "WARNING: shellcheck not installed (brew install shellcheck); the script was not checked"; fi
-	@if [ -f "$(OUT)/endlesssky/screenshot.png" ]; then \
-	  test "$$(python3 -c "import struct; d=open('$(OUT)/endlesssky/screenshot.png','rb').read(24); print('%dx%d' % struct.unpack('>II', d[16:24]))")" = 640x480 \
-	  && test "$$(wc -c < "$(OUT)/endlesssky/screenshot.png")" -lt 102400 \
-	  || { echo "ERROR: screenshot.png must be 640x480 and under 100 KB"; exit 1; }; fi
+	@for img in screenshot.png cover.png; do f="$(OUT)/endlesssky/$$img"; [ -f "$$f" ] || continue; \
+	  test "$$(python3 -c "import struct; d=open('$$f','rb').read(24); print('%dx%d' % struct.unpack('>II', d[16:24]))")" = 640x480 \
+	  && test "$$(wc -c < "$$f")" -lt 102400 \
+	  || { echo "ERROR: $$img must be 640x480 and under 100 KB"; exit 1; }; done
 	@test -z "$$(find "$(OUT)/endlesssky" -type l)" || { echo "ERROR: symlinks"; exit 1; }
 	@test -z "$$(find "$(OUT)/endlesssky" -type f -size +90M)" || { echo "ERROR: files over 90 MB"; exit 1; }
 	@test -z "$$(find "$(OUT)/endlesssky" -name .gitkeep -o -name .DS_Store)" || { echo "ERROR: stray files"; exit 1; }
@@ -156,7 +157,8 @@ release:
 	@test -f "$(OUT)/endlesssky.zip" || { echo "run make port first"; exit 1; }
 	rm -rf "$(OUT)/release" "$(RELEASE)" && mkdir -p "$(OUT)/release" "$(RELEASE)"
 	cd "$(OUT)/release" && unzip -q "$(OUT)/endlesssky.zip"
-	cd "$(OUT)/release/endlesssky" && mv README.md port.json gameinfo.xml screenshot.png "$(RELEASE)/"
+	cd "$(OUT)/release/endlesssky" && mv README.md port.json gameinfo.xml screenshot.png "$(RELEASE)/" \
+	  && if [ -f cover.png ]; then mv cover.png "$(RELEASE)/"; fi
 	mv "$(OUT)/release/Endless Sky.sh" "$(OUT)/release/endlesssky" "$(RELEASE)/" && rm -rf "$(OUT)/release"
 	chmod 644 "$(RELEASE)/Endless Sky.sh"
 	@echo "$(RELEASE): $$(find "$(RELEASE)" -type f | wc -l | tr -d ' ') files, $$(du -sh "$(RELEASE)" | cut -f1)"

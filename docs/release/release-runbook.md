@@ -1,6 +1,6 @@
 # First release — runbook
 
-Every step to ship the first release (1.0) and open the PortMaster PR, in order. Modelled on 0rbe's
+Every step to ship the first release (0.11.4, the Endless Sky version it is built from) and open the PortMaster PR, in order. Modelled on 0rbe's
 `docs/release/release-3.5-runbook.md`. **Nothing public (§3, §4, §5) runs until the owner says go.**
 
 Order and why: the GitHub release comes first (the PR, the README and the Discord post link to it); PortMaster's
@@ -9,32 +9,32 @@ release.
 
 ## 1. Blockers
 
-- [ ] The owner's run of the release candidate on the Brick Pro, from a clean manual install (the test list in the
+- [x] The owner's run of the release candidate on the Brick Pro, from a clean manual install (the test list in the
       chat of 2026-12-10, logged in `docs/logs/`): first start, the new help messages (conversations, landing,
       on-screen keyboard, flight, job board, bank), the keyboard's L1, Select + Start exit, saves.
-- [ ] Fix what it finds; `make stage port release pmcheck`; reinstall; repeat.
-- [ ] Optional: a `cover.png` captured on the device (`kill -USR1 $(pidof endlesssky.aarch64)` while the owner holds
+- [x] Fix what it finds; `make stage port release pmcheck`; reinstall; repeat.
+- [x] Optional: a `cover.png` captured on the device (`kill -USR1 $(pidof endlesssky.aarch64)` while the owner holds
       the main menu; scale to 640×480, under 100 KB; `port.json` → `image.covers`). The screenshot is already a
       device capture.
 
 ## 2. Freeze
 
-- [ ] `port/gameinfo.xml`: `<releasedate>` = release day (`YYYYMMDDT000000`).
-- [ ] README: badges and links from "beta 2" to "1.0"; *Tested platforms* from `docs/TEST-MATRIX.md`.
-- [ ] `docs/release/portmaster-pr.md`: tests from the matrix.
-- [ ] `make stage port release pmcheck` → clean; `python3 tools/build_gameinfo.py` in `~/dev/PortMaster-New` with
+- [x] `port/gameinfo.xml`: `<releasedate>` = release day (`YYYYMMDDT000000`).
+- [x] README: badges and links from "beta 2" to "0.11.4"; *Tested platforms* from `docs/TEST-MATRIX.md`.
+- [x] `docs/release/portmaster-pr.md`: tests from the matrix.
+- [x] `make stage port release pmcheck` → clean; `python3 tools/build_gameinfo.py` in `~/dev/PortMaster-New` with
       `ports/endlesssky/` in place → no errors; `python3 tools/build_release.py --quick-build endlesssky` → compare
       its zip with ours file by file (only the README's name may differ: theirs is `endlesssky.md`).
 - [ ] Commit and push (`release/endlesssky/` included).
 
 ## 3. GitHub release (owner's go)
 
-Tag `v1.0`, asset `endlesssky.zip` **exactly as `make port` wrote it** (never re-zip: autoinstall rejects an
+Tag `v0.11.4`, asset `endlesssky.zip` **exactly as `make port` wrote it** (never re-zip: autoinstall rejects an
 enclosing folder). Not a pre-release.
 
 ```sh
-gh release create v1.0 ~/dev/endlesssky-port/out/endlesssky.zip -R mandresve/EndlessSky-ARM-Port \
-  --target main --title "Endless Sky 1.0" --notes-file <notes>
+gh release create v0.11.4 ~/dev/endlesssky-port/out/endlesssky.zip -R mandresve/EndlessSky-ARM-Port \
+  --target main --title "Endless Sky 0.11.4" --notes-file <notes>
 ```
 
 Notes: install (autoinstall or unzip into `ports/`), what changed since beta 2, the testers who reported, where to
@@ -62,6 +62,6 @@ During review: fixes go to the same branch; never close and reopen.
 
 ## 5. After
 
-- [ ] Post in the Discord testing thread: 1.0 is out, the PR link.
+- [ ] Post in the Discord testing thread: 0.11.4 is out, the PR link.
 - [ ] CLAUDE.md status, PLAN.md Phase 8, execution log.
 - [ ] Remove the port from the Brick's SD card when testing ends, unless the owner wants to keep it.

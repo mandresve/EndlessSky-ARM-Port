@@ -1,0 +1,19 @@
+TrimUI Brick Pro, NXRedux 2.5.1, PortMaster 2026.11.17, 1024x768 -- release candidate 0.11.4, 2026-12-10
+
+Install: by hand from a clean slate (old "Endless Sky.sh" and .ports/endlesssky/ deleted, no conf/ kept), the zip
+of `make port` (patches 0001-0034) unpacked into "Roms/Ports (PORTS)/"; all 21 files md5-checked against the zip.
+
+First start (launched by the owner from Ports):
+- extraction under the single "Please wait" message, the two data parts deleted afterwards, gamedata/credits.txt
+  present; the game started.
+- errors.txt: only the known warnings (about.txt deprecated in compact_layout, ambient/machinery.mp3 unsupported
+  format, three ship images with odd sizes).
+  sdl: linked 2.30.8, video driver mali; display 1024x768 @ 60 Hz; UI zoom 120%
+  gl: PowerVR Rogue GE8300, OpenGL ES 3.2; memory: RAM total 974 MB, available 773 MB
+- main menu captured with SIGUSR1 (cover.png). That capture showed the build stamp 0.11.4-64-33-ge517fa1: the
+  binary had been configured before patch 0034 was committed (its code was already in). Rebuilt (stamp
+  0.11.4-64-34-g1a415b1, md5 9d7012f0...), the binary replaced on the SD card, conf/ kept.
+
+Owner's test (new pilot, first-time help, flight, landing, job board, bank, keyboard L1, quitting):
+"Todo funciona excelente" (everything works excellently). Clean exit: errors.txt ends with "Logger session end.",
+the pilot's save was written.

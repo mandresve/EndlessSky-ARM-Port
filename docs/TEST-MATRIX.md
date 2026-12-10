@@ -59,7 +59,7 @@ your screen, GPU, memory and controller, so we can usually tell what happened fr
 
 | Device | Firmware | Screen | Build | 1 Starts | 2 Read | 3 Controls | 4 Plays | 5 Stays up | 6 Sound, saves | Extras | Source |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
+| TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2, 0.11.4 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-10; `docs/logs/brick-beta-checklist.txt`, `docs/logs/brick-2026-12-10-release.txt` |
 | Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | ⬜ | tester, 2026-12-08; `docs/logs/testers/2026-12-08-rp5-rocknix.txt` |
 | Anbernic RG353V (RK3566, Mali-G52) | dArkOS | 640×480 | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ⚠️ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |
 | Anbernic RG351V (RK3326, Mali-G31, 1 GB) | AmberELEC | 640×480 | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ◐ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |

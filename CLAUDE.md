@@ -23,26 +23,20 @@ Only the current state goes here; the history (what was done, in order, and why)
   than 100 files → `gamedata/` ships packed, extracted on the first launch; `<releasedate>`).
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
-- **Ready for the first release, not released (2026-12-10):** `release/endlesssky/` holds the port as the
-  PortMaster-New PR would add it (21 files, 94 MB; binary md5 f8eec712…, patches 0001–0034). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
-  didn't exit properly with `"$BINARY"`), `port.json` `"reqs": ["analog_1", "analog_2"]`, port README without the
-  "Beta" note, reproducible data parts, `port.json` mode 644 in the zip, "Porter: @mandresve" above the game
-  version on the main menu (`port/plugin/porter.txt`, data only). The first-start message now says the screen stays as it is until the game starts
-  (owner: it looked frozen; a percentage needs a new portmsg card per update, which blanks the screen).
-  On-screen keyboard: L1 hides it (a "Keyboard (L1)" tab stays) and shows it again; hidden, the cursor and the
-  buttons reach the dialog below (`patches/0033`, owner's request: it covered dialogs and trapped the cursor).
-  Controls tutorial in the game (`patches/0034` + `port/plugin/help.txt`): first-time help on conversations (right
-  stick, L1 / R1 pages, answers), landing (planet buttons, L1, Select, Start, how to replay the help) and the
-  on-screen keyboard (shortcuts, L1); flight controls added to "navigation", the job board's to "jobs", typing to
-  "bank". READMEs' Controls rewritten per screen. `--quick-build` zip = ours (only README.md vs endlesssky.md);
-  `build_gameinfo.py` clean. Release steps: `docs/release/release-runbook.md`; PR text:
-  `docs/release/portmaster-pr.md`. `make pmcheck` (PortMaster-New's
-  `build_release.py --do-check`) clean. The owner tests it on the Brick (visual checks are the owner's): Select+Start
-  must still quit, and PortMaster there must still list the port (`DEVICE_CAPABILITIES` must hold `analog_2`; the
-  Brick's `control.txt` says `ANALOG_STICKS=0`). `gameinfo.xml`'s `<releasedate>` is still 2026-12-08: set it on
-  release day.
-- **Next:** the owner's Brick run of this build (clean manual install); then `docs/release/release-runbook.md`
-  (1.0 on GitHub, then the PortMaster PR — both on the owner's go), ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
+- **Release 0.11.4 (2026-12-10), the first release:** GitHub release `v0.11.4`
+  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4; zip SHA-256 54e8a133…, 22 files, binary
+  md5 9d7012f0…, build stamp 0.11.4-64-34-g1a415b1, patches 0001–0034). `release/endlesssky/` holds the same port
+  as the PortMaster-New PR adds it. Changes since beta 2: gptokeyb2 gets `"endlesssky"` (dArkOS exit),
+  `"reqs": ["analog_1", "analog_2"]`, "Porter: @mandresve" on the main menu (`port/plugin/porter.txt`), a clearer
+  first-start message, the keyboard's L1 hide (`patches/0033`), a controls tutorial in the game (`patches/0034` +
+  `port/plugin/help.txt`: first-time help on conversations, landing and the keyboard; flight, job board and bank
+  texts name the pad's buttons), READMEs' Controls per screen, reproducible data parts, `cover.png` (main menu,
+  captured on the Brick). Checks: `make pmcheck`, `build_gameinfo.py`, `--quick-build` (same files as ours except
+  README.md vs endlesssky.md). Owner's run from a clean manual install: "Todo funciona excelente"
+  (`docs/logs/brick-2026-12-10-release.txt`). Steps: `docs/release/release-runbook.md`; PR text:
+  `docs/release/portmaster-pr.md`. PortMaster on the Brick lists the port only if `DEVICE_CAPABILITIES` holds
+  `analog_2` (it does: `device_info_trimui_trimui_brick_pro.env`; `control.txt` says `ANALOG_STICKS=0`).
+- **Next:** the PortMaster PR (`docs/release/release-runbook.md` §4, on the owner's go), ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
   the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list
   at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); every required CFW and resolution is now
@@ -67,9 +61,9 @@ Only the current state goes here; the history (what was done, in order, and why)
   target > 100 MB free at the worst moment. Levers: PLAN.md Phase 3. Sampler: `probe/memlog.sh`.
 - **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (playability) not started; 8 in
   progress (testing thread).
-- **On the Brick's SD card:** the release candidate reinstalled by hand on 2026-12-10 from a clean slate
-  (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`, zip 0733ca5b…; no `conf/`, data still packed until
-  the first launch). The owner's earlier `conf/`: `~/dev/endlesssky-port/backup/conf-2026-12-10-before-reinstall/`. The owner prefers manual installs to autoinstall.
+- **On the Brick's SD card:** 0.11.4 installed by hand on 2026-12-10 from a clean slate
+  (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`; data extracted, the owner's pilot in `conf/`; same
+  files as the release zip except `cover.png` and the older `gameinfo.xml` / `port.json`, metadata only). The owner's earlier `conf/`: `~/dev/endlesssky-port/backup/conf-2026-12-10-before-reinstall/`. The owner prefers manual installs to autoinstall.
   Older `conf/` backups: `~/dev/endlesssky-port/backup/`. Remove the port when testing ends unless the owner wants
   to keep it.
 

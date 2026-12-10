@@ -416,3 +416,15 @@ What was done, in order, and why. Append new entries at the end; start a new fil
     disclosure, every non-standard script line explained, tests from the matrix, "I read AGENTS.md" left for the
     owner); steps in `docs/release/release-runbook.md` (GitHub release first, then the PR from a sparse clone of
     upstream pushed to the fork, both on the owner's go).
+- 2026-12-10, release 0.11.4. Owner: they read AGENTS.md; reinstall from scratch; release date today; a cover of
+  the main menu; the version is 0.11.4 (Endless Sky's latest).
+  - Clean manual reinstall on the Brick (21 files md5-checked); the owner's run passed: "Todo funciona excelente"
+    (`docs/logs/brick-2026-12-10-release.txt`).
+  - The first menu capture showed the build stamp 0.11.4-64-33-ge517fa1: `make build` had configured before the
+    0034 commit (`git describe` runs at configure). Rebuilt (0.11.4-64-34-g1a415b1, md5 9d7012f0…), binary
+    swapped on the SD card, the menu captured again with SIGUSR1 → `port/cover.png` (640×480, 192 colours, 84 KB),
+    `port.json` `image.covers`, Makefile copies and checks it. BMPs deleted from the Brick.
+  - `<releasedate>` 20261210; README badge, links and status for 0.11.4; dArkOS row: fixed in 0.11.4, re-check
+    pending; Brick rows in README and the matrix.
+  - `make port release pmcheck` clean (22 files), `build_gameinfo.py` clean, `--quick-build` = ours except the
+    README's name. Zip SHA-256 54e8a133…. GitHub release `v0.11.4` created (owner: "hagamos el release").

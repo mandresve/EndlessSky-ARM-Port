@@ -7,8 +7,8 @@
 <p align="center"><i>Explore the galaxy, trade, fight and take sides in a civil war — on a handheld, with the controller alone.</i></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-beta%202-f0a020?style=flat-square" alt="Beta 2">
-  <img src="https://img.shields.io/badge/release-PortMaster-f0a020?style=flat-square" alt="PortMaster">
+  <img src="https://img.shields.io/badge/release-0.11.4-2ea043?style=flat-square" alt="Release 0.11.4">
+  <img src="https://img.shields.io/badge/for-PortMaster-f0a020?style=flat-square" alt="PortMaster">
   <img src="https://img.shields.io/badge/arch-AArch64-1f6feb?style=flat-square" alt="AArch64">
   <img src="https://img.shields.io/badge/OpenGL%20ES-3.0-1f6feb?style=flat-square" alt="OpenGL ES 3.0">
   <img src="https://img.shields.io/badge/license-GPL--3.0-2ea043?style=flat-square" alt="GPL-3.0">
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta2"><b>Download beta 2</b></a> ·
+  <a href="https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4"><b>Download 0.11.4</b></a> ·
   <a href="https://discord.com/channels/1122861252088172575/1579960924767523017"><b>Testing thread</b></a> ·
   <a href="docs/TEST-MATRIX.md">Test matrix</a> ·
   <a href="PLAN.md">Plan</a> ·
@@ -37,9 +37,12 @@ by M.A. Vélez-Guerrero ([@mandresve](https://github.com/mandresve)), who adapte
 usable with the controller alone, an on-screen keyboard for names and quantities, a larger interface with 4:3
 layouts, and help texts and hints that name the controller's buttons.
 
-> **Status: beta 2.** Playable on the TrimUI Brick Pro with the controller alone; other devices and firmwares are
-> what the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) is for (join the
-> [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open). Roadmap: [PLAN.md](PLAN.md).
+> **Status: 0.11.4, the first release** (Endless Sky 0.11.4, the game's latest version). Developed on the TrimUI
+> Brick Pro and tested by the PortMaster community on dArkOS, AmberELEC, muOS, Knulli and ROCKNIX (*Tested
+> platforms* below). Submitted to PortMaster's catalogue; until it is there, install it from the release. Reports go
+> to the [testing thread on PortMaster's Discord](https://discord.com/channels/1122861252088172575/1579960924767523017) (join the
+> [PortMaster Discord](https://discord.gg/eqjK6yNQS4) first if the link doesn't open) or to this repo's issues.
+> Roadmap: [PLAN.md](PLAN.md).
 
 ## The game
 
@@ -58,8 +61,8 @@ the [home page](https://endless-sky.github.io/) for screenshots and the occasion
 
 ## Downloads & Installation
 
-Download `endlesssky.zip` (about 96 MB) from the [beta 2 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/beta2)
-(not yet in PortMaster's catalogue):
+Download `endlesssky.zip` (about 96 MB) from the [0.11.4 release](https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4)
+(until the port is in PortMaster's catalogue):
 
 1. Copy `endlesssky.zip` as is (don't unzip and re-zip it) into PortMaster's `autoinstall` folder.
 2. Open PortMaster; it installs the game.
@@ -148,9 +151,9 @@ still missing).
 
 | Device | SoC / GPU | Firmware | PortMaster | Screen | Controller | Result | Date | By |
 |---|---|---|---|---|---|---|---|---|
-| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ [beta checklist](docs/logs/brick-beta-checklist.txt) passed with the controller; *Fleet orders* not tried; ~71 MB RAM free in flight | 2026-12-08 | developer |
+| TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ [beta checklist](docs/logs/brick-beta-checklist.txt) passed with the controller; 0.11.4 [release run](docs/logs/brick-2026-12-10-release.txt) from a clean install; *Fleet orders* not tried; ~71 MB RAM free in flight | 2026-12-10 | developer |
 | Retroid Pocket 5 | Snapdragon 865 / Adreno 650 | ROCKNIX | ? | 1920×1080 (16:9) | built-in | ✅ beta 2 "worked well": readable, saves kept | 2026-12-08 | tester (Discord) |
-| Anbernic RG353V | RK3566 / Mali-G52 | dArkOS | ? | 640×480 (4:3) | built-in | ⚠️ works, but doesn't exit properly (gptokeyb2; fixed for the next beta) | 2026-12-10 | tester (Discord) |
+| Anbernic RG353V | RK3566 / Mali-G52 | dArkOS | ? | 640×480 (4:3) | built-in | ⚠️ works, but didn't exit properly on beta 2 (gptokeyb2; fixed in 0.11.4, re-check pending) | 2026-12-10 | tester (Discord) |
 | Anbernic RG351V | RK3326 / Mali-G31 | AmberELEC | ? | 640×480 (4:3) | built-in | ✅ | 2026-12-10 | tester (Discord) |
 | Anbernic RGSP (RG35XX SP or RG34XX SP) | H700 / Mali-G31 | muOS | ? | ? | built-in | ✅ | 2026-12-10 | tester (Discord) |
 | Anbernic RG CubeXX | H700 / Mali-G31 | Knulli | ? | 720×720 (1:1) | built-in | ✅ | 2026-12-10 | tester (Discord) |
