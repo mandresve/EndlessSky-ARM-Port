@@ -381,3 +381,12 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: remove the port again, keep nothing, reinstall by hand. Removed script and `.ports/endlesssky/` (the game
   was not running); copied zip 0733ca5b… (binary 217c895b…, ten data parts, patches 0001–0033); md5 of the binary,
   every part and the script match the Mac's. Waiting for the owner's run of the test list.
+- Owner, clean install of the 0033 build: the percentage advanced, but at every update the screen went black for
+  about a second while it redrew, and the card's "bar" never moved; then the extraction finished normally.
+  Everything else on the test list worked. Cause: portmsg can't change an open card (no stdin, signal or file
+  input; its README recommends one `--wait` card around an extraction), so each `pm_message` killed one portmsg and
+  started another, releasing and re-taking the display; the "bar" is the card's decorative divider. Reverted to the
+  beta 2 extraction (one message, `cat` of two byte-split parts into `gunzip | tar`, tested by the testers on seven
+  devices) with clearer text: "Extracting the game data (first start only). It takes a few minutes, and this
+  screen stays as it is until the game starts." `tools/port_zip.py` back to the split tar, keeping the fixed dates
+  and file modes. Zip SHA-256 8b263de4…, 21 files; `make pmcheck` clean. CLAUDE.md pitfall added.

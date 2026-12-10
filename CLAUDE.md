@@ -24,12 +24,12 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Ready for the first release, not released (2026-12-10):** `release/endlesssky/` holds the port as the
-  PortMaster-New PR would add it (29 files, 94 MB; zip SHA-256 0733ca5b…, binary md5 217c895b…,
+  PortMaster-New PR would add it (21 files, 94 MB; zip SHA-256 8b263de4…, binary md5 217c895b…,
   patches 0001–0033). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
   didn't exit properly with `"$BINARY"`), `port.json` `"reqs": ["analog_1", "analog_2"]`, port README without the
   "Beta" note, reproducible data parts, `port.json` mode 644 in the zip, "Porter: @mandresve" above the game
-  version on the main menu (`port/plugin/porter.txt`, data only). The data ships as ten `.tar.gz` extracted one by one, with
-  "Extracting game data: N %" (owner: the old single message looked frozen).
+  version on the main menu (`port/plugin/porter.txt`, data only). The first-start message now says the screen stays as it is until the game starts
+  (owner: it looked frozen; a percentage needs a new portmsg card per update, which blanks the screen).
   On-screen keyboard: L1 hides it (a "Keyboard (L1)" tab stays) and shows it again; hidden, the cursor and the
   buttons reach the dialog below (`patches/0033`, owner's request: it covered dialogs and trapped the cursor). `make pmcheck` (PortMaster-New's
   `build_release.py --do-check`) clean. The owner tests it on the Brick (visual checks are the owner's): Select+Start
@@ -194,6 +194,8 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
   keep the old binary.
 - **Port names have no dashes or underscores** (PortMaster's AGENTS.md: `portname/`, `portname.aarch64`). The owner
   asked for `endless-sky` on 2026-12-10; it stays `endlesssky`. The player sees "Endless Sky" (script and title).
+- **portmsg (`pm_message`) can't update a card:** every new message closes it and opens another, and the screen
+  goes black for about a second in between. Show one static message around long work, no progress counters.
 - **gptokeyb2 gets the process name, keep it ≤ 15 characters:** `"endlesssky.aarch64"` broke the exit on dArkOS
   (the kernel's `comm` is cut to 15 characters). Pass `"endlesssky"`.
 - The device's BusyBox has no `timeout` or `nohup`: background a process and `kill` it after `sleep`.
