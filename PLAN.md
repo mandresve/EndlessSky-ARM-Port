@@ -57,7 +57,7 @@ Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verif
 - ✅ Endless Sky is **not** in the catalogue (1537 ports; `./tools/check_catalog.sh "endless sky"`).
 - ✅ Layout: `endlesssky/` (lowercase, **no dashes or underscores**), binary `endlesssky.aarch64`, `endlesssky.ini` (gptokeyb2), `libs.aarch64/` (only what `ldd` reports missing), a flat `licenses/` with `LICENSE.<component>.txt`, data in `gamedata/` or `assets/`.
 - ✅ **Never bundle or statically link** `libSDL2`, `libc`/`libstdc++`/`libpthread`/`librt` or `libGL`/`libEGL`/mesa. Any other library may be linked statically.
-- ✅ **gptokeyb2 with an `.ini`** (classic gptokeyb with a `.gptk` is only for older ports). `$GPTOKEYB2 "$BINARY" &` gives the Select+Start exit, and `-x` suits games that read the pad.
+- ✅ **gptokeyb2 with an `.ini`** (classic gptokeyb with a `.gptk` is only for older ports). `$GPTOKEYB2 "$BINARY" &` gives the Select+Start exit, and `-x` suits games that read the pad. *(2026-12-10: the port passes `"endlesssky"` instead of `"$BINARY"`: on dArkOS gptokeyb2 failed to stop with the 18-character `endlesssky.aarch64`, longer than the kernel's 15-character process name; PortMaster tester's request.)*
 - ✅ **Nothing may come before the PortMaster header** in the `.sh`: line 1 is `#!/bin/bash` and what follows is directly the `XDG_DATA_HOME=…` / `controlfolder` block. No comments (not even an author signature), variables or `cd` before it. *(Rule given by the owner on 2026-12-06. 0rbe's `0RBE.sh` breaks it: it has `# Orbe — Developed by @mandresve` right after the shebang.)*
 - ✅ Script: standard header, `get_controls`, `$ESUDO`, `pm_platform_helper`, `pm_finish`, `bind_directories` for saves. No `trap`/`pkill`, no `SDL_VIDEODRIVER`, no branching on `CFW_NAME`. `shellcheck -S error`, LF line endings, the `.sh` committed as 644.
 - ✅ Screenshot and cover **640×480, < 100 KB, captured on a real device** (rendering them on the Mac, as 0rbe's `make port-shots` does, is no longer accepted).
@@ -326,6 +326,8 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
 
 - [ ] Test on the Brick Pro with PortMaster on the firmwares the owner has (TrimUI stock, Knulli, muOS…). Never present as tested what hasn't been.
 - [x] Testing thread in `#testing-n-dev` (PortMaster requires it before accepting the PR), opened 2026-12-08 with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017 — wanted: rk3326 and h700 at 640×480 (**is 1 GB enough?**), rk3566 (Panfrost and Libmali), sd865 (ROCKNIX, Wayland), 720×720.
+- [x] Every CFW and resolution in the PR template reported (2026-12-10): RG353V dArkOS, RG351V AmberELEC (rk3326, 1 GB), RGSP muOS, RG CubeXX Knulli (720×720), X55 ROCKNIX Libmali and Panfrost, plus RP5 ROCKNIX Adreno and the Brick Pro. dArkOS didn't exit properly → gptokeyb2 gets `"endlesssky"` (next beta).
+- [ ] Next beta with the gptokeyb2 fix, re-checked on the Brick Pro (exit with Select+Start), announced in the thread; ask for a dArkOS re-check.
 - [ ] Decide from the results whether the port needs a restriction in `port.json`'s `reqs` (e.g. minimum RAM ⚠️ check whether PortMaster supports that) or a note in the README.
 - [ ] Fork `PortsMaster/PortMaster-New`, branch `endlesssky`, copy the folder, open the PR with the template, honestly marking which parts an AI wrote. **The owner opens it** (or I do, with explicit permission).
 - [ ] Maintain the PR: fixes go to the same PR; never close and reopen.

@@ -7,21 +7,21 @@ Legend: ✅ yes · ◐ partly answered · ⚠️ with problems · ❌ no · ⬜ 
 ### CFW Tests
 Ensure your game has been tested on all major CFWs:
 
-- [ ] AmberELEC
-- [ ] dArkOS
-- [ ] muOS
-- [ ] Knulli
+- [x] AmberELEC
+- [x] dArkOS
+- [x] muOS
+- [x] Knulli
 - ROCKNIX
--> [ ] Libmali
--> [ ] Panfrost
+-> [x] Libmali
+-> [x] Panfrost
 -> [x] Adreno (Optional)
 - [x] NXRedux (TrimUI Brick Pro)
 
 ### Resolution Tests
 Test all major resolutions:
 - [ ] 480x320 (Optional)
-- [ ] 640x480
-- [ ] 720x720 (Optional)
+- [x] 640x480
+- [x] 720x720 (Optional)
 - [x] Higher resolutions (e.g., 1280x720)
 - [x] 1024x768 (TrimUI Brick Pro)
 
@@ -61,6 +61,11 @@ your screen, GPU, memory and controller, so we can usually tell what happened fr
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro (A133P, PowerVR GE8300, 1 GB) | NXRedux 2.5.1 | 1024×768 | beta 1, beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | owner, 2026-12-08; `docs/logs/brick-beta-checklist.txt` |
 | Retroid Pocket 5 (Snapdragon 865, Adreno 650) | ROCKNIX (version ?) | 1920×1080 ? | beta 2 | ✅ | ✅ | ✅ | ✅ | ✅ | ◐ | ⬜ | tester, 2026-12-08; `docs/logs/testers/2026-12-08-rp5-rocknix.txt` |
+| Anbernic RG353V (RK3566, Mali-G52) | dArkOS | 640×480 | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ⚠️ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |
+| Anbernic RG351V (RK3326, Mali-G31, 1 GB) | AmberELEC | 640×480 | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ◐ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |
+| Anbernic RGSP (H700, Mali-G31) | muOS | ? | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ◐ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |
+| Anbernic RG CubeXX (H700, Mali-G31) | Knulli | 720×720 | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ◐ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |
+| Powkiddy X55 (RK3566, Mali-G52) | ROCKNIX Libmali, Panfrost | 1280×720 | beta 2 ? | ✅ | ◐ | ◐ | ◐ | ◐ | ◐ | ⬜ | tester, 2026-12-10; `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt` |
 
 ## 3. Screen sizes
 

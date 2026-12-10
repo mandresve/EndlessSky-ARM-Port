@@ -139,9 +139,14 @@ still missing).
 |---|---|---|---|---|---|---|---|---|
 | TrimUI Brick Pro | A133P / PowerVR GE8300 | NXRedux 2.5.1 | 2026.11.17 | 1024×768 (4:3) | built-in (Xbox 360 mapping) | ✅ [beta checklist](docs/logs/brick-beta-checklist.txt) passed with the controller; *Fleet orders* not tried; ~71 MB RAM free in flight | 2026-12-08 | developer |
 | Retroid Pocket 5 | Snapdragon 865 / Adreno 650 | ROCKNIX | ? | 1920×1080 (16:9) | built-in | ✅ beta 2 "worked well": readable, saves kept | 2026-12-08 | tester (Discord) |
+| Anbernic RG353V | RK3566 / Mali-G52 | dArkOS | ? | 640×480 (4:3) | built-in | ⚠️ works, but doesn't exit properly (gptokeyb2; fixed for the next beta) | 2026-12-10 | tester (Discord) |
+| Anbernic RG351V | RK3326 / Mali-G31 | AmberELEC | ? | 640×480 (4:3) | built-in | ✅ | 2026-12-10 | tester (Discord) |
+| Anbernic RGSP (RG35XX SP or RG34XX SP) | H700 / Mali-G31 | muOS | ? | ? | built-in | ✅ | 2026-12-10 | tester (Discord) |
+| Anbernic RG CubeXX | H700 / Mali-G31 | Knulli | ? | 720×720 (1:1) | built-in | ✅ | 2026-12-10 | tester (Discord) |
+| Powkiddy X55 | RK3566 / Mali-G52 | ROCKNIX (Libmali and Panfrost) | ? | 1280×720 (16:9) | built-in | ✅ | 2026-12-10 | tester (Discord) |
 
-Any device is welcome. PortMaster needs AmberELEC, dArkOS, muOS, Knulli and ROCKNIX (Libmali, Panfrost) and
-**640×480** before it accepts a port ([what is still missing](docs/TEST-MATRIX.md#submission-requirements)).
+Any device is welcome. Every CFW and resolution PortMaster requires has now been reported
+([the list](docs/TEST-MATRIX.md#submission-requirements)); only the optional 480×320 is still open.
 
 ## Saves & Logs
 

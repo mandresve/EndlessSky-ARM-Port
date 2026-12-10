@@ -305,3 +305,13 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   "3. Screen sizes", no preview/device labels, columns from smallest to largest.
 - Owner: mark the panels a normal game shows at 1920x1080 from the RP5 report → main menu, planet, map, flight HUD.
 - Owner: never put notes or comments in the test matrix → footnotes removed; CLAUDE.md rule 11.
+
+## 2026-12-10
+
+- PortMaster tester Ganimoth (The Crew), relayed by the owner: ✅ on RG353V dArkOS, RG351V AmberELEC, RGSP muOS,
+  RG CubeXX Knulli and X55 ROCKNIX (Libmali and Panfrost); on dArkOS the port doesn't exit properly, a known
+  gptokeyb2 problem, and they asked for `$GPTOKEYB2 "endlesssky" -c "./endlesssky.ini" &`.
+  → `port/Endless Sky.sh` changed as asked (the likely cause: `endlesssky.aarch64` is longer than the kernel's
+  15-character process name). Tester log `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt`; matrix: every
+  required CFW plus 640x480 and 720x720 ticked, one row per device; README *Tested platforms* rows; PLAN.md
+  Phase 8; CLAUDE.md status and pitfall. The fix is not yet in a zip nor re-checked on the Brick.

@@ -1,0 +1,26 @@
+# Tester report: five devices and CFWs, 2026-12-10
+
+Source: PortMaster Discord testing thread, Ganimoth (PortMaster "The Crew"), relayed by the owner on 2026-12-10.
+Report as received:
+
+  "it doesnt shutdown properly on darkos due to a known problem in gptokeyb2. That will be eventually fixed
+  (hopefully), but for now change it to $GPTOKEYB2 "endlesssky" -c "./endlesssky.ini" &
+  otherwise :white_check_mark: 353v dArkos, 351V Amberelec, RGSP muOS, rgcubexx knulli and x55 rocknix (both
+  libmali and panfrost)"
+
+Build: not stated; beta 2 was the latest release in the thread (assumed).
+Devices as reported, with the hardware facts assumed from the device (not reported):
+- Anbernic RG353V, dArkOS: RK3566 / Mali-G52, 640x480. Works, but the port does not exit properly.
+- Anbernic RG351V, AmberELEC: RK3326 / Mali-G31, 640x480, 1 GB.
+- "RGSP", muOS: an Anbernic RG35XX SP or RG34XX SP (H700 / Mali-G31); screen 640x480 or 720x480, not stated.
+- Anbernic RG CubeXX, Knulli: H700 / Mali-G31, 720x720.
+- Powkiddy X55, ROCKNIX, both Libmali and Panfrost: RK3566 / Mali-G52, 1280x720.
+No log.txt attached. Questions 2-6 not answered one by one ("otherwise" a pass).
+
+Ticked in docs/TEST-MATRIX.md (PR list): AmberELEC, dArkOS, muOS, Knulli, ROCKNIX Libmali, ROCKNIX Panfrost,
+640x480 (RG353V and RG351V), 720x720 (RG CubeXX). Reports table: one row per device, question 1 yes, 2-6 partly.
+
+The dArkOS exit problem: gptokeyb2 is given the process name to watch, and "endlesssky.aarch64" (18 characters)
+is longer than the kernel's 15-character process name (/proc/<pid>/comm shows "endlesssky.aarc"), so a name match
+can fail. Fixed as the tester asked: the launch script now passes "endlesssky" (port/Endless Sky.sh). Goes into
+the next beta; not yet re-checked on the Brick Pro or on dArkOS.

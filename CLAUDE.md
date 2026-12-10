@@ -23,10 +23,14 @@ Only the current state goes here; the history (what was done, in order, and why)
   than 100 files → `gamedata/` ships as `gamedata.tar.gz.00/.01`, extracted on the first launch; `<releasedate>`).
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
-- **Next:** read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
+- **Pending for beta 3:** `port/Endless Sky.sh` now starts gptokeyb2 as `$GPTOKEYB2 "endlesssky" -c …` (was
+  `"$BINARY"`): on dArkOS the port didn't exit properly (PortMaster tester, 2026-12-10). Not yet built into a zip,
+  not re-checked on the Brick (Select+Start must still quit), not released.
+- **Next:** release beta 3 with that fix (after the Brick re-check) and ask for a dArkOS re-check; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
   the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list
-  at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); 640×480 and every listed CFW are still open.
+  at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); every required CFW and resolution is now
+  ticked (2026-12-10), only the optional 480×320 is open.
   Testing is platform-agnostic (six questions in the matrix; a platform gets a row only once reported) and rates
   playability, not FPS.
 - **Verified on the Brick Pro:** the beta checklist (`docs/logs/brick-beta-checklist.txt`): new pilot (pre-filled
@@ -36,6 +40,8 @@ Only the current state goes here; the history (what was done, in order, and why)
   *Fleet orders* (needs escorts), boarding, hailing, conversations with choices, weapon swap.
 - **Other devices:** Retroid Pocket 5 on ROCKNIX, beta 2: "it worked well, i can read it, saved"; ROCKNIX Adreno and
   higher resolution ticked in the PR list. Sound and the exact resolution not stated.
+- **PortMaster tester (Ganimoth, The Crew), 2026-12-10:** ✅ RG353V dArkOS (but no clean exit, see above), RG351V
+  AmberELEC, RGSP muOS, RG CubeXX Knulli, X55 ROCKNIX Libmali and Panfrost. Build not stated (beta 2 assumed), no logs.
 - **Known issues:** the conversation panel sits left of centre at 120 %, and its name labels overlap the fields.
   At 640×480 the HUD's "no target" label shows under the planet's Bank button.
 - **Memory (Phase 3, open):** RSS ~404 MB / `MemAvailable` ~90 MB at the menu and landed, 417 MB / 71 MB in flight;
@@ -166,6 +172,8 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **SDL's Guide/Menu button doesn't exist on the Brick** (raw button 15, unmapped). Bind nothing to it.
 - **BusyBox 1.27's `tar` (the Brick) has no `--no-same-owner`** (PortMaster's bot suggests it): use `tar -xf -`.
 - **`make port` doesn't re-stage:** after `make build`, run `make stage port`, or the zip keeps the old binary.
+- **gptokeyb2 gets the process name, keep it ≤ 15 characters:** `"endlesssky.aarch64"` broke the exit on dArkOS
+  (the kernel's `comm` is cut to 15 characters). Pass `"endlesssky"`.
 - The device's BusyBox has no `timeout` or `nohup`: background a process and `kill` it after `sleep`.
 - **SSH with `expect` was rejected on 2026-12-08** with the right password. Workaround: the owner runs the
   `ssh -fNM -S ~/.ssh/brick.sock -o ControlPersist=4h root@<ip>` line in their own Terminal, then reuse the socket.
