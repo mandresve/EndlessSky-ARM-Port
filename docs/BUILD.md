@@ -71,11 +71,11 @@ make pmcheck  # PortMaster-New's own check (tools/build_release.py --do-check) o
 ```
 
 `make port` doesn't re-stage: after `make build` or a change in `port/`, run `make stage port`. In the zip,
-`gamedata/` becomes `endlesssky/gamedata.tar.gz.00`, `.01`, … (a gzipped tar split in 80 MB parts, by
-`tools/port_zip.py`; PortMaster allows 100 files per package and 90 MB per file); `Endless Sky.sh` extracts it on
-the first launch. The staged folder keeps `gamedata/` unpacked for the preview and manual copies. The tar is
+`gamedata/` becomes `endlesssky/gamedata.00.tar.gz` … `.09.tar.gz` (ten separate tar.gz files of about the same
+size, by `tools/port_zip.py`; PortMaster allows 100 files per package and 90 MB per file); `Endless Sky.sh` extracts
+them one by one on the first launch, showing the progress (`portmsg` has no progress bar). The staged folder keeps `gamedata/` unpacked for the preview and manual copies. The tar is
 reproducible (sorted entries, owner root, fixed dates), so the parts only change when the data does: git stores
-`release/` without a new 80 MB copy for every rebuild.
+`release/` without a new copy of the data for every rebuild.
 
 `release/endlesssky/` is the only place in the repo with the binary and the data (owner's decision, 2026-12-10).
 Refresh it with `make stage port release` whenever the binary, the data or anything in `port/` changes, and commit

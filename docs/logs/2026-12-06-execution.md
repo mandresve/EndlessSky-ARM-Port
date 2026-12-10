@@ -361,3 +361,11 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   (zip SHA-256 dd213d3e…): the script to `Roms/Ports (PORTS)/`, `endlesssky/` to `.ports/endlesssky/`. md5 of the
   binary, both data parts and the script checked on the device. No `conf/` and no `gamedata/`: the first launch
   extracts the data. Waiting for the owner's run.
+- Owner, first run of the clean install: the "Please wait" card doesn't move and looks frozen, but the data was
+  extracted and the game started fine. portmsg (PortMaster's message tool, `--wait` mode) has no progress bar:
+  the card is static until it is closed. Fix: `tools/port_zip.py` packs `gamedata/` as ten separate `.tar.gz`
+  (`gamedata.00.tar.gz` … `.09`, about the same uncompressed size each, reproducible, 29 files in the zip) and
+  `Endless Sky.sh` extracts them one by one with `pm_message "Extracting game data: N %"` (0 … 90 %). Tested on the
+  Mac with stubbed pm_message (ten messages, content identical to the staged data, parts deleted) and with BusyBox
+  1.27 in Docker (3879 files); shellcheck and `make pmcheck` clean. Not yet run on the Brick: the owner was playing
+  the previous build, so it was not reinstalled.
