@@ -369,3 +369,12 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   Mac with stubbed pm_message (ten messages, content identical to the staged data, parts deleted) and with BusyBox
   1.27 in Docker (3879 files); shellcheck and `make pmcheck` clean. Not yet run on the Brick: the owner was playing
   the previous build, so it was not reinstalled.
+- Owner: the on-screen keyboard sometimes covers dialogs, and while it is open some dialogs lose the focus (the
+  gamepad cursor is trapped on the keys: `TrapGamepadCursor`). `patches/0033`: L1 hides the keyboard and shows it
+  again (a "Hide (L1)" key in the bottom row; hidden, only a "Keyboard (L1)" tab at the bottom). Hidden, it lets
+  every other button, the D-Pad and the cursor through to the panel below, so the dialog is navigated as without
+  a keyboard; A on a text field shows it again (`Show()` un-hides the open one). After hiding or showing, the cursor
+  goes to the nearest zone (of the dialog, or a key), so A can't act where the keys were (DialogPanel's "A off the
+  buttons presses OK"). Built (binary md5 217c895b…, same NEEDED and symbol versions), patches 0001–0033 (the old
+  ones only renumbered "/33"), zip SHA-256 0733ca5b…, `make pmcheck` clean. Not run yet: the owner tests it.
+  READMEs' "Typing" paragraph mentions L1.

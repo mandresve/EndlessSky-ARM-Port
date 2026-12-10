@@ -97,8 +97,9 @@ help, the message log, hail, cloak, fighters, turret tracking, the nearest aster
 menu for your escorts: aim at an order with a stick and press A (B closes it). Orders go to all your escorts.
 
 **Typing** (pilot name, ship names, quantities): an on-screen keyboard opens when the game asks for text. Move
-with the D-Pad or the stick and press A on a key, or use B delete, Y space, X shift and Start accept. Press A on a
-text field to open the keyboard again.
+with the D-Pad or the stick and press A on a key, or use B delete, Y space, X shift and Start accept. L1 hides the
+keyboard, to see and use what it covers (a dialog's buttons), and shows it again; A on a text field also brings it
+back.
 
 **Job Board:** the left stick moves over the map and the D-Pad through the mission lists; A acts on the
 last one you used: on the map it picks the system (and its first mission), after the D-Pad it accepts the selected

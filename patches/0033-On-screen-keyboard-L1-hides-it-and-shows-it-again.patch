@@ -1,0 +1,222 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 08:53:31 -0500
+Subject: [PATCH 33/33] On-screen keyboard: L1 hides it and shows it again
+
+Hidden, it draws only a small "Keyboard (L1)" tab and lets the gamepad cursor and the buttons reach the panel
+below (a dialog's buttons it covered). A on a text field shows it again. After hiding or showing, the cursor goes to
+the nearest zone, so A doesn't act where the keys were. The bottom row gains a "Hide (L1)" key.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/OnScreenKeyboard.cpp | 79 ++++++++++++++++++++++++++++++++-----
+ source/OnScreenKeyboard.h   | 16 +++++++-
+ 2 files changed, 83 insertions(+), 12 deletions(-)
+
+diff --git a/source/OnScreenKeyboard.cpp b/source/OnScreenKeyboard.cpp
+index 8dd76c8..7e340fe 100644
+--- a/source/OnScreenKeyboard.cpp
++++ b/source/OnScreenKeyboard.cpp
+@@ -36,7 +36,7 @@ using namespace std;
+ 
+ namespace {
+ 	// Only one keyboard is shown at a time.
+-	bool isOpen = false;
++	OnScreenKeyboard *current = nullptr;
+ 
+ 	// The character keys, one string per row.
+ 	const vector<string> ROWS = {
+@@ -50,9 +50,10 @@ namespace {
+ 	const double KEY_HEIGHT = 32.;
+ 	const double GAP = 4.;
+ 	const double MARGIN = 8.;
+-	// The bottom row: shift, space, backspace, enter (in key widths).
+-	const double SPECIAL_WIDTHS[] = {2., 4., 2., 2.};
+-	const char *SPECIAL_LABELS[] = {"Shift (X)", "Space (Y)", "Del (B)", "OK (Start)"};
++	// The bottom row: shift, space, backspace, enter, hide (in key widths).
++	const double SPECIAL_WIDTHS[] = {2., 2., 2., 2., 2.};
++	const char *SPECIAL_LABELS[] = {"Shift (X)", "Space (Y)", "Del (B)", "OK (Start)", "Hide (L1)"};
++	const char *HIDDEN_LABEL = "Keyboard (L1)";
+ 
+ 	string Upper(const string &s)
+ 	{
+@@ -71,7 +72,10 @@ void OnScreenKeyboard::Show(UI &ui)
+ 	SDL_StartTextInput();
+ 	// ES_ONSCREEN_KEYBOARD=1 shows it even without a controller (for testing).
+ 	const char *force = getenv("ES_ONSCREEN_KEYBOARD");
+-	if(!isOpen && (SDL_NumJoysticks() > 0 || (force && *force == '1')))
++	// Asked for again (A on a text field) while hidden: show it.
++	if(current)
++		current->SetHidden(false);
++	else if(SDL_NumJoysticks() > 0 || (force && *force == '1'))
+ 		ui.Push(new OnScreenKeyboard());
+ }
+ 
+@@ -79,7 +83,7 @@ void OnScreenKeyboard::Show(UI &ui)
+ 
+ OnScreenKeyboard::OnScreenKeyboard()
+ {
+-	isOpen = true;
++	current = this;
+ 	SetTrapAllEvents(false);
+ 	SetInterruptible(false);
+ }
+@@ -88,7 +92,8 @@ OnScreenKeyboard::OnScreenKeyboard()
+ 
+ OnScreenKeyboard::~OnScreenKeyboard()
+ {
+-	isOpen = false;
++	if(current == this)
++		current = nullptr;
+ }
+ 
+ 
+@@ -111,6 +116,20 @@ void OnScreenKeyboard::Draw()
+ 	const Font &big = FontSet::Get(18);
+ 	const Font &small = FontSet::Get(14);
+ 
++	// Hidden: only a tab at the bottom that says how to bring it back.
++	if(hidden)
++	{
++		const Point tabSize(small.Width(HIDDEN_LABEL) + 2. * MARGIN, small.Height() + MARGIN);
++		const Rectangle tab = Rectangle::FromCorner(Point(-.5 * tabSize.X(), Screen::Bottom() - tabSize.Y()), tabSize);
++		FillShader::Fill(tab, back);
++		small.Draw(HIDDEN_LABEL, tab.Center() - .5 * Point(small.Width(HIDDEN_LABEL), small.Height()), hint);
++		// The panels below have drawn (and added their zones) already.
++		if(placeCursor)
++			CursorToNearest(GetUI().ZonePositions());
++		placeCursor = false;
++		return;
++	}
++
+ 	const double rowWidth = ROWS[0].size() * (KEY_WIDTH + GAP) - GAP;
+ 	const double height = (ROWS.size() + 1) * (KEY_HEIGHT + GAP) - GAP;
+ 	const Point size(rowWidth + 2. * MARGIN, height + 2. * MARGIN);
+@@ -140,7 +159,7 @@ void OnScreenKeyboard::Draw()
+ 	// The special keys.
+ 	vector<Rectangle> special;
+ 	Point pos = rowStart;
+-	for(size_t i = 0; i < 4; ++i)
++	for(size_t i = 0; i < 5; ++i)
+ 	{
+ 		double width = SPECIAL_WIDTHS[i] * (KEY_WIDTH + GAP) - GAP;
+ 		Rectangle key = Rectangle::FromCorner(pos, Point(width, KEY_HEIGHT));
+@@ -151,6 +170,7 @@ void OnScreenKeyboard::Draw()
+ 		pos += Point(width + GAP, 0.);
+ 	}
+ 
++	AddZone(special[4], [this]() { SetHidden(true); });
+ 	AddZone(special[3], [this]() { PressKey(SDLK_RETURN); });
+ 	AddZone(special[2], [this]() { PressKey(SDLK_BACKSPACE); });
+ 	AddZone(special[1], [this]() { Type(" "); });
+@@ -160,6 +180,39 @@ void OnScreenKeyboard::Draw()
+ 		const string text = it->second;
+ 		AddZone(it->first, [this, text]() { Type(text); });
+ 	}
++
++	if(placeCursor)
++	{
++		vector<Point> options;
++		for(const auto &key : keys)
++			options.push_back(key.first.Center());
++		for(const Rectangle &key : special)
++			options.push_back(key.Center());
++		CursorToNearest(options);
++	}
++	placeCursor = false;
++}
++
++
++
++void OnScreenKeyboard::SetHidden(bool hide)
++{
++	if(hide != hidden)
++		placeCursor = true;
++	hidden = hide;
++}
++
++
++
++void OnScreenKeyboard::CursorToNearest(const vector<Point> &options)
++{
++	const Point from = GamepadCursor::Position();
++	const Point *best = nullptr;
++	for(const Point &option : options)
++		if(!best || option.DistanceSquared(from) < best->DistanceSquared(from))
++			best = &option;
++	if(best)
++		GamepadCursor::SetPosition(*best);
+ }
+ 
+ 
+@@ -168,7 +221,7 @@ void OnScreenKeyboard::Draw()
+ // (a shop with its own navigation) must not take the cursor away.
+ bool OnScreenKeyboard::ControllerTriggerPressed(SDL_GameControllerAxis axis, bool positive)
+ {
+-	if(axis != SDL_CONTROLLER_AXIS_LEFTX && axis != SDL_CONTROLLER_AXIS_LEFTY)
++	if(hidden || (axis != SDL_CONTROLLER_AXIS_LEFTX && axis != SDL_CONTROLLER_AXIS_LEFTY))
+ 		return false;
+ 	const double sign = positive ? 1. : -1.;
+ 	GamepadCursor::MoveDir(axis == SDL_CONTROLLER_AXIS_LEFTX ? Point(sign, 0.) : Point(0., sign),
+@@ -180,7 +233,13 @@ bool OnScreenKeyboard::ControllerTriggerPressed(SDL_GameControllerAxis axis, boo
+ 
+ bool OnScreenKeyboard::ControllerButtonDown(SDL_GameControllerButton button)
+ {
+-	if(button == SDL_CONTROLLER_BUTTON_B)
++	// L1 hides or shows the keyboard. Hidden, every other button goes to the
++	// panel below (B = back, A on its buttons).
++	if(button == SDL_CONTROLLER_BUTTON_LEFTSHOULDER)
++		SetHidden(!hidden);
++	else if(hidden)
++		return false;
++	else if(button == SDL_CONTROLLER_BUTTON_B)
+ 		PressKey(SDLK_BACKSPACE);
+ 	else if(button == SDL_CONTROLLER_BUTTON_Y)
+ 		Type(" ");
+diff --git a/source/OnScreenKeyboard.h b/source/OnScreenKeyboard.h
+index e60ef3d..c61e26e 100644
+--- a/source/OnScreenKeyboard.h
++++ b/source/OnScreenKeyboard.h
+@@ -18,6 +18,7 @@ this program. If not, see <https://www.gnu.org/licenses/>.
+ #include "Panel.h"
+ 
+ #include <string>
++#include <vector>
+ 
+ class UI;
+ 
+@@ -30,10 +31,13 @@ class UI;
+ // closes itself when text input stops.
+ //
+ // Controls: move with the D-Pad or the stick and press A on a key, or use
+-// B = backspace, Y = space, X = shift, Start = enter.
++// B = backspace, Y = space, X = shift, Start = enter. L1 hides it (to see and
++// use what it covers, e.g. a dialog's buttons) and shows it again.
+ class OnScreenKeyboard : public Panel {
+ public:
+-	bool TrapGamepadCursor() const override { return true; }
++	// While shown, the gamepad cursor stays on the keys; hidden, it reaches the
++	// panel below.
++	bool TrapGamepadCursor() const override { return !hidden; }
+ 	// Start text input and, if a game controller is connected, show the
+ 	// keyboard on the given UI. Call this where Android would pop up its IME.
+ 	static void Show(UI &ui);
+@@ -51,10 +55,18 @@ protected:
+ 
+ 
+ private:
++	void SetHidden(bool hide);
++	static void CursorToNearest(const std::vector<Point> &options);
+ 	void Type(const std::string &text) const;
+ 	void PressKey(SDL_Keycode key) const;
+ 
+ 
+ private:
+ 	bool shift = false;
++	// Hidden with L1: nothing is drawn but a small tab, and the controller's
++	// buttons and the cursor work on the panel below.
++	bool hidden = false;
++	// After hiding or showing, put the gamepad cursor on the nearest zone (of
++	// the panel below, or a key), so that A doesn't act where the keys were.
++	bool placeCursor = false;
+ };

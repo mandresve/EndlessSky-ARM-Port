@@ -24,12 +24,14 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Ready for the first release, not released (2026-12-10):** `release/endlesssky/` holds the port as the
-  PortMaster-New PR would add it (29 files, 94 MB; zip SHA-256 cb4ba67b…, binary md5 b7302ef6…, unchanged since
-  beta 2, patches 0001–0032). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
+  PortMaster-New PR would add it (29 files, 94 MB; zip SHA-256 0733ca5b…, binary md5 217c895b…,
+  patches 0001–0033). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
   didn't exit properly with `"$BINARY"`), `port.json` `"reqs": ["analog_1", "analog_2"]`, port README without the
   "Beta" note, reproducible data parts, `port.json` mode 644 in the zip, "Porter: @mandresve" above the game
   version on the main menu (`port/plugin/porter.txt`, data only). The data ships as ten `.tar.gz` extracted one by one, with
-  "Extracting game data: N %" (owner: the old single message looked frozen). `make pmcheck` (PortMaster-New's
+  "Extracting game data: N %" (owner: the old single message looked frozen).
+  On-screen keyboard: L1 hides it (a "Keyboard (L1)" tab stays) and shows it again; hidden, the cursor and the
+  buttons reach the dialog below (`patches/0033`, owner's request: it covered dialogs and trapped the cursor). `make pmcheck` (PortMaster-New's
   `build_release.py --do-check`) clean. The owner tests it on the Brick (visual checks are the owner's): Select+Start
   must still quit, and PortMaster there must still list the port (`DEVICE_CAPABILITIES` must hold `analog_2`; the
   Brick's `control.txt` says `ANALOG_STICKS=0`). `gameinfo.xml`'s `<releasedate>` is still 2026-12-08: set it on
