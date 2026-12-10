@@ -23,6 +23,7 @@ import zipfile
 from pathlib import Path
 
 PART_SIZE = 80 * 1024 * 1024
+FIXED_DATE = 1767225600  # 2026-01-01 00:00:00 UTC
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
 name = src.name
@@ -44,6 +45,9 @@ def pack(folder):
                 info = tar.gettarinfo(path, path.relative_to(folder.parent).as_posix())
                 info.uid = info.gid = 0
                 info.uname = info.gname = "root"
+                # A fixed date (as the zip entries'): `make stage` copies the files anew, and their own dates would
+                # make every build's parts differ even when the data doesn't.
+                info.mtime = FIXED_DATE
                 info.mode = 0o755 if path.is_dir() else 0o644
                 if path.is_dir():
                     tar.addfile(info)
@@ -75,14 +79,16 @@ files.sort(key=lambda f: f[1].lower())
 with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
     for path, rel in files:
         if rel.endswith("/port.json"):
-            zf.writestr(rel, json.dumps(info, indent=4))
+            zi = zipfile.ZipInfo(rel, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.external_attr = 0o100644 << 16  # a regular file, rw-r--r--
+            zf.writestr(zi, json.dumps(info, indent=4), compress_type=zipfile.ZIP_DEFLATED)
         else:
             # ZipFile.write keeps each file's mode, so the binary stays executable.
             zf.write(path, rel)
     for i, part in enumerate(parts):
         # Already compressed: stored, so the zip doesn't spend time on it.
         zi = zipfile.ZipInfo(f"{name}/gamedata.tar.gz.{i:02d}", date_time=(2026, 1, 1, 0, 0, 0))
-        zi.external_attr = 0o644 << 16
+        zi.external_attr = 0o100644 << 16  # a regular file, rw-r--r--
         zf.writestr(zi, part, compress_type=zipfile.ZIP_STORED)
 print(f"{out}: {len(files) + len(parts)} files ({len(parts)} gamedata parts, "
       f"{sum(map(len, parts)) // 1048576} MB packed)")

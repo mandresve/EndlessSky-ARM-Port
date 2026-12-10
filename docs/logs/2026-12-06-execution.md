@@ -325,3 +325,25 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   640x480 / 61 KB, genres valid, binary GLIBC_2.29 / GLIBCXX_3.4.26. `make port` now also runs shellcheck and
   checks the screenshot. port/README.md: the "Beta" paragraph replaced by the tested CFWs and screen sizes.
 - SSH to the Brick with `expect` failed again (password prompt answered, no login): the owner opens the socket.
+- Owner: polish pass for the first release; the owner does the visual and Brick tests, I check code, docs and
+  packaging. The owner thinks the known issues are fixed: the conversation's name labels use the 14 px font since
+  `patches/0014`; the panel's left position is upstream's layout (`ConversationPanel.cpp` draws from
+  `Screen::Left()`). Both known issues stay listed until the owner re-checks them.
+- Code review of the 32 patches (`git diff e97bd6d HEAD` in the clone, 45 files, +1295 / -139): on-screen keyboard,
+  UI event routing (D-Pad, B = back, A on zones), radial menu and Fleet orders, controller extras, startup
+  diagnostics, SIGUSR1 screenshots, preferences, shops, job board, map, player and ship info, logbook, dialogs,
+  conversation name pre-fill. No crash or logic bug found; checked in particular that ShipInfoPanel's pad weapon swap
+  can't index a weapon of another ship (`UpdateInfo()` resets `padSwapIndex`), that the menu commands without icons
+  only draw no icon, and that the 14/16/18 font setting is clamped. Cosmetic, left as is (a rebuild for comments
+  isn't worth it): `Screen.cpp`'s comment names the plugin "portmaster layout" (it is `handheld_layout`).
+  endless-mobile's compact_layout plugin logs "about.txt is deprecated": upstream's file, harmless.
+- Packaging bugs fixed in `tools/port_zip.py`: the data tar kept each file's date, and `make stage` renews them, so
+  every build gave new 80 MB parts (now a fixed date: verified identical after touching every staged file);
+  `port.json` went into the zip with mode 600 and the stored entries had no file type (now regular files, 644).
+- Owner: a release folder in the repo with what the zip holds, unpacked. `make release` writes
+  `release/endlesssky/` (the PR's `ports/endlesssky/`: 21 files, 94 MB, binary and data parts) and `make pmcheck`
+  runs PortMaster-New's `build_release.py --do-check` on it: clean. CLAUDE.md rule 4 now names this exception;
+  `.gitattributes` marks its files binary. Zip SHA-256 d68de775…, binary md5 b7302ef6… (unchanged since beta 2).
+- Owner: name the package `endless-sky`. Not done: PortMaster's AGENTS.md wants the port folder "lowercase, no
+  dashes or underscores" and the binary named after it; the player already sees "Endless Sky". Told the owner;
+  recorded as a pitfall in CLAUDE.md.

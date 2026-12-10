@@ -108,6 +108,7 @@ Source: `~/Library/CloudStorage/OneDrive-uptc.edu.co/Documentos/R&D Personal/Tri
 ```
 EndlessSky-ARM-Port/                    ← this git repo (OneDrive; GitHub: mandresve)
 ├── PLAN.md, CLAUDE.md, README.md, LICENSE (GPL-3.0)
+├── release/endlesssky/                 the finished port (`make release`): binary and data parts, as the PR adds it
 ├── UPSTREAM                            endless-mobile repo, branch, release and commit (release 64 = e97bd6d0)
 ├── Makefile                            image | src | patches | build | check-bin | stage | port | shell
 ├── docker/                             build image (Ubuntu 20.04 arm64, g++-10); preview/ (Xvfb + Mesa)
@@ -315,7 +316,7 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
       └── libs.aarch64/               only if ldd on some CFW asks for it
   ```
   Saves go in `endlesssky/conf/` (`saves/`, `preferences.txt`, `keys.txt`, `errors.txt`).
-- [x] Files > 90 MB and > 100 files (bot warning on beta 1): `tools/port_zip.py` packs `gamedata/` (3878 files, 315 MB) into a reproducible `.tar.gz` split in 80 MB parts (87 MB in all); `Endless Sky.sh` joins and extracts them on the first launch (`cat | gunzip -c | tar -xf -`: BusyBox 1.27's tar has no `--no-same-owner`), with `pm_message` / `pm_show_error`. 21 files in the zip. Verified on the Brick (2026-12-08): extracted and started.
+- [x] Files > 90 MB and > 100 files (bot warning on beta 1): `tools/port_zip.py` packs `gamedata/` (3878 files, 315 MB) into a reproducible `.tar.gz` (fixed dates since 2026-12-10) split in 80 MB parts (87 MB in all); `Endless Sky.sh` joins and extracts them on the first launch (`cat | gunzip -c | tar -xf -`: BusyBox 1.27's tar has no `--no-same-owner`), with `pm_message` / `pm_show_error`. 21 files in the zip. Verified on the Brick (2026-12-08): extracted and started.
 - [x] `make port` (🔁): checks CRLF, the script header, `port.json`, symlinks, files > 90 MB and stray files, writes `out/endlesssky.zip` and checks its layout and ≤ 100 files. Also `shellcheck -S error` and the screenshot's size (640×480, < 100 KB), added 2026-12-10.
 - [x] Run the official checks on a PortMaster-New clone (🔁 as in 0rbe): `python3 tools/build_release.py --do-check` clean on 2026-12-10 (sparse clone in `~/dev/PortMaster-New`, `ports/endlesssky/` laid out from the zip: the PR folder holds the `.tar.gz` parts, not `gamedata/`; 21 files). `--quick-build` and `build_gameinfo.py` not run.
 - [x] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB: in flight, 61 KB.
@@ -327,7 +328,8 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
 - [ ] Test on the Brick Pro with PortMaster on the firmwares the owner has (TrimUI stock, Knulli, muOS…). Never present as tested what hasn't been.
 - [x] Testing thread in `#testing-n-dev` (PortMaster requires it before accepting the PR), opened 2026-12-08 with beta 1: https://discord.com/channels/1122861252088172575/1579960924767523017 — wanted: rk3326 and h700 at 640×480 (**is 1 GB enough?**), rk3566 (Panfrost and Libmali), sd865 (ROCKNIX, Wayland), 720×720.
 - [x] Every CFW and resolution in the PR template reported (2026-12-10): RG353V dArkOS, RG351V AmberELEC (rk3326, 1 GB), RGSP muOS, RG CubeXX Knulli (720×720), X55 ROCKNIX Libmali and Panfrost, plus RP5 ROCKNIX Adreno and the Brick Pro. dArkOS didn't exit properly → gptokeyb2 gets `"endlesssky"` (next beta).
-- [ ] Next beta with the gptokeyb2 fix, re-checked on the Brick Pro (exit with Select+Start), announced in the thread; ask for a dArkOS re-check.
+- [x] Release folder in the repo (owner, 2026-12-10): `make release` → `release/endlesssky/`, the PR's `ports/endlesssky/`; `make pmcheck` runs `build_release.py --do-check` on it (clean).
+- [ ] Next release with the gptokeyb2 fix and `reqs`, re-checked on the Brick Pro by the owner (exit with Select+Start, the port still listed in PortMaster), announced in the thread; ask for a dArkOS re-check.
 - [ ] Decide from the results whether the port needs a restriction in `port.json`'s `reqs` (e.g. minimum RAM ⚠️ check whether PortMaster supports that) or a note in the README.
 - [ ] Fork `PortsMaster/PortMaster-New`, branch `endlesssky`, copy the folder, open the PR with the template, honestly marking which parts an AI wrote. **The owner opens it** (or I do, with explicit permission).
 - [ ] Maintain the PR: fixes go to the same PR; never close and reopen.

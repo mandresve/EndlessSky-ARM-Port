@@ -1,0 +1,4 @@
+# The finished port (make release): binary files, never diffed or merged as text.
+release/endlesssky/endlesssky/*.aarch64 binary
+release/endlesssky/endlesssky/gamedata.tar.gz.* binary
+release/endlesssky/*.png binary

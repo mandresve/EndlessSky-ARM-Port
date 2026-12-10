@@ -62,13 +62,24 @@ and commit `patches/` here. `make src` rebuilds the clone from scratch with them
 make stage    # → ~/dev/endlesssky-port/out/endlesssky/: binary, gamedata (Android .ktx images, sounds, data,
               #   the handheld_layout plugin from tools/make_layout.py and port/plugin/help.txt, controller extras)
 make port     # adds port.json, gameinfo.xml, README.md, the screenshot and licenses/, checks PortMaster's rules
-              #   (CRLF, script header, JSON, symlinks, files > 90 MB, ≤ 100 files) and writes out/endlesssky.zip
+              #   (CRLF, script header, JSON, shellcheck -S error, screenshot 640x480 < 100 KB, symlinks,
+              #   files > 90 MB, ≤ 100 files) and writes out/endlesssky.zip
+make release  # unpacks the zip into release/endlesssky/ in this repo: the folder the PortMaster-New pull request
+              #   adds as ports/endlesssky/ (README, port.json, gameinfo.xml, screenshot next to the script)
+make pmcheck  # PortMaster-New's own check (tools/build_release.py --do-check) on release/endlesssky/;
+              #   needs a clone in ~/dev/PortMaster-New (PMNEW=…), a sparse one with tools/ is enough
 ```
 
 `make port` doesn't re-stage: after `make build` or a change in `port/`, run `make stage port`. In the zip,
 `gamedata/` becomes `endlesssky/gamedata.tar.gz.00`, `.01`, … (a gzipped tar split in 80 MB parts, by
 `tools/port_zip.py`; PortMaster allows 100 files per package and 90 MB per file); `Endless Sky.sh` extracts it on
-the first launch. The staged folder keeps `gamedata/` unpacked for the preview and manual copies.
+the first launch. The staged folder keeps `gamedata/` unpacked for the preview and manual copies. The tar is
+reproducible (sorted entries, owner root, fixed dates), so the parts only change when the data does: git stores
+`release/` without a new 80 MB copy for every rebuild.
+
+`release/endlesssky/` is the only place in the repo with the binary and the data (owner's decision, 2026-12-10).
+Refresh it with `make stage port release` whenever the binary, the data or anything in `port/` changes, and commit
+it with that change.
 
 ## Testing without the device
 

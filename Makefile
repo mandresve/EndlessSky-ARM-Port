@@ -1,6 +1,7 @@
 # Endless Sky port — build orchestration (PLAN.md §3 and Phase 1).
 #
-# The repo (this folder) holds only light files. The game sources and the build live outside OneDrive, in $(WORK).
+# The repo (this folder) holds only light files, plus release/ (the finished port, owner's decision 2026-12-10). The
+# game sources and the build live outside OneDrive, in $(WORK).
 #
 #   make image     build the Docker image (Ubuntu 20.04 arm64, g++-10, static deps)
 #   make src       clone endless-mobile at the commit in UPSTREAM and apply patches/ (branch `portmaster`)
@@ -10,6 +11,9 @@
 #   make stage     assemble the port folder → $(WORK)/out/endlesssky/. ASSETS=ktx (default): endless-mobile's Android
 #                  assets (ETC2 .ktx images, mp3 sounds + the sounds that only exist as wav, compact_layout plugin);
 #                  ASSETS=png: the desktop PNG images and wav sounds
+#   make port      check PortMaster's rules and write the zip → $(OUT)/endlesssky.zip
+#   make release   unpack the zip into release/endlesssky/ (the folder the PortMaster-New PR adds as ports/endlesssky/)
+#   make pmcheck   run PortMaster-New's own check (build_release.py --do-check) on release/endlesssky/
 #   make shell     shell in the build container
 
 WORK    ?= $(HOME)/dev/endlesssky-port
@@ -20,6 +24,8 @@ ASSETS  ?= ktx
 ANDROID_ASSETS = $(SRC)/android/app/src/main/assets/endless-sky-data
 IMAGE   ?= endlesssky-build:focal-gcc10
 PREVIEW_IMAGE ?= endlesssky-preview:jammy
+PMNEW   ?= $(HOME)/dev/PortMaster-New
+RELEASE  = $(CURDIR)/release/endlesssky
 JOBS    ?= 6
 
 UPSTREAM_REPO   := $(shell sed -n 's/^repo=//p' UPSTREAM)
@@ -37,7 +43,7 @@ CMAKE_FLAGS = -G Ninja -DCMAKE_BUILD_TYPE=Release -DES_GLES=ON -DES_USE_VCPKG=OF
               -DCMAKE_CXX_STANDARD_LIBRARIES="-logg -lz -lm" \
               -DCMAKE_SKIP_RPATH=ON
 
-.PHONY: image src patches build check-bin stage port shell
+.PHONY: image src patches build check-bin stage port release pmcheck shell
 
 image:
 	docker build -t $(IMAGE) docker/
@@ -139,6 +145,25 @@ port:
 	  || { echo "ERROR: the zip must hold Endless Sky.sh and endlesssky/ (with README.md) at its root"; exit 1; }
 	@test "$$(unzip -Z1 "$(OUT)/endlesssky.zip" | grep -vc '/$$')" -le 100 || { echo "ERROR: more than 100 files in the zip"; exit 1; }
 	@ls -la "$(OUT)/endlesssky.zip"
+
+# The release folder in the repo: exactly the zip's content, laid out as PortMaster-New's ports/endlesssky/ (README,
+# port.json, gameinfo.xml and the screenshot next to the script instead of inside endlesssky/). Run after `make port`.
+release:
+	@test -f "$(OUT)/endlesssky.zip" || { echo "run make port first"; exit 1; }
+	rm -rf "$(OUT)/release" "$(RELEASE)" && mkdir -p "$(OUT)/release" "$(RELEASE)"
+	cd "$(OUT)/release" && unzip -q "$(OUT)/endlesssky.zip"
+	cd "$(OUT)/release/endlesssky" && mv README.md port.json gameinfo.xml screenshot.png "$(RELEASE)/"
+	mv "$(OUT)/release/Endless Sky.sh" "$(OUT)/release/endlesssky" "$(RELEASE)/" && rm -rf "$(OUT)/release"
+	chmod 644 "$(RELEASE)/Endless Sky.sh"
+	@echo "$(RELEASE): $$(find "$(RELEASE)" -type f | wc -l | tr -d ' ') files, $$(du -sh "$(RELEASE)" | cut -f1)"
+
+# PortMaster-New's own check on the release folder. PMNEW: a clone of PortsMaster/PortMaster-New (a sparse one with
+# tools/ is enough: git clone --depth 1 --filter=blob:none --sparse …, then git sparse-checkout set tools .github).
+pmcheck:
+	@test -f "$(PMNEW)/tools/build_release.py" || { echo "no PortMaster-New clone in $(PMNEW)"; exit 1; }
+	@test -d "$(RELEASE)" || { echo "run make release first"; exit 1; }
+	rm -rf "$(PMNEW)/ports/endlesssky" && mkdir -p "$(PMNEW)/ports" && cp -R "$(RELEASE)" "$(PMNEW)/ports/endlesssky"
+	cd "$(PMNEW)" && python3 tools/build_release.py --do-check
 
 shell:
 	docker run --rm -it -v "$(WORK)":"$(WORK)" -v "$(CURDIR)":"$(CURDIR)" -w "$(WORK)" $(IMAGE) bash

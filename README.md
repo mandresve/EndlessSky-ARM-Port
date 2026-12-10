@@ -197,6 +197,7 @@ How reports are handled: [docs/TESTING.md](docs/TESTING.md).
 | `CLAUDE.md` | Working rules and current status (hand-over document) |
 | `UPSTREAM`, `patches/` | The exact endless-mobile commit and the port's changes to it |
 | `port/` | Launch script, gptokeyb2 config, PortMaster metadata and README, licenses, the help-text plugin and the controller extras |
+| `release/endlesssky/` | The finished port as PortMaster-New's `ports/endlesssky/`: the zip's content, unpacked (binary and the data as split `.tar.gz`) |
 | `tools/` | Layout plugin generator, PortMaster zip builder, headless preview with a virtual controller |
 | `docker/`, `Makefile` | Build and preview environments |
 | `probe/` | Device probes (Phase 0) |

@@ -23,12 +23,17 @@ Only the current state goes here; the history (what was done, in order, and why)
   than 100 files → `gamedata/` ships as `gamedata.tar.gz.00/.01`, extracted on the first launch; `<releasedate>`).
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
-- **Pending for beta 3:** `port/Endless Sky.sh` now starts gptokeyb2 as `$GPTOKEYB2 "endlesssky" -c …` (was
-  `"$BINARY"`): on dArkOS the port didn't exit properly (PortMaster tester, 2026-12-10). `port.json` has
-  `"reqs": ["analog_1", "analog_2"]` (owner, 2026-12-10). Zip built (binary unchanged, md5 b7302ef6…), official
-  `build_release.py --do-check` clean; not yet re-checked on the Brick (Select+Start must still quit, and PortMaster
-  there must still list the port: check `DEVICE_CAPABILITIES` has `analog_2`), not released.
-- **Next:** release beta 3 with that fix (after the Brick re-check) and ask for a dArkOS re-check; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
+- **Ready for the first release, not released (2026-12-10):** `release/endlesssky/` holds the port as the
+  PortMaster-New PR would add it (21 files, 94 MB; zip SHA-256 d68de775…, binary md5 b7302ef6…, unchanged since
+  beta 2, patches 0001–0032). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
+  didn't exit properly with `"$BINARY"`), `port.json` `"reqs": ["analog_1", "analog_2"]`, port README without the
+  "Beta" note, reproducible data parts, `port.json` mode 644 in the zip. `make pmcheck` (PortMaster-New's
+  `build_release.py --do-check`) clean. The owner tests it on the Brick (visual checks are the owner's): Select+Start
+  must still quit, and PortMaster there must still list the port (`DEVICE_CAPABILITIES` must hold `analog_2`; the
+  Brick's `control.txt` says `ANALOG_STICKS=0`). `gameinfo.xml`'s `<releasedate>` is still 2026-12-08: set it on
+  release day.
+- **Next:** the owner's Brick check of `release/endlesssky/`; then release (beta 3 or the first release, the owner
+  decides), ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
   the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list
   at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); every required CFW and resolution is now
@@ -44,8 +49,10 @@ Only the current state goes here; the history (what was done, in order, and why)
   higher resolution ticked in the PR list. Sound and the exact resolution not stated.
 - **PortMaster tester (Ganimoth, The Crew), 2026-12-10:** ✅ RG353V dArkOS (but no clean exit, see above), RG351V
   AmberELEC, RGSP muOS, RG CubeXX Knulli, X55 ROCKNIX Libmali and Panfrost. Build not stated (beta 2 assumed), no logs.
-- **Known issues:** the conversation panel sits left of centre at 120 %, and its name labels overlap the fields.
-  At 640×480 the HUD's "no target" label shows under the planet's Bank button.
+- **Known issues, to be re-checked by the owner (who thinks they are fixed):** the name labels of the conversation
+  panel overlapped the fields (they use the 14 px font since `patches/0014`); at 640×480 the HUD's "no target" label
+  showed under the planet's Bank button. The conversation panel sitting left of centre is the game's own layout
+  (`ConversationPanel.cpp` draws it from `Screen::Left()`), not a port bug.
 - **Memory (Phase 3, open):** RSS ~404 MB / `MemAvailable` ~90 MB at the menu and landed, 417 MB / 71 MB in flight;
   target > 100 MB free at the worst moment. Levers: PLAN.md Phase 3. Sampler: `probe/memlog.sh`.
 - **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (playability) not started; 8 in
@@ -73,6 +80,9 @@ Nothing that matters may live only in the chat or in Claude's local memory.
 4. **Light repo, heavy work elsewhere.** This folder is in OneDrive and is the git repo: only plan, packaging,
    patches, scripts and docs go here. Game sources, builds and big assets live in `~/dev/endlesssky-port/` (never in
    OneDrive). Changes to the game are commits on branch `portmaster` of the local clone, exported to `patches/`.
+   **One exception** (owner, 2026-12-10): `release/endlesssky/`, the finished port (binary and data parts, ~94 MB),
+   written by `make release`. Refresh it with `make stage port release` and commit it together with any change to
+   the binary, the data or `port/`; never edit it by hand.
 5. **Never store secrets** in the repo (device password, tokens). Ask the owner for the device IP and password.
 6. **Device:** don't install anything on the Brick or change its system. Temporary files go in `/tmp` (tmpfs) and
    are deleted afterwards. Anything added to the SD card for a test is removed afterwards. Ask before anything else.
@@ -126,7 +136,9 @@ the GitHub repo is `EndlessSky-ARM-Port`). Paths in `~/dev` can be overridden: `
 | `make check-bin` | NEEDED libraries and highest GLIBC / GLIBCXX / CXXABI of the binary |
 | `make shell` | Interactive shell in the build container |
 | `make stage` | Assemble `$WORK/out/endlesssky/` (binary, gamedata, handheld_layout plugin, controller extras) |
-| `make port` | Add metadata, README and licenses, check PortMaster's rules, write `$WORK/out/endlesssky.zip` |
+| `make port` | Add metadata, README and licenses, check PortMaster's rules (shellcheck, screenshot too), write `$WORK/out/endlesssky.zip` |
+| `make release` | Unpack the zip into `release/endlesssky/` (the PR's `ports/endlesssky/`) |
+| `make pmcheck` | PortMaster-New's `build_release.py --do-check` on `release/endlesssky/` (clone in `~/dev/PortMaster-New`) |
 | `tools/preview.sh [-s WxH] [-c CONF] NAME STEPS…` | Headless run driven by the virtual pad (`pad:`, `stick:`, `shot:`, `usr1`) |
 | `./tools/check_catalog.sh "endless sky"` | Is the game already in PortMaster's catalogue? |
 
@@ -173,7 +185,10 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **`control.txt` reports `ANALOG_STICKS=0`** on the Brick Pro (it has two). Don't decide controls from it.
 - **SDL's Guide/Menu button doesn't exist on the Brick** (raw button 15, unmapped). Bind nothing to it.
 - **BusyBox 1.27's `tar` (the Brick) has no `--no-same-owner`** (PortMaster's bot suggests it): use `tar -xf -`.
-- **`make port` doesn't re-stage:** after `make build`, run `make stage port`, or the zip keeps the old binary.
+- **`make port` doesn't re-stage:** after `make build`, run `make stage port release`, or the zip and `release/`
+  keep the old binary.
+- **Port names have no dashes or underscores** (PortMaster's AGENTS.md: `portname/`, `portname.aarch64`). The owner
+  asked for `endless-sky` on 2026-12-10; it stays `endlesssky`. The player sees "Endless Sky" (script and title).
 - **gptokeyb2 gets the process name, keep it ≤ 15 characters:** `"endlesssky.aarch64"` broke the exit on dArkOS
   (the kernel's `comm` is cut to 15 characters). Pass `"endlesssky"`.
 - The device's BusyBox has no `timeout` or `nohup`: background a process and `kill` it after `sleep`.
