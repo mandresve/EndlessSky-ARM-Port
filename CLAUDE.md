@@ -24,7 +24,7 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Ready for the first release, not released (2026-12-10):** `release/endlesssky/` holds the port as the
-  PortMaster-New PR would add it (21 files, 94 MB; zip SHA-256 8b263de4…, binary md5 217c895b…,
+  PortMaster-New PR would add it (21 files, 94 MB; zip SHA-256 dd764b8a…, binary md5 217c895b…,
   patches 0001–0033). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
   didn't exit properly with `"$BINARY"`), `port.json` `"reqs": ["analog_1", "analog_2"]`, port README without the
   "Beta" note, reproducible data parts, `port.json` mode 644 in the zip, "Porter: @mandresve" above the game
@@ -190,8 +190,9 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **`control.txt` reports `ANALOG_STICKS=0`** on the Brick Pro (it has two). Don't decide controls from it.
 - **SDL's Guide/Menu button doesn't exist on the Brick** (raw button 15, unmapped). Bind nothing to it.
 - **BusyBox 1.27's `tar` (the Brick) has no `--no-same-owner`** (PortMaster's bot suggests it): use `tar -xf -`.
-- **`make port` doesn't re-stage:** after `make build`, run `make stage port release`, or the zip and `release/`
-  keep the old binary.
+- **`make port` doesn't re-stage:** after `make build` or a change in the data or `port/plugin/`, run
+  `make stage port release`, or the zip and `release/` keep the old ones. (`make port` re-copies the launch script
+  and the `.ini` since 2026-12-10, after a zip shipped a stale script.)
 - **Port names have no dashes or underscores** (PortMaster's AGENTS.md: `portname/`, `portname.aarch64`). The owner
   asked for `endless-sky` on 2026-12-10; it stays `endlesssky`. The player sees "Endless Sky" (script and title).
 - **portmsg (`pm_message`) can't update a card:** every new message closes it and opens another, and the screen

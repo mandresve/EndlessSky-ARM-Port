@@ -390,3 +390,11 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   devices) with clearer text: "Extracting the game data (first start only). It takes a few minutes, and this
   screen stays as it is until the game starts." `tools/port_zip.py` back to the split tar, keeping the fixed dates
   and file modes. Zip SHA-256 8b263de4…, 21 files; `make pmcheck` clean. CLAUDE.md pitfall added.
+- My mistake: the previous zip was built with `make port release` only, so it carried the staged ten-part script
+  with the two-part data (the game would have reported "No game data found"). Caught on the device by checking
+  the script before the owner ran it; rebuilt with `make stage port release`, reinstalled clean (script, binary and
+  both parts md5-checked). `make port` now re-copies the launch script and the `.ini` from `port/`.
+- The parts still changed on every `make stage` with the same data: ImageMagick writes a tIME chunk (the build's
+  time) into the generated 16 px font. `-define png:exclude-chunks=date,time` → the parts are now identical across
+  two full `make stage port release` runs. (The Brick's install has the parts from just before this fix: same data
+  except that PNG chunk.)

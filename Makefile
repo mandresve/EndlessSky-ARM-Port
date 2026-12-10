@@ -106,7 +106,7 @@ endif
 	@# 16 px UI font: the 18 px atlas (98 glyphs of 36x36) scaled to 32x32 glyphs (patch "Gamepad: …16 px font").
 	mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font"
 	docker run --rm -v "$(WORK)":"$(WORK)" $(PREVIEW_IMAGE) convert "$(SRC)/images/font/ubuntu18r.png" \
-	  -filter Lanczos -resize 3136x32! -define png:color-type=6 "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font/ubuntu16r.png"
+	  -filter Lanczos -resize 3136x32! -define png:color-type=6 -define png:exclude-chunks=date,time "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/images/font/ubuntu16r.png"
 	@echo "images: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/images" -type f | wc -l) files," \
 	  "sounds: $$(find "$(OUT)/endlesssky/endlesssky/gamedata/sounds" -type f | wc -l) files," \
 	  "$$(find "$(OUT)/endlesssky" | wc -l) entries in all"
@@ -117,6 +117,8 @@ endif
 port:
 	@test -f "$(OUT)/endlesssky/endlesssky/endlesssky.aarch64" || { echo "run make stage first"; exit 1; }
 	cp port/port.json port/gameinfo.xml port/README.md "$(OUT)/endlesssky/"
+	@# The launch script and the .ini again, so a change in port/ never misses the zip (make stage copies them too).
+	cp "port/Endless Sky.sh" "$(OUT)/endlesssky/" && cp port/endlesssky.ini "$(OUT)/endlesssky/endlesssky/"
 	@# Screenshots must be captured on a device (docs/TESTING.md → Screenshots); the zip is valid without one.
 	if [ -f port/screenshot.png ]; then cp port/screenshot.png "$(OUT)/endlesssky/"; \
 	else echo "WARNING: port/screenshot.png is missing (needed for the pull request, not for testing)"; fi
