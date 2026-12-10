@@ -36,7 +36,12 @@ Only the current state goes here; the history (what was done, in order, and why)
   (`docs/logs/brick-2026-12-10-release.txt`). Steps: `docs/release/release-runbook.md`; PR text:
   `docs/release/portmaster-pr.md`. PortMaster on the Brick lists the port only if `DEVICE_CAPABILITIES` holds
   `analog_2` (it does: `device_info_trimui_trimui_brick_pro.env`; `control.txt` says `ANALOG_STICKS=0`).
-- **Next:** the PortMaster PR (`docs/release/release-runbook.md` §4, on the owner's go), ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
+- **PortMaster PR open: PortsMaster/PortMaster-New#2939** (2026-12-10, branch `endlesssky` of the fork
+  `mandresve/PortMaster-New`, one commit on upstream 9391794; text: `docs/release/portmaster-pr.md`). During review,
+  push fixes to the same branch (copy `release/endlesssky/` over `ports/endlesssky/`, `--do-check`); never reopen.
+  Another porter (monkeyx-net) had a WIP build of upstream Endless Sky with keyboard/mouse emulation in
+  PortMaster-Build-Templates; he said on Discord he won't submit it.
+- **Next:** follow PR #2939's review, announce 0.11.4 in the testing thread, ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
   the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list
   at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); every required CFW and resolution is now

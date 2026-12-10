@@ -428,3 +428,14 @@ What was done, in order, and why. Append new entries at the end; start a new fil
     pending; Brick rows in README and the matrix.
   - `make port release pmcheck` clean (22 files), `build_gameinfo.py` clean, `--quick-build` = ours except the
     README's name. Zip SHA-256 54e8a133…. GitHub release `v0.11.4` created (owner: "hagamos el release").
+- 2026-12-10, after the release. monkeyx-net (PortMaster porter) wrote on Discord that he had been working on Endless
+  Sky. His `PortMaster-Build-Templates` repo (`recipes/ports/endlesssky`, `new_ports/endlesssky`, first commit
+  2026-12-09) builds upstream 0.11.4 for aarch64 and x86_64, with gptokeyb keyboard/mouse emulation, a Love2D data
+  extractor and memory-saving preferences by default; no PR. He said he will not submit his port. The owner's reply
+  offers help (our patches are GPL; the 15-character gptokeyb2 process name issue on dArkOS also hits his script).
+  The owner had a WIP entry on Discord and moved it to completed with the release.
+- PortMaster PR opened (owner: "hagamos el pr a portmaster"): PortsMaster/PortMaster-New#2939, "New Port: Endless
+  Sky". Template and AGENTS.md re-read (unchanged since 2026-12-07); sparse clone of upstream (9391794), branch
+  `endlesssky`, `release/endlesssky/` copied to `ports/endlesssky/` (22 files), `build_release.py --do-check`:
+  New 1, Broken 0, no warnings; pushed to the fork (GitHub's 50 MB advisory for the 80 MB data part; the repo uses
+  no LFS). "I read AGENTS.md" ticked (the owner read it).

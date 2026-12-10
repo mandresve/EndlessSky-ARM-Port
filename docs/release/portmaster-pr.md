@@ -1,4 +1,7 @@
-# PortMaster pull request — draft
+# PortMaster pull request
+
+**Opened: PortsMaster/PortMaster-New#2939** (2026-12-10, branch `endlesssky` of `mandresve/PortMaster-New`). The
+text below is what was posted (line breaks inside paragraphs joined). During review, push fixes to the same branch.
 
 The text of the new-port PR to `PortsMaster/PortMaster-New`, following its `.github/PULL_REQUEST_TEMPLATE.md` and
 `AGENTS.md` (re-read 2026-12-10). Steps to open it: `docs/release/release-runbook.md` §4. Before opening: read the
@@ -53,7 +56,7 @@ This port is (tick one):
 - [ ] A static recompilation built from the player's own copy, on the device or the player's computer (no prebuilt recompiled binary)
 
 - [x] The package contains no commercial game data, leaked code or console keys
-- [ ] I read [AGENTS.md](../AGENTS.md) "What may be ported" and this port meets it   ← **the owner ticks this**
+- [x] I read [AGENTS.md](../AGENTS.md) "What may be ported" and this port meets it
 
 ## Submission Requirements
 
@@ -90,7 +93,7 @@ The UI zoom adapts to the screen (80 % at 640×480, 90 % at 720×720, 120 % from
   - gameinfo.xml
   - Endless Sky.sh
   - endlesssky/
-    - endlesssky.aarch64 (needs only libSDL2-2.0, libGLESv2, libstdc++, libm, libc; glibc 2.29; nothing bundled)
+    - endlesssky.aarch64 (needs only the system's libSDL2-2.0, libGLESv2, libstdc++, libgcc_s, libm, libpthread, libdl and libc; glibc 2.29, GLIBCXX 3.4.26; nothing bundled)
     - endlesssky.ini
     - gamedata.tar.gz.00, gamedata.tar.gz.01
     - licenses/ (Endless Sky GPL-3.0 and its assets' `copyright` file; OpenAL Soft, libmad, FLAC, libogg, minizip,

@@ -331,7 +331,7 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
 - [x] Release folder in the repo (owner, 2026-12-10): `make release` → `release/endlesssky/`, the PR's `ports/endlesssky/`; `make pmcheck` runs `build_release.py --do-check` on it (clean).
 - [x] Next release with the gptokeyb2 fix and `reqs`, re-checked on the Brick Pro by the owner: 0.11.4, the first release (2026-12-10, `v0.11.4`).
 - [ ] Announce 0.11.4 in the thread; ask for a dArkOS re-check of the exit.
-- [ ] PortMaster-New PR (`docs/release/release-runbook.md` §4, text in `docs/release/portmaster-pr.md`).
+- [x] PortMaster-New PR: PortsMaster/PortMaster-New#2939 (2026-12-10). Review pending.
 - [ ] Decide from the results whether the port needs a restriction in `port.json`'s `reqs` (e.g. minimum RAM ⚠️ check whether PortMaster supports that) or a note in the README.
 - [ ] Fork `PortsMaster/PortMaster-New`, branch `endlesssky`, copy the folder, open the PR with the template, honestly marking which parts an AI wrote. **The owner opens it** (or I do, with explicit permission).
 - [ ] Maintain the PR: fixes go to the same PR; never close and reopen.
