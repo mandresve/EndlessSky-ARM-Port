@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: mandresve <18217976+mandresve@users.noreply.github.com>
 Date: Thu, 10 Dec 2026 08:53:31 -0500
-Subject: [PATCH 33/33] On-screen keyboard: L1 hides it and shows it again
+Subject: [PATCH 33/34] On-screen keyboard: L1 hides it and shows it again
 
 Hidden, it draws only a small "Keyboard (L1)" tab and lets the gamepad cursor and the buttons reach the panel
 below (a dialog's buttons it covered). A on a text field shows it again. After hiding or showing, the cursor goes to

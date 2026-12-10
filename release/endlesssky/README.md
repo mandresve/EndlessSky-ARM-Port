@@ -16,50 +16,63 @@ AmberELEC, muOS, Knulli and ROCKNIX, at screen sizes from 640×480 to 1920×1080
 
 ## Controls
 
-| Button | In flight | In menus and panels |
-|--|--|--|
-| D-Pad | Thrust (up), reverse (down), turn (left / right) | Move the selection |
-| Left stick | Point the ship (push fully to thrust) | Move the selection |
-| A | Land on a planet or station (press again for another one) | Press the selected button |
-| B | Board the selected ship (disabled ships only) | Back / close |
-| X | Scan the selected ship | — |
-| Y | Hyperspace jump (to the system picked on the map) | Ship info: rename the ship |
-| L2 / R2 | Fire primary / secondary weapons | — |
-| L1 (hold) | Radial menu (see below) | Landed: player info. Conversations: page up |
-| R1 | Select the next secondary weapon | Conversations: page down |
-| Right stick ← / → | Select the next ship / the nearest hostile ship | Map: switch between side panel, map and buttons |
-| Right stick ↑ / ↓ | — | Scroll text and lists |
-| L3 / R3 | Stop the ship / afterburner (hold) | — |
-| Select | Star map | Cancel a dialog |
-| Start | Game menu (preferences, pilots, quit) | Accept typed text |
-| F1 / F2 (TrimUI Brick) | Not assigned: choose their actions in Preferences → Controls | — |
+Minimum controller: D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and **two analog sticks** (the game has too many
+actions for fewer). Every screen works with the controller alone; the first time you open a screen, a help message
+explains its buttons (to see them all again: Preferences → Settings → "Reactivate first-time help").
+
+### Everywhere
+
+| Button | Does |
+|--|--|
+| D-Pad / left stick | Move the cursor between buttons, list rows and fields |
+| A | Press the button or row under the cursor |
+| B | Back / close the panel (in flight: board a disabled ship) |
+| Start | Game menu (preferences, pilots, quit); in a text field: accept |
+| Select | Star map; in a dialog: cancel |
+| Right stick ↑ / ↓ | Scroll long texts and lists (descriptions, conversations, help) |
+
+### In flight
+
+| Button | Does |
+|--|--|
+| D-Pad | Thrust (up), reverse (down), turn (left / right) |
+| Left stick | Point the ship; push it fully to thrust |
+| L2 / R2 | Fire primary / secondary weapons |
+| R1 | Select the next secondary weapon |
+| Right stick ← / → | Select the next ship / the nearest hostile ship |
+| A | Land on a planet or station (press again for another one) |
+| B | Board the selected ship (disabled ships only) |
+| X | Scan the selected ship |
+| Y | Hyperspace jump to the system picked on the map |
+| L3 / R3 | Stop the ship / afterburner (hold) |
+| L1 (hold) | Radial menu, below |
+| F1 / F2 (TrimUI Brick) | Free: give them an action in Preferences → Controls |
 
 **Radial menu:** hold L1, push a stick towards an icon and let go of L1. It has player info, fast-forward, pause,
-help, the message log, hail, cloak, fighters, turret tracking, the nearest asteroid and *Fleet orders*, a second
-menu for your escorts: aim at an order with a stick and press A (B closes it). Orders go to all your escorts.
+help, the message log, hail, cloak, fighters, turret tracking, the nearest asteroid and *Fleet orders*, a second menu
+for your escorts: aim at an order with a stick and press A (B closes it). Orders go to all your escorts.
 
-**Typing** (pilot name, ship names, quantities): an on-screen keyboard opens when the game asks for text. Move
-with the D-Pad or the stick and press A on a key, or use B delete, Y space, X shift and Start accept. L1 hides the
-keyboard, to see and use what it covers (a dialog's buttons), and shows it again; A on a text field also brings it
-back.
+### Screens with their own controls
 
-**Job Board:** the left stick moves over the map and the D-Pad through the mission lists; A acts on the
-last one you used: on the map it picks the system (and its first mission), after the D-Pad it accepts the selected
-mission (or offers to abort one of yours). Push the right stick right for Find / Done.
+| Screen | Controls |
+|--|--|
+| **Landed** (planet) | D-Pad + A on Trading, Job Board, Shipyard, Outfitter, Spaceport…; B closes it; **L1** = player info; *Depart* takes off |
+| **Conversations** | Right stick ↑ / ↓ scrolls; **L1 / R1 = page up / down**; D-Pad + A picks an answer |
+| **On-screen keyboard** (names, quantities) | D-Pad / left stick + A on a key; B delete, Y space, X capitals, Start accept; **L1 hides it** (to reach what it covers, e.g. a dialog's buttons) and shows it again; A on the text field also brings it back |
+| **Star map** (Select) | Left stick moves over the systems, A picks the destination, B closes; **right stick → / ←** moves between the side panel, the map and the buttons (Find, map modes) |
+| **Job Board** | **D-Pad** moves through the job lists, A accepts the selected job (or offers to abort one of yours); **left stick** moves over the map, A then picks the system under it; **right stick →** reaches Find / Done (← comes back) |
+| **Shipyard / Outfitter** | D-Pad chooses an item, A goes to the buttons on the right (Buy, Sell…); right stick scrolls the description; A on *Quantity* opens the keyboard; on a ship icon: A selects it, B adds it to the selection, Y picks it up to reorder |
+| **Trading** | D-Pad to [buy] / [sell] and A; A on the "x 1" boxes changes the amount |
+| **Player info** (L1 landed, radial menu in flight) | A on a ship selects it, A again opens its ship info; A on a column header sorts |
+| **Ship info** | **Y renames the ship**; A on a weapon hardpoint, then A on another, swaps them (landed) |
+| **Preferences → Controls** | A on an action, then the new button; A again keeps the old one, Start unbinds it |
 
-**Map** (Select): the left stick moves over the systems, A picks the destination, B closes the map, and Y (in
-flight) jumps there.
+**Quitting:** Start → Quit, or PortMaster's Select + Start. The game saves itself every time you take off. To go back
+to the port's default buttons, delete `conf/keys.txt` in the port's folder.
 
-**Changing the buttons:** Preferences → Controls lists every action with its button ("L1 menu" means the radial
-menu). Press A on an action, then the new button; A again keeps the old one and Start unbinds it. To go back to the
-port's defaults, delete `conf/keys.txt` in the port's folder.
-
-**Quitting:** Start → Quit, or PortMaster's Select + Start. The game saves itself every time you take off.
-
-**Getting started:** you begin landed on New Boston. The *Job Board* has missions (A on "Accept Mission"),
-*Trading* buys cargo cheap to sell elsewhere, the *Shipyard* and *Outfitter* upgrade your ship, and *Depart* takes
-off. In flight, Select opens the map to pick a destination, Y jumps there and A lands. The game's help messages
-name the buttons to press; the player's manual explains the rest:
+**Getting started:** you begin landed on New Boston. The *Job Board* has missions, *Trading* buys cargo cheap to sell
+elsewhere, the *Shipyard* and *Outfitter* upgrade your ship, and *Depart* takes off. In flight, Select opens the map to
+pick a destination, Y jumps there and A lands. The player's manual explains the rest:
 https://github.com/endless-sky/endless-sky/wiki/PlayersManual
 
 ## Saves and logs

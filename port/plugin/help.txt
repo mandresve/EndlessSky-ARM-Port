@@ -71,6 +71,8 @@ help "fleet asteroid mining shortcuts"
 	`	<Fleet: Harvest flotsam> will toggle whether your fleet tries to pick up flotsam.`
 
 help "navigation"
+	`Flying with the controller: the D-Pad thrusts (up), reverses (down) and turns (left / right); or point the ship with the left stick and push it fully to thrust. L2 fires the primary weapons and R2 the secondary one; R1 picks the next secondary weapon. The right stick selects ships: left for the next ship, right for the nearest hostile one. L3 stops the ship, R3 (held) fires the afterburner.`
+	`Hold L1 for the radial menu: push a stick towards an icon and let go of L1. It has hailing, the player info, fast-forward, pause, the message log, this help, and orders for your escorts.`
 	`Welcome to the sky! To travel to another star system, press <View star map> to view your map, move over the systems with the left stick and press A on the one you want to travel to. Your hyperdrive can only travel along the "links" shown on your map. After selecting a destination, close your map (B) and press <Initiate hyperspace jump> to jump to that system.`
 	`Your ship does not jump until you release the jump button. Once you have escorts, you can hold the button to get them ready to jump, then release it to have them all jump simultaneously.`
 	`When you reach a new system, you can press <Land on planet / station> to land on any inhabited planets that are there.`
@@ -131,3 +133,27 @@ tip "shipyard: b"
 
 message "basics 2"
 	text `For the main menu, press <Show main menu>. The controller buttons can be viewed and changed in Preferences > Controls.`
+
+# Port-only topics: the game shows them the first time with a controller (patches "Help for the controller").
+
+help "conversations"
+	`Reading a conversation with the controller: the right stick scrolls the text up and down, and L1 / R1 jump a page up / down.`
+	`When the story offers answers, move between them with the D-Pad (or the left stick) and press A on the one you want. When it asks for a name, press A on a field to type it with the on-screen keyboard, then A on "[ok]" (or Start).`
+
+help "on-screen keyboard"
+	`This keyboard opens whenever the game asks for text. Move with the D-Pad or the left stick and press A on a key. Shortcuts: B deletes, Y types a space, X switches capitals, Start accepts.`
+	`If it covers something you need (a dialog's buttons), press L1: the keyboard hides and the D-Pad and A work on the dialog again. Press L1 again, or A on the text field, to bring it back.`
+
+help "landing"
+	`You have landed. Move between the buttons on the right (Trading, Job Board, Shipyard, Outfitter, Spaceport...) with the D-Pad and press A to open one; B closes it again. "Depart" takes off.`
+	`L1 shows your player info (ships, missions, logbook), Select the star map and Start the game menu (preferences, pilots, quit). In the shops and on the map, the right stick scrolls long texts and reaches the side buttons. Every first-time screen explains its own controls like this one; to see these messages again, choose "Reactivate first-time help" in Preferences > Settings.`
+
+help "jobs"
+	`Taking on jobs is a safe way to earn money. Special missions are offered in the Spaceport; more mundane jobs are posted on the Job Board. Most special missions are only offered once: if you turn one down, it will not be offered to you again.`
+	`On the Job Board, the D-Pad moves through the lists of available jobs (left) and your accepted missions (right), and A accepts the selected job (or offers to abort one of yours). The left stick moves over the map instead, and A then picks the system under it. Push the right stick to the right to reach "Find" and "Done", and to the left to come back.`
+	`The payment for a job depends on how far you must travel and how much you are carrying. Jobs that have a time limit pay extra, but you are paid nothing if you miss the deadline.`
+
+help "bank"
+	`This is the bank. Here, you can apply for new mortgages, if your income and credit history allows it. The bank is also a good place to get an overview of your daily expenses: mortgage payments, crew salaries, etc.`
+	`Move with the D-Pad and press A on a button. When an amount is asked, type it with the on-screen keyboard and press Start.`
+	`Paying off a mortgage early means you pay less interest to the bank, but it is sometimes wiser to instead use your money to buy a bigger ship which can earn you more income.`

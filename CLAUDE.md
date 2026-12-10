@@ -24,20 +24,25 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Ready for the first release, not released (2026-12-10):** `release/endlesssky/` holds the port as the
-  PortMaster-New PR would add it (21 files, 94 MB; zip SHA-256 dd764b8a…, binary md5 217c895b…,
-  patches 0001–0033). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
+  PortMaster-New PR would add it (21 files, 94 MB; binary md5 f8eec712…, patches 0001–0034). Changes since beta 2: gptokeyb2 started as `$GPTOKEYB2 "endlesssky" -c …` (dArkOS
   didn't exit properly with `"$BINARY"`), `port.json` `"reqs": ["analog_1", "analog_2"]`, port README without the
   "Beta" note, reproducible data parts, `port.json` mode 644 in the zip, "Porter: @mandresve" above the game
   version on the main menu (`port/plugin/porter.txt`, data only). The first-start message now says the screen stays as it is until the game starts
   (owner: it looked frozen; a percentage needs a new portmsg card per update, which blanks the screen).
   On-screen keyboard: L1 hides it (a "Keyboard (L1)" tab stays) and shows it again; hidden, the cursor and the
-  buttons reach the dialog below (`patches/0033`, owner's request: it covered dialogs and trapped the cursor). `make pmcheck` (PortMaster-New's
+  buttons reach the dialog below (`patches/0033`, owner's request: it covered dialogs and trapped the cursor).
+  Controls tutorial in the game (`patches/0034` + `port/plugin/help.txt`): first-time help on conversations (right
+  stick, L1 / R1 pages, answers), landing (planet buttons, L1, Select, Start, how to replay the help) and the
+  on-screen keyboard (shortcuts, L1); flight controls added to "navigation", the job board's to "jobs", typing to
+  "bank". READMEs' Controls rewritten per screen. `--quick-build` zip = ours (only README.md vs endlesssky.md);
+  `build_gameinfo.py` clean. Release steps: `docs/release/release-runbook.md`; PR text:
+  `docs/release/portmaster-pr.md`. `make pmcheck` (PortMaster-New's
   `build_release.py --do-check`) clean. The owner tests it on the Brick (visual checks are the owner's): Select+Start
   must still quit, and PortMaster there must still list the port (`DEVICE_CAPABILITIES` must hold `analog_2`; the
   Brick's `control.txt` says `ANALOG_STICKS=0`). `gameinfo.xml`'s `<releasedate>` is still 2026-12-08: set it on
   release day.
-- **Next:** the owner's Brick check of `release/endlesssky/`; then release (beta 3 or the first release, the owner
-  decides), ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
+- **Next:** the owner's Brick run of this build (clean manual install); then `docs/release/release-runbook.md`
+  (1.0 on GitHub, then the PortMaster PR — both on the owner's go), ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
   the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list
   at the top of `docs/TEST-MATRIX.md` (PortMaster's PR template); every required CFW and resolution is now
@@ -53,10 +58,11 @@ Only the current state goes here; the history (what was done, in order, and why)
   higher resolution ticked in the PR list. Sound and the exact resolution not stated.
 - **PortMaster tester (Ganimoth, The Crew), 2026-12-10:** ✅ RG353V dArkOS (but no clean exit, see above), RG351V
   AmberELEC, RGSP muOS, RG CubeXX Knulli, X55 ROCKNIX Libmali and Panfrost. Build not stated (beta 2 assumed), no logs.
-- **Known issues, to be re-checked by the owner (who thinks they are fixed):** the name labels of the conversation
-  panel overlapped the fields (they use the 14 px font since `patches/0014`); at 640×480 the HUD's "no target" label
-  showed under the planet's Bank button. The conversation panel sitting left of centre is the game's own layout
-  (`ConversationPanel.cpp` draws it from `Screen::Left()`), not a port bug.
+- **Owner's run on the Brick, 2026-12-10 (clean manual install, patches 0001–0033 build):** the whole test list
+  passed ("todo lo demás funciona muy bien"), including the conversation's name labels and the keyboard's L1; only
+  the first-start message looked frozen (fixed since). Not checkable on the Brick: at 640×480 the HUD's "no target"
+  label showed under the planet's Bank button (preview, 2026-12-08). The conversation panel sitting left of centre is
+  the game's own layout.
 - **Memory (Phase 3, open):** RSS ~404 MB / `MemAvailable` ~90 MB at the menu and landed, 417 MB / 71 MB in flight;
   target > 100 MB free at the worst moment. Levers: PLAN.md Phase 3. Sampler: `probe/memlog.sh`.
 - **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (playability) not started; 8 in

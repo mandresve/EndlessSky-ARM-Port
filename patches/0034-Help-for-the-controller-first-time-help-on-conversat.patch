@@ -1,0 +1,65 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: mandresve <18217976+mandresve@users.noreply.github.com>
+Date: Thu, 10 Dec 2026 09:09:24 -0500
+Subject: [PATCH 34/34] Help for the controller: first-time help on
+ conversations, landing and the on-screen keyboard
+
+With a game controller, the first conversation, the first landing and the first on-screen keyboard show a help
+message (topics "conversations", "landing", "on-screen keyboard") that explains their buttons: scrolling with
+the right stick, L1 / R1 pages, choosing answers, the planet's buttons, the keyboard's shortcuts and L1 to hide
+it. The texts are in the port's help plugin; without them nothing is shown. Like every help message they show
+once, and Preferences > Settings > "Reactivate first-time help" shows them again.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ source/ConversationPanel.cpp | 4 ++++
+ source/OnScreenKeyboard.cpp  | 4 ++++
+ source/PlanetPanel.cpp       | 5 +++++
+ 3 files changed, 13 insertions(+)
+
+diff --git a/source/ConversationPanel.cpp b/source/ConversationPanel.cpp
+index 94719bf..1457d0c 100644
+--- a/source/ConversationPanel.cpp
++++ b/source/ConversationPanel.cpp
+@@ -126,6 +126,10 @@ void ConversationPanel::Step()
+ 		for(const Sprite *scene : conversation.Scenes())
+ 			SpriteLoadManager::LoadDeferred(GetUI().AsyncQueue(), scene);
+ 	}
++	// Port: the first conversation explains how to read and answer it with
++	// the controller (the text is in the port's help plugin).
++	if(Command::UsesGamePad() && GetUI().IsTop(this))
++		DoHelp("conversations");
+ }
+ 
+ 
+diff --git a/source/OnScreenKeyboard.cpp b/source/OnScreenKeyboard.cpp
+index 7e340fe..6f48655 100644
+--- a/source/OnScreenKeyboard.cpp
++++ b/source/OnScreenKeyboard.cpp
+@@ -100,6 +100,10 @@ OnScreenKeyboard::~OnScreenKeyboard()
+ 
+ void OnScreenKeyboard::Step()
+ {
++	// The first time it opens, explain its buttons (the port's help plugin).
++	if(!hidden && GetUI().IsTop(this))
++		DoHelp("on-screen keyboard");
++
+ 	// Whoever asked for text input is done with it.
+ 	if(!SDL_IsTextInputActive())
+ 		GetUI().Pop(this);
+diff --git a/source/PlanetPanel.cpp b/source/PlanetPanel.cpp
+index 1c84ac3..1b18960 100644
+--- a/source/PlanetPanel.cpp
++++ b/source/PlanetPanel.cpp
+@@ -121,6 +121,11 @@ void PlanetPanel::Step()
+ 	// before all of the player's landing logic is completed, which
+ 	// can cause certain conditions to return unexpected results.
+ 	// TODO: Determine stock on the fly after condition entries can be subscribed to.
++	// Port: the first landing explains the planet screen's controller buttons
++	// (the text is in the port's help plugin).
++	if(Command::UsesGamePad() && !selectedPanel && GetUI().IsTop(this))
++		DoHelp("landing");
++
+ 	if(!initializedShops)
+ 	{
+ 		initializedShops = true;

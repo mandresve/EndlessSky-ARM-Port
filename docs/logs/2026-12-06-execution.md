@@ -398,3 +398,21 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   time) into the generated 16 px font. `-define png:exclude-chunks=date,time` → the parts are now identical across
   two full `make stage port release` runs. (The Brick's install has the parts from just before this fix: same data
   except that PNG chunk.)
+- Owner: review all the docs and make the controls explicit; a controls tutorial in the game if possible (scrolling
+  with the right stick, L1 / R1 pages, switching focus with a stick aren't intuitive); apply 0rbe's lessons; final
+  pass for the first release and the PortMaster PR. Owner's Brick run of the 0033 build: everything else on the
+  test list works.
+  - In-game tutorial, using the game's own first-time help (shown once; Preferences > Settings > "Reactivate
+    first-time help" shows them again): `patches/0034` shows three new topics with a controller — "conversations"
+    (first conversation: right stick, L1 / R1 pages, answers, name fields), "landing" (first landing: planet
+    buttons, B, L1 player info, Select map, Start menu, how to replay help) and "on-screen keyboard" (first time it
+    opens: shortcuts, L1 hides it). `port/plugin/help.txt` adds those texts, flight controls at the start of
+    "navigation", the job board's controls to "jobs" and typing to "bank". Built (md5 f8eec712…), not run yet.
+  - READMEs (repo and port): Controls rewritten as "Everywhere", "In flight" and "Screens with their own controls"
+    (landed, conversations, keyboard, map, job board, shops, trading, player and ship info, Controls page).
+  - 0rbe's lessons applied: its PortMaster notes, PR text and release runbook read. `build_gameinfo.py` clean;
+    `build_release.py --quick-build endlesssky` builds a zip identical to ours file by file except the README's name
+    (theirs `endlesssky.md`), as with 0rbe. PR text in `docs/release/portmaster-pr.md` (template sections, AI
+    disclosure, every non-standard script line explained, tests from the matrix, "I read AGENTS.md" left for the
+    owner); steps in `docs/release/release-runbook.md` (GitHub release first, then the PR from a sparse clone of
+    upstream pushed to the fork, both on the owner's go).
