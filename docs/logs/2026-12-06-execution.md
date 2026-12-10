@@ -352,3 +352,12 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   the game's one (`Interface::Load` appends elements). `port/plugin/porter.txt` adds "Porter: @mandresve" just
   above the version, same style (18 px, black outline, medium colour); `make stage` copies it into the
   handheld_layout plugin. Not previewed (visual checks are the owner's). Zip SHA-256 dd213d3e…; `make pmcheck` clean.
+- Brick (owner opened the SSH socket): `DEVICE_CAPABILITIES="1024x768 1gb 4:3 aarch64 analog_0 analog_1 analog_2
+  hires power restore rumble vulkan"` in `device_info_trimui_trimui_brick_pro.env`, so `reqs` analog_1 / analog_2
+  keep the port listed there. The owner's `conf/` (12 files) was copied to
+  `~/dev/endlesssky-port/backup/conf-2026-12-10-before-reinstall/` before anything was removed.
+- Owner: remove the port and install it again by hand, without the previous data (not through autoinstall). Removed
+  `Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/` (conf included); copied the zip's content
+  (zip SHA-256 dd213d3e…): the script to `Roms/Ports (PORTS)/`, `endlesssky/` to `.ports/endlesssky/`. md5 of the
+  binary, both data parts and the script checked on the device. No `conf/` and no `gamedata/`: the first launch
+  extracts the data. Waiting for the owner's run.
