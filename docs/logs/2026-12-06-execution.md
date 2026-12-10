@@ -378,3 +378,6 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   buttons presses OK"). Built (binary md5 217c895b…, same NEEDED and symbol versions), patches 0001–0033 (the old
   ones only renumbered "/33"), zip SHA-256 0733ca5b…, `make pmcheck` clean. Not run yet: the owner tests it.
   READMEs' "Typing" paragraph mentions L1.
+- Owner: remove the port again, keep nothing, reinstall by hand. Removed script and `.ports/endlesssky/` (the game
+  was not running); copied zip 0733ca5b… (binary 217c895b…, ten data parts, patches 0001–0033); md5 of the binary,
+  every part and the script match the Mac's. Waiting for the owner's run of the test list.

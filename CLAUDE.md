@@ -61,8 +61,8 @@ Only the current state goes here; the history (what was done, in order, and why)
   target > 100 MB free at the worst moment. Levers: PLAN.md Phase 3. Sampler: `probe/memlog.sh`.
 - **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (playability) not started; 8 in
   progress (testing thread).
-- **On the Brick's SD card:** the release candidate installed by hand on 2026-12-10 from a clean slate
-  (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`, zip dd213d3e…; no `conf/`, data still packed until
+- **On the Brick's SD card:** the release candidate reinstalled by hand on 2026-12-10 from a clean slate
+  (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`, zip 0733ca5b…; no `conf/`, data still packed until
   the first launch). The owner's earlier `conf/`: `~/dev/endlesssky-port/backup/conf-2026-12-10-before-reinstall/`. The owner prefers manual installs to autoinstall.
   Older `conf/` backups: `~/dev/endlesssky-port/backup/`. Remove the port when testing ends unless the owner wants
   to keep it.
