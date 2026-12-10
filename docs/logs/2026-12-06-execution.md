@@ -347,3 +347,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
 - Owner: name the package `endless-sky`. Not done: PortMaster's AGENTS.md wants the port folder "lowercase, no
   dashes or underscores" and the binary named after it; the player already sees "Endless Sky". Told the owner;
   recorded as a pitfall in CLAUDE.md.
+- Owner: show "@mandresve" as porter on the main menu, near the version. Data only, no rebuild: the version string
+  is an element of the "menu background" interface, and a plugin's interface without "overwrite" is merged into
+  the game's one (`Interface::Load` appends elements). `port/plugin/porter.txt` adds "Porter: @mandresve" just
+  above the version, same style (18 px, black outline, medium colour); `make stage` copies it into the
+  handheld_layout plugin. Not previewed (visual checks are the owner's). Zip SHA-256 dd213d3e…; `make pmcheck` clean.

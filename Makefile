@@ -99,6 +99,8 @@ endif
 	python3 tools/make_layout.py "$(SRC)" "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout"
 	@# Help texts and tooltips for the pad (no keyboard or mouse on handhelds).
 	cp port/plugin/help.txt "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/data/help.txt"
+	@# The porter's credit on the main menu, above the game version.
+	cp port/plugin/porter.txt "$(OUT)/endlesssky/endlesssky/gamedata/plugins/handheld_layout/data/porter.txt"
 	@# Extra pad buttons the firmware's mapping leaves out (the TrimUI Brick's F1 / F2).
 	cp "port/controller extras.txt" "$(OUT)/endlesssky/endlesssky/gamedata/controller extras.txt"
 	@# 16 px UI font: the 18 px atlas (98 glyphs of 36x36) scaled to 32x32 glyphs (patch "Gamepad: …16 px font").

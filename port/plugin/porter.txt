@@ -1,0 +1,34 @@
+# The porter's credit on the main menu, above the game version (bottom right). Merged into the game's
+# "menu background" interface (no "overwrite"): the elements are added to it. Copied by `make stage`.
+interface "menu background"
+	anchor bottom right
+	label "Porter: @mandresve"
+		center -159 -36
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	label "Porter: @mandresve"
+		center -161 -36
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	label "Porter: @mandresve"
+		center -159 -38
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	label "Porter: @mandresve"
+		center -161 -38
+		dimensions 300 30
+		align right
+		color black
+		size 18
+	label "Porter: @mandresve"
+		center -160 -37
+		dimensions 300 30
+		align right
+		color medium
+		size 18
