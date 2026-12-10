@@ -24,8 +24,10 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Pending for beta 3:** `port/Endless Sky.sh` now starts gptokeyb2 as `$GPTOKEYB2 "endlesssky" -c …` (was
-  `"$BINARY"`): on dArkOS the port didn't exit properly (PortMaster tester, 2026-12-10). Not yet built into a zip,
-  not re-checked on the Brick (Select+Start must still quit), not released.
+  `"$BINARY"`): on dArkOS the port didn't exit properly (PortMaster tester, 2026-12-10). `port.json` has
+  `"reqs": ["analog_1", "analog_2"]` (owner, 2026-12-10). Zip built (binary unchanged, md5 b7302ef6…), official
+  `build_release.py --do-check` clean; not yet re-checked on the Brick (Select+Start must still quit, and PortMaster
+  there must still list the port: check `DEVICE_CAPABILITIES` has `analog_2`), not released.
 - **Next:** release beta 3 with that fix (after the Brick re-check) and ask for a dArkOS re-check; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
   *Tested platforms*, cells into `docs/TEST-MATRIX.md`, which lists what is still untested), fix, re-check on
   the Brick, release the next beta and announce it in the same thread. The PR needs the CFW and resolution list

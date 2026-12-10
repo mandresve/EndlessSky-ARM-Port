@@ -11,8 +11,8 @@ the testers.
 Ready to run: all game data is included and is extracted on the first start (a few minutes, about 400 MB of free
 space). Needs OpenGL ES 3.0 and a controller with two analog sticks.
 
-**Beta.** Developed and played on a TrimUI Brick Pro (1024×768, 1 GB of RAM). Other devices, firmwares and screen
-sizes still need testing; see "Compatibility" below.
+Developed on a TrimUI Brick Pro (1024×768, 1 GB of RAM) and tested by the PortMaster community on dArkOS,
+AmberELEC, muOS, Knulli and ROCKNIX, at screen sizes from 640×480 to 1920×1080; see "Compatibility" below.
 
 ## Controls
 

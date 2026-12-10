@@ -122,6 +122,12 @@ port:
 	  && test "$$(grep -v '^$$' "$(OUT)/endlesssky/Endless Sky.sh" | sed -n 2p | cut -c1-14)" = "XDG_DATA_HOME=" \
 	  || { echo "ERROR: the script must start with the shebang and then the PortMaster header"; exit 1; }
 	@python3 -c "import json; json.load(open('$(OUT)/endlesssky/port.json'))"
+	@if command -v shellcheck >/dev/null; then shellcheck -S error "$(OUT)/endlesssky/Endless Sky.sh"; \
+	else echo "WARNING: shellcheck not installed (brew install shellcheck); the script was not checked"; fi
+	@if [ -f "$(OUT)/endlesssky/screenshot.png" ]; then \
+	  test "$$(python3 -c "import struct; d=open('$(OUT)/endlesssky/screenshot.png','rb').read(24); print('%dx%d' % struct.unpack('>II', d[16:24]))")" = 640x480 \
+	  && test "$$(wc -c < "$(OUT)/endlesssky/screenshot.png")" -lt 102400 \
+	  || { echo "ERROR: screenshot.png must be 640x480 and under 100 KB"; exit 1; }; fi
 	@test -z "$$(find "$(OUT)/endlesssky" -type l)" || { echo "ERROR: symlinks"; exit 1; }
 	@test -z "$$(find "$(OUT)/endlesssky" -type f -size +90M)" || { echo "ERROR: files over 90 MB"; exit 1; }
 	@test -z "$$(find "$(OUT)/endlesssky" -name .gitkeep -o -name .DS_Store)" || { echo "ERROR: stray files"; exit 1; }

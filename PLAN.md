@@ -316,8 +316,8 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
   ```
   Saves go in `endlesssky/conf/` (`saves/`, `preferences.txt`, `keys.txt`, `errors.txt`).
 - [x] Files > 90 MB and > 100 files (bot warning on beta 1): `tools/port_zip.py` packs `gamedata/` (3878 files, 315 MB) into a reproducible `.tar.gz` split in 80 MB parts (87 MB in all); `Endless Sky.sh` joins and extracts them on the first launch (`cat | gunzip -c | tar -xf -`: BusyBox 1.27's tar has no `--no-same-owner`), with `pm_message` / `pm_show_error`. 21 files in the zip. Verified on the Brick (2026-12-08): extracted and started.
-- [x] `make port` (🔁): checks CRLF, the script header, `port.json`, symlinks, files > 90 MB and stray files, writes `out/endlesssky.zip` and checks its layout and ≤ 100 files. Still to add: `shellcheck -S error`, screenshot size.
-- [ ] Run the official checks on a PortMaster-New clone (🔁 as in 0rbe): `python3 tools/build_release.py --do-check` and `--quick-build endlesssky`, and `build_gameinfo.py`.
+- [x] `make port` (🔁): checks CRLF, the script header, `port.json`, symlinks, files > 90 MB and stray files, writes `out/endlesssky.zip` and checks its layout and ≤ 100 files. Also `shellcheck -S error` and the screenshot's size (640×480, < 100 KB), added 2026-12-10.
+- [x] Run the official checks on a PortMaster-New clone (🔁 as in 0rbe): `python3 tools/build_release.py --do-check` clean on 2026-12-10 (sparse clone in `~/dev/PortMaster-New`, `ports/endlesssky/` laid out from the zip: the PR folder holds the `.tar.gz` parts, not `gamedata/`; 21 files). `--quick-build` and `build_gameinfo.py` not run.
 - [x] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB: in flight, 61 KB.
 
 **Done when:** `build_release.py --do-check` is clean, and the zip installed through `autoinstall` on the Brick Pro starts, saves and quits with Select+Start.

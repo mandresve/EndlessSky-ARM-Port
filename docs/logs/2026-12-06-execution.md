@@ -315,3 +315,13 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   15-character process name). Tester log `docs/logs/testers/2026-12-10-ganimoth-multi-cfw.txt`; matrix: every
   required CFW plus 640x480 and 720x720 ticked, one row per device; README *Tested platforms* rows; PLAN.md
   Phase 8; CLAUDE.md status and pitfall. The fix is not yet in a zip nor re-checked on the Brick.
+- Owner: add `"reqs": ["analog_1", "analog_2"]` to `port.json` (the game needs both sticks; their Brick Pro and
+  Hammer Pro have them). Names checked in PortMaster-GUI: `device_info.txt` adds the capability `analog_<n>` for
+  each stick. Risk to check on the Brick: its `control.txt` says `ANALOG_STICKS=0`; if PortMaster's capabilities
+  come from that, the port would be hidden there.
+- Release review: sparse clone of PortsMaster/PortMaster-New (`~/dev/PortMaster-New`, tools and .github only) and
+  PortMaster-GUI. Read AGENTS.md and the PR template again. `ports/endlesssky/` laid out from the zip;
+  `build_release.py --do-check`: no errors or warnings. shellcheck -S error clean, LF endings, screenshot
+  640x480 / 61 KB, genres valid, binary GLIBC_2.29 / GLIBCXX_3.4.26. `make port` now also runs shellcheck and
+  checks the screenshot. port/README.md: the "Beta" paragraph replaced by the tested CFWs and screen sizes.
+- SSH to the Brick with `expect` failed again (password prompt answered, no login): the owner opens the socket.
