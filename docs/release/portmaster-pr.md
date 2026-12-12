@@ -31,7 +31,7 @@ fits 4:3 handhelds. Ready to run: all game data is included.
 AI disclosure: the game patches, the packaging (launch script, `port.json`, `gameinfo.xml`, README)
 and the build scripts were written with the help of an AI coding assistant (Claude) and reviewed and tested by me on
 my TrimUI Brick Pro. Checked on the submitted files: `tools/build_release.py --do-check` (no errors or warnings),
-`tools/build_gameinfo.py`, `shellcheck -S error`, LF line endings, no symlinks, no file over 90 MB, 22 files,
+`tools/build_gameinfo.py`, `shellcheck -S error`, LF line endings, no symlinks, no file over 90 MB, 21 files,
 screenshot and cover 640×480 under 100 KB, both captured on the device;
 `build_release.py --quick-build endlesssky` gives the same files as my zip.
 
