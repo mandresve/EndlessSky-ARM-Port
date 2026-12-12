@@ -19,7 +19,7 @@ release.
 
 ## 2. Freeze
 
-- [x] `port/gameinfo.xml`: `<releasedate>` = release day (`YYYYMMDDT000000`).
+- [x] `port/gameinfo.xml`: `<releasedate>` = the game's first release (`YYYYMMDDT000000`; Endless Sky's first GitHub release, v0.7.9, 2015-04-17), not the port's date (PortMaster review, 2026-12-12).
 - [x] README: badges and links from "beta 2" to "0.11.4"; *Tested platforms* from `docs/TEST-MATRIX.md`.
 - [x] `docs/release/portmaster-pr.md`: tests from the matrix.
 - [x] `make stage port release pmcheck` → clean; `python3 tools/build_gameinfo.py` in `~/dev/PortMaster-New` with

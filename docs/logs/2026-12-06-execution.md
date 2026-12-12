@@ -439,3 +439,12 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   `endlesssky`, `release/endlesssky/` copied to `ports/endlesssky/` (22 files), `build_release.py --do-check`:
   New 1, Broken 0, no warnings; pushed to the fork (GitHub's 50 MB advisory for the 80 MB data part; the repo uses
   no LFS). "I read AGENTS.md" ticked (the owner read it).
+
+## 2026-12-12 — PR #2939 review: no `.ini`, game's release date
+
+- Review findings: (1) `endlesssky.ini` had no settings; gptokeyb2 only needs the process name for the exit, and
+  without `-c` it maps nothing. The file is gone and the script runs `$GPTOKEYB2 "endlesssky" &`. (2)
+  `<releasedate>` must be the game's first release, not the port's: now `20150417T000000`, Endless Sky's first
+  GitHub release (v0.7.9, published 2015-04-17; Steam/GOG list 2015-10-30).
+- `make stage port release pmcheck`: 21 files, New 1, Broken 0, no warnings; data parts unchanged. Pushed to the
+  PR branch. The exit without the `.ini` is not yet re-checked on a device.

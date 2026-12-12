@@ -55,14 +55,14 @@ Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verif
 ### 1.3 PortMaster (AGENTS.md and the PR template, read 2026-12-06)
 
 - ✅ Endless Sky is **not** in the catalogue (1537 ports; `./tools/check_catalog.sh "endless sky"`).
-- ✅ Layout: `endlesssky/` (lowercase, **no dashes or underscores**), binary `endlesssky.aarch64`, `endlesssky.ini` (gptokeyb2), `libs.aarch64/` (only what `ldd` reports missing), a flat `licenses/` with `LICENSE.<component>.txt`, data in `gamedata/` or `assets/`.
+- ✅ Layout: `endlesssky/` (lowercase, **no dashes or underscores**), binary `endlesssky.aarch64`, no gptokeyb2 `.ini` (PR review, 2026-12-12), `libs.aarch64/` (only what `ldd` reports missing), a flat `licenses/` with `LICENSE.<component>.txt`, data in `gamedata/` or `assets/`.
 - ✅ **Never bundle or statically link** `libSDL2`, `libc`/`libstdc++`/`libpthread`/`librt` or `libGL`/`libEGL`/mesa. Any other library may be linked statically.
-- ✅ **gptokeyb2 with an `.ini`** (classic gptokeyb with a `.gptk` is only for older ports). `$GPTOKEYB2 "$BINARY" &` gives the Select+Start exit, and `-x` suits games that read the pad. *(2026-12-10: the port passes `"endlesssky"` instead of `"$BINARY"`: on dArkOS gptokeyb2 failed to stop with the 18-character `endlesssky.aarch64`, longer than the kernel's 15-character process name; PortMaster tester's request.)*
+- ✅ **gptokeyb2 without an `.ini`** (PR review, 2026-12-12: an empty `.ini` is pointless; `-c` dropped) (classic gptokeyb with a `.gptk` is only for older ports). `$GPTOKEYB2 "$BINARY" &` gives the Select+Start exit, and `-x` suits games that read the pad. *(2026-12-10: the port passes `"endlesssky"` instead of `"$BINARY"`: on dArkOS gptokeyb2 failed to stop with the 18-character `endlesssky.aarch64`, longer than the kernel's 15-character process name; PortMaster tester's request.)*
 - ✅ **Nothing may come before the PortMaster header** in the `.sh`: line 1 is `#!/bin/bash` and what follows is directly the `XDG_DATA_HOME=…` / `controlfolder` block. No comments (not even an author signature), variables or `cd` before it. *(Rule given by the owner on 2026-12-06. 0rbe's `0RBE.sh` breaks it: it has `# Orbe — Developed by @mandresve` right after the shebang.)*
 - ✅ Script: standard header, `get_controls`, `$ESUDO`, `pm_platform_helper`, `pm_finish`, `bind_directories` for saves. No `trap`/`pkill`, no `SDL_VIDEODRIVER`, no branching on `CFW_NAME`. `shellcheck -S error`, LF line endings, the `.sh` committed as 644.
 - ✅ Screenshot and cover **640×480, < 100 KB, captured on a real device** (rendering them on the Mac, as 0rbe's `make port-shots` does, is no longer accepted).
 - ✅ No file over **90 MB** (split with `tools/build_data.py`). No symlinks, no `.gitkeep`.
-- ✅ At most **100 files** per package (PortMaster's bot, 2026-12-08: bulk data in a `.tar.gz` extracted on the first launch; binary, libs, licenses and the `.ini` stay outside). `gameinfo.xml` needs `<releasedate>` (the port's date in PortMaster).
+- ✅ At most **100 files** per package (PortMaster's bot, 2026-12-08: bulk data in a `.tar.gz` extracted on the first launch; binary, libs, licenses and the `.ini` stay outside). `gameinfo.xml` needs `<releasedate>`: the game's first release, 2015-04-17 (PR review, 2026-12-12).
 - ✅ Testing: CFWs AmberELEC, dArkOS, muOS, Knulli and ROCKNIX (Libmali/Panfrost); resolutions **640×480** (required), 480×320 and 720×720 (optional) and ≥ 1280×720. CPUs: rk3326, rk3566, h700, **a133p**, sd865, sd662. **Ports built around a single device are rejected.**
 - ✅ The PR must state which parts an AI wrote, and the porter must be able to explain every non-standard line.
 
@@ -113,7 +113,7 @@ EndlessSky-ARM-Port/                    ← this git repo (OneDrive; GitHub: man
 ├── Makefile                            image | src | patches | build | check-bin | stage | port | shell
 ├── docker/                             build image (Ubuntu 20.04 arm64, g++-10); preview/ (Xvfb + Mesa)
 ├── patches/                            `git format-patch` series on top of UPSTREAM: the port's changes to the game
-├── port/                               Endless Sky.sh, endlesssky.ini, port.json, gameinfo.xml, README.md,
+├── port/                               Endless Sky.sh, port.json, gameinfo.xml, README.md,
 │                                       screenshot.png, licenses/, plugin/help.txt, controller extras.txt
 ├── probe/                              probe.sh, glesinfo.c, memlog.sh, padtest/ (dev-only port)
 ├── tools/                              check_catalog.sh, make_layout.py, port_zip.py, preview.sh, vpad.py
@@ -248,7 +248,7 @@ Base: endless-mobile's `GamePad`/`GamepadCursor`/`RadialSelectionPanel`, fed by 
 - [x] Check that the Brick Pro shows up as a game controller in the game and that A is the right-hand button (🔁 0rbe's checklist; ✅ true for SDL itself in Phase 0).
 - [x] Port's default bindings (README → Controls): D-pad flies (`patches/0013`), B boards, L1 radial menu, right stick scrolls text (`0012`), L1/R1 page through conversations (`0014`), Start = game menu, Select = map (`0016`). Menu/Guide is never bound (SDL can't see it on the Brick).
 - [x] **Text entry** (a new game asks for a name and nothing could be typed with the pad): a random pre-filled name (`patches/0003`) and an in-game on-screen keyboard for names and quantity boxes (`0011`, `0015`). Verified on the Brick.
-- [ ] gptokeyb2 `endlesssky.ini`: only the exit hotkey (Select+Start, `-x` mode ⚠️ read gptokeyb2's docs and code), no emulated keys, so no input arrives twice.
+- [ ] gptokeyb2 (no `.ini` since 2026-12-12): only the exit hotkey (Select+Start, `-x` mode ⚠️ read gptokeyb2's docs and code), no emulated keys, so no input arrives twice.
 - [x] Fallback for a wrong mapping: every game action can be rebound in Preferences → Controls (README →
   "Changing the buttons"). endless-mobile's raw mapping editor (`GamepadPanel`) is hidden with a controller
   (`patches/0020`); a wrong mapping is reported to PortMaster's `gamecontrollerdb.txt`.
@@ -294,7 +294,7 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
 
 ### Phase 7 — PortMaster packaging
 
-- [x] `port/Endless Sky.sh`: the PortMaster header first (nothing between it and the shebang), `get_controls`, gptokeyb2 with `endlesssky.ini`, `pm_platform_helper`, `--resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`, `pm_finish`.
+- [x] `port/Endless Sky.sh`: the PortMaster header first (nothing between it and the shebang), `get_controls`, gptokeyb2 (no `.ini`), `pm_platform_helper`, `--resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`, `pm_finish`.
 - [x] Final layout (`make stage` + `make port`; `port.json`, `gameinfo.xml`, `README.md`, `licenses/` in `port/`):
   ```
   endlesssky/                         (PR folder: ports/endlesssky/)
@@ -306,7 +306,6 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
   ├── cover.png                       640×480, < 100 KB
   └── endlesssky/
       ├── endlesssky.aarch64
-      ├── endlesssky.ini              gptokeyb2
       ├── gamedata.tar.gz.00, .01     gamedata/ (data/ images/(.ktx) sounds/ shaders/ plugins/ …) as a .tar.gz in
       │                               80 MB parts; the script extracts it on the first launch and deletes the parts
       ├── licenses/                   LICENSE.endlesssky.txt (GPL-3.0), LICENSE.endlesssky-assets.txt (upstream's

@@ -28,7 +28,7 @@ fits 4:3 handhelds. Ready to run: all game data is included.
 - [x] I wrote and understand this script/patch myself, or clearly marked which parts came from an AI assistant and reviewed them
 - [x] I can explain every non-standard line in my launch script
 
-AI disclosure: the game patches, the packaging (launch script, `endlesssky.ini`, `port.json`, `gameinfo.xml`, README)
+AI disclosure: the game patches, the packaging (launch script, `port.json`, `gameinfo.xml`, README)
 and the build scripts were written with the help of an AI coding assistant (Claude) and reviewed and tested by me on
 my TrimUI Brick Pro. Checked on the submitted files: `tools/build_release.py --do-check` (no errors or warnings),
 `tools/build_gameinfo.py`, `shellcheck -S error`, LF line endings, no symlinks, no file over 90 MB, 22 files,
@@ -41,8 +41,8 @@ Non-standard lines in `Endless Sky.sh` (47 lines):
   with `cat | gunzip -c | tar -xf -` (BusyBox `tar` on some CFWs has no `-z` or `--no-same-owner`) under one
   `pm_message`, then the parts are deleted; an error card if extraction fails or the data is missing.
 - `$ESUDO chmod +x "$GAMEDIR/$BINARY"`: restores the exec bit, which zip extraction drops.
-- `$GPTOKEYB2 "endlesssky" -c "./endlesssky.ini" &`: gptokeyb2 only for the Select + Start exit; the `.ini` maps
-  nothing (the game reads the pad itself through SDL's GameController API). The process name is `endlesssky`, not
+- `$GPTOKEYB2 "endlesssky" &`: gptokeyb2 only for the Select + Start exit, with no `.ini` (without `-c` it maps
+  nothing; the game reads the pad itself through SDL's GameController API). The process name is `endlesssky`, not
   `$BINARY`: `endlesssky.aarch64` is longer than the kernel's 15-character process name, and on dArkOS gptokeyb2
   didn't stop the game (asked for by a PortMaster crew tester).
 - `./$BINARY --resources "$GAMEDIR/gamedata" --config "$GAMEDIR/conf"`: the game's own options for its data
@@ -94,7 +94,6 @@ The UI zoom adapts to the screen (80 % at 640×480, 90 % at 720×720, 120 % from
   - Endless Sky.sh
   - endlesssky/
     - endlesssky.aarch64 (needs only the system's libSDL2-2.0, libGLESv2, libstdc++, libgcc_s, libm, libpthread, libdl and libc; glibc 2.29, GLIBCXX 3.4.26; nothing bundled)
-    - endlesssky.ini
     - gamedata.tar.gz.00, gamedata.tar.gz.01
     - licenses/ (Endless Sky GPL-3.0 and its assets' `copyright` file; OpenAL Soft, libmad, FLAC, libogg, minizip,
       libpng, libjpeg-turbo, zlib, libuuid and libavif, linked statically)

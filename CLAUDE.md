@@ -39,6 +39,8 @@ Only the current state goes here; the history (what was done, in order, and why)
 - **PortMaster PR open: PortsMaster/PortMaster-New#2939** (2026-12-10, branch `endlesssky` of the fork
   `mandresve/PortMaster-New`, one commit on upstream 9391794; text: `docs/release/portmaster-pr.md`). During review,
   push fixes to the same branch (copy `release/endlesssky/` over `ports/endlesssky/`, `--do-check`); never reopen.
+  2026-12-12: review fixes pushed (no `endlesssky.ini`, `$GPTOKEYB2 "endlesssky" &`; `<releasedate>` 20150417,
+  the game's first release); the exit without the `.ini` still to re-check on the Brick.
   Another porter (monkeyx-net) had a WIP build of upstream Endless Sky with keyboard/mouse emulation in
   PortMaster-Build-Templates; he said on Discord he won't submit it.
 - **Next:** follow PR #2939's review, announce 0.11.4 in the testing thread, ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
@@ -84,7 +86,7 @@ Nothing that matters may live only in the chat or in Claude's local memory.
    - In the launch `.sh`, **nothing may come before the PortMaster header**: line 1 `#!/bin/bash`, then directly the
      `XDG_DATA_HOME=…` / `controlfolder` block. No comments, signature, variables or `cd` before it.
    - Never bundle or statically link `libSDL2`, `libc`, `libstdc++`, `libpthread`, `librt`, `libGL`/`libEGL`/mesa.
-   - gptokeyb2 with an `.ini`; screenshots captured on a real device (640×480, < 100 KB); no symlinks; no file > 90 MB.
+   - gptokeyb2 for the exit, no `.ini` (PR review, 2026-12-12: without `-c` it maps nothing); screenshots captured on a real device (640×480, < 100 KB); no symlinks; no file > 90 MB.
 3. **Scope:** PortMaster release only. **No NextUI pak.** **No prior contact** with PortMaster or the endless-mobile
    author — just build it. (The Discord testing thread in Phase 8 is a PortMaster requirement, not prior contact.)
 4. **Light repo, heavy work elsewhere.** This folder is in OneDrive and is the git repo: only plan, packaging,
@@ -197,7 +199,8 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **BusyBox 1.27's `tar` (the Brick) has no `--no-same-owner`** (PortMaster's bot suggests it): use `tar -xf -`.
 - **`make port` doesn't re-stage:** after `make build` or a change in the data or `port/plugin/`, run
   `make stage port release`, or the zip and `release/` keep the old ones. (`make port` re-copies the launch script
-  and the `.ini` since 2026-12-10, after a zip shipped a stale script.)
+  since 2026-12-10, after a zip shipped a stale script.)
+- **`<releasedate>` is the game's first release** (2015-04-17, v0.7.9 on GitHub), not the port's (PR review, 2026-12-12).
 - **Port names have no dashes or underscores** (PortMaster's AGENTS.md: `portname/`, `portname.aarch64`). The owner
   asked for `endless-sky` on 2026-12-10; it stays `endlesssky`. The player sees "Endless Sky" (script and title).
 - **portmsg (`pm_message`) can't update a card:** every new message closes it and opens another, and the screen

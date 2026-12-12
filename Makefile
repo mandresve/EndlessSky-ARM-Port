@@ -83,7 +83,7 @@ stage:
 	@test -f "$(BUILD)/endlesssky.aarch64" || { echo "run make build first"; exit 1; }
 	rm -rf "$(OUT)/endlesssky" && mkdir -p "$(OUT)/endlesssky/endlesssky/gamedata"
 	cp "port/Endless Sky.sh" "$(OUT)/endlesssky/"
-	cp port/endlesssky.ini "$(BUILD)/endlesssky.aarch64" "$(OUT)/endlesssky/endlesssky/"
+	cp "$(BUILD)/endlesssky.aarch64" "$(OUT)/endlesssky/endlesssky/"
 	cp -R "$(SRC)/data" "$(SRC)/shaders" "$(SRC)/credits.txt" "$(SRC)/keys.txt" "$(OUT)/endlesssky/endlesssky/gamedata/"
 ifeq ($(ASSETS),png)
 	cp -R "$(SRC)/images" "$(SRC)/sounds" "$(OUT)/endlesssky/endlesssky/gamedata/"
@@ -117,8 +117,8 @@ endif
 port:
 	@test -f "$(OUT)/endlesssky/endlesssky/endlesssky.aarch64" || { echo "run make stage first"; exit 1; }
 	cp port/port.json port/gameinfo.xml port/README.md "$(OUT)/endlesssky/"
-	@# The launch script and the .ini again, so a change in port/ never misses the zip (make stage copies them too).
-	cp "port/Endless Sky.sh" "$(OUT)/endlesssky/" && cp port/endlesssky.ini "$(OUT)/endlesssky/endlesssky/"
+	@# The launch script again, so a change in port/ never misses the zip (make stage copies it too).
+	cp "port/Endless Sky.sh" "$(OUT)/endlesssky/"
 	@# Screenshots must be captured on a device (docs/TESTING.md → Screenshots); the zip is valid without one.
 	if [ -f port/screenshot.png ]; then cp port/screenshot.png "$(OUT)/endlesssky/"; \
 	else echo "WARNING: port/screenshot.png is missing (needed for the pull request, not for testing)"; fi
@@ -128,7 +128,7 @@ port:
 	chmod 755 "$(OUT)/endlesssky/endlesssky/endlesssky.aarch64"
 	@# PortMaster's rules (PLAN.md §1.3).
 	@! grep -l "$$(printf '\r')" "$(OUT)/endlesssky/Endless Sky.sh" "$(OUT)/endlesssky/port.json" \
-	  "$(OUT)/endlesssky/gameinfo.xml" "$(OUT)/endlesssky/endlesssky/endlesssky.ini" || { echo "ERROR: CRLF line endings"; exit 1; }
+	  "$(OUT)/endlesssky/gameinfo.xml" || { echo "ERROR: CRLF line endings"; exit 1; }
 	@test "$$(sed -n 1p "$(OUT)/endlesssky/Endless Sky.sh")" = "#!/bin/bash" \
 	  && test "$$(grep -v '^$$' "$(OUT)/endlesssky/Endless Sky.sh" | sed -n 2p | cut -c1-14)" = "XDG_DATA_HOME=" \
 	  || { echo "ERROR: the script must start with the shebang and then the PortMaster header"; exit 1; }
