@@ -24,7 +24,7 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Release 0.11.4 (2026-12-10), the first release:** GitHub release `v0.11.4`
-  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4; zip SHA-256 54e8a133…, 22 files, binary
+  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4; zip SHA-256 ff68f1dc… (asset replaced 2026-12-12 with the PR review's packaging; first upload 54e8a133…), 21 files, binary
   md5 9d7012f0…, build stamp 0.11.4-64-34-g1a415b1, patches 0001–0034). `release/endlesssky/` holds the same port
   as the PortMaster-New PR adds it. Changes since beta 2: gptokeyb2 gets `"endlesssky"` (dArkOS exit),
   `"reqs": ["analog_1", "analog_2"]`, "Porter: @mandresve" on the main menu (`port/plugin/porter.txt`), a clearer

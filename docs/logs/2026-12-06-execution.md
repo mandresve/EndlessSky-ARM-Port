@@ -453,3 +453,9 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   screenshot.png / cover.png), genres in the generator's order. The generator's `store` entry (the port's own repo)
   was left out on the owner's choice: `store: []`, the game is free and ships whole. `items_opt` was already `[]`.
   pmcheck: New 1, Broken 0. Pushed to the PR branch.
+- Owner: bring the `v0.11.4` release up to date with the PR review. The published `endlesssky.zip` (2026-12-10,
+  SHA-256 54e8a133…) still had `endlesssky.ini`, the `-c` in the script, `<releasedate>` 20261210 and the old
+  port.json. Rebuilt with `make port` (no rebuild of the game: binary md5 9d7012f0…, same data parts); unzipped
+  through `make release` into a scratch folder it equals `release/endlesssky/` file for file (21 files). Asset
+  replaced with `gh release upload --clobber`: SHA-256 ff68f1dc914a7fbfe6ec740d0f686e6fae86d41f2dbabb7ce1694f2ec775fcec
+  (GitHub's digest matches). Release notes untouched (they name no checksum or ini).
