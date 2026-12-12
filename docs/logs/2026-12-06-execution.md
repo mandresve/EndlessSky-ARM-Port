@@ -448,3 +448,8 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   GitHub release (v0.7.9, published 2015-04-17; Steam/GOG list 2015-10-30).
 - `make stage port release pmcheck`: 21 files, New 1, Broken 0, no warnings; data parts unchanged. Pushed to the
   PR branch. The exit without the `.ini` is not yet re-checked on a device.
+- Review finding `port.json.generator`: `port/port.json` is now the file the owner made with PortMaster's JSON
+  generator (https://portmaster.games/tools/json-generator/): `image: null` (build_release.py fills it from
+  screenshot.png / cover.png), genres in the generator's order. The generator's `store` entry (the port's own repo)
+  was left out on the owner's choice: `store: []`, the game is free and ships whole. `items_opt` was already `[]`.
+  pmcheck: New 1, Broken 0. Pushed to the PR branch.

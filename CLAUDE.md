@@ -200,6 +200,8 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **`make port` doesn't re-stage:** after `make build` or a change in the data or `port/plugin/`, run
   `make stage port release`, or the zip and `release/` keep the old ones. (`make port` re-copies the launch script
   since 2026-12-10, after a zip shipped a stale script.)
+- **`port.json` comes from PortMaster's JSON generator** (https://portmaster.games/tools/json-generator/):
+  `image: null` (the bot fills it), `store: []` (the game is free; no store entry for the port's repo). PR review, 2026-12-12.
 - **`<releasedate>` is the game's first release** (2015-04-17, v0.7.9 on GitHub), not the port's (PR review, 2026-12-12).
 - **Port names have no dashes or underscores** (PortMaster's AGENTS.md: `portname/`, `portname.aarch64`). The owner
   asked for `endless-sky` on 2026-12-10; it stays `endlesssky`. The player sees "Endless Sky" (script and title).
