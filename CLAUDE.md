@@ -24,7 +24,7 @@ Only the current state goes here; the history (what was done, in order, and why)
   **PortMaster Discord testing thread:** https://discord.com/channels/1122861252088172575/1579960924767523017
   (first post and the update posts: `docs/testing-discord.md`).
 - **Release 0.11.4 (2026-12-10), the first release:** GitHub release `v0.11.4`
-  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4; zip SHA-256 ff68f1dc… (asset replaced 2026-12-12 with the PR review's packaging; first upload 54e8a133…), 21 files, binary
+  (https://github.com/mandresve/EndlessSky-ARM-Port/releases/tag/v0.11.4; zip SHA-256 b79601b8… (asset replaced 2026-12-13 with the PR review's `gamedata.7z` packaging; before: ff68f1dc… on 2026-12-12, first upload 54e8a133…), 20 files, binary
   md5 9d7012f0…, build stamp 0.11.4-64-34-g1a415b1, patches 0001–0034). `release/endlesssky/` holds the same port
   as the PortMaster-New PR adds it. Changes since beta 2: gptokeyb2 gets `"endlesssky"` (dArkOS exit),
   `"reqs": ["analog_1", "analog_2"]`, "Porter: @mandresve" on the main menu (`port/plugin/porter.txt`), a clearer
@@ -44,7 +44,7 @@ Only the current state goes here; the history (what was done, in order, and why)
   2026-12-13: second review round pushed (f2c3099, PR text updated): the data ships as one `gamedata.7z`
   extracted with PortMaster's `7zzs` (no `tar --no-same-owner`), `port.json` byte for byte (`items_opt: []`);
   20 files. Verified on the Brick (clean manual install; extraction, game, Select + Start exit without the `.ini`:
-  `docs/logs/brick-2026-12-13-7z.txt`). The `v0.11.4` GitHub release zip still has the `.tar.gz` packaging.
+  `docs/logs/brick-2026-12-13-7z.txt`). The `v0.11.4` release zip was replaced with this packaging.
   Another porter (monkeyx-net) had a WIP build of upstream Endless Sky with keyboard/mouse emulation in
   PortMaster-Build-Templates; he said on Discord he won't submit it.
 - **Next:** follow PR #2939's review, announce 0.11.4 in the testing thread, ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →

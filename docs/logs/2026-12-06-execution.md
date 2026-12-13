@@ -479,3 +479,7 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   files owned by root, the game started at 1024×768 and quit through gptokeyb2 (Select + Start, no `.ini`).
 - Pushed to the PR branch (`endlesssky` of the fork, f2c3099 on a823ba3; `--do-check`: New 1, Broken 0, no
   warnings; GitHub's 50 MB advisory for the 65 MB `.7z`). PR text updated (20 files, the 7zzs block, the file list).
+- Owner: regenerate the release. The `v0.11.4` asset `endlesssky.zip` replaced (`gh release upload --clobber`) with
+  the zip tested on the Brick: SHA-256 b79601b84040a4c63bf08bf72625644243e2a316bd1b02f06913615d40c259b6 (GitHub's
+  digest matches), 20 files, 68 MB; unzipped through `make release` it equals `release/endlesssky/`. Release notes
+  untouched (they name no checksum or archive format).
