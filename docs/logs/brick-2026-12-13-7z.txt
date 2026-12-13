@@ -1,0 +1,107 @@
+Extracting the game data (first start only). It takes a few minutes, and this screen stays as it is until the game starts.
+Please wait: Extracting the game data (first start only). It takes a few minutes, and this screen stays as it is until the game starts.
+sh: setterm: not found
+
+7-Zip (z) 24.09 (arm64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-11-28
+ 64-bit arm_v:8-A locale=C UTF8=- Threads:4 OPEN_MAX:1024, ASM
+
+Scanning the drive for archives:
+1 file, 68384839 bytes (66 MiB)
+
+Extracting archive: /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata.7z
+--
+Path = /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata.7z
+Type = 7z
+Physical Size = 68384839
+Headers Size = 38829
+Method = Delta LZMA2:28
+Solid = +
+Blocks = 2
+
+Everything is Ok
+
+Folders: 129
+Files: 3879
+Size:       322802478
+Compressed: 68384839
+sh: setterm: not found
+current_mode 1024x768
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+MALI_CreateWindow:0x55704c5c60 done.
+2026-12-13 07:51:07 | I | Logger session beginning. Game version: 0.11.4.0. Detected operating system version: Linux 4.9.191 #912 SMP PREEMPT Sat Jul 11 03:43:07 UTC 2026.
+2026-12-13 07:51:07 | W | about.txt is deprecated. Use plugin.txt instead.
+sh: setterm: not found
+current_mode 1024x768
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+MALI_CreateWindow:0x55b6ba75e0 done.
+2026-12-13 07:51:07 | I | sdl: linked 2.30.8, video driver mali; display 1024x768 @ 60 Hz; window 1024x768; drawable 1024x768; UI zoom 120%
+gl: Imagination Technologies | PowerVR Rogue GE8300 | OpenGL ES 3.2 build 1.19@6345021; max texture 8192
+memory: RAM total 974 MB, available 783 MB
+SDL_UDEV_DEVICEADDED 2 /dev/input/event1
+2026-12-13 07:51:10 | W | MP3 file uses an unsupported format. Only 44100Hz mono is supported.
+2026-12-13 07:51:10 | W | Unable to load sound "ambient/machinery" from path: /mnt/SDCARD/.ports_temp/ports/endlesssky/gamedata/sounds/ambient/machinery.mp3
+INFO: Controller extras for 0300a3845e0400008e02000014010000: paddle1:b11,paddle2:b12
+INFO: Added controller Xbox 360 Controller, GUID 0300a3845e0400008e02000014010000, 16 raw buttons, mapping: 0300a3845e0400008e02000014010000,Xbox 360 Controller,a:b1,b:b0,back:b6,dpdown:h0.4,dpleft:h0.8,dpright:h0.2,dpup:h0.1,guide:b8,leftshoulder:b4,leftstick:b9,lefttrigger:a2,leftx:a0,lefty:a1,rightshoulder:b5,rightstick:b10,righttrigger:a5,rightx:a3,righty:a4,start:b7,x:b3,y:b2,platform:Linux,paddle1:b11,paddle2:b12,crc:84a3,
+SDL_UDEV_DEVICEADDED 8 /dev/audio
+SDL_UDEV_DEVICEADDED 8 /dev/dsp
+SDL_UDEV_DEVICEADDED 2 /dev/input/event2
+SDL_UDEV_DEVICEADDED 8 /dev/mixer
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0c
+SDL_UDEV_DEVICEADDED 8 /dev/snd/pcmC0D0p
+SDL_UDEV_DEVICEADDED 8 /dev/snd/controlC0
+SDL_UDEV_DEVICEADDED 2 /dev/input/event0
+SDL_UDEV_DEVICEADDED 6 /dev/input/event3
+SDL_UDEV_DEVICEADDED 6 /dev/input/js0
+SDL_UDEV_DEVICEADDED 8 /dev/snd/seq
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer
+SDL_UDEV_DEVICEADDED 8 /dev/sequencer2
+SDL_UDEV_DEVICEADDED 8 /dev/snd/timer
+2026-12-13 07:51:15 | W | Image "ship/avgi tachytia/tachytia" will be blurry since width and/or height are not even (225x500).
+2026-12-13 07:51:15 | W | Image "ship/gegno protolith" will be blurry since width and/or height are not even (175x400).
+2026-12-13 07:51:15 | W | Image "ship/heron" will be blurry since width and/or height are not even (290x365).
+sh: setterm: not found
+2026-12-13 07:51:35 | I | Logger session end.
+/mnt/SDCARD/Emus/shared/PortMaster/funcs.txt: line 215:  7907 Killed                  $GPTOKEYB2 "endlesssky"

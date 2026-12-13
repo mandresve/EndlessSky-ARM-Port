@@ -472,3 +472,10 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   build_release.py writes `ports.json`. It now ships `port/port.json` byte for byte (`items_opt: []`).
 - `make port release pmcheck`: 20 files, New 1, Broken 0, no warnings. `7zz x` of the archive equals the staged
   `gamedata/` (`diff -r`). Zip SHA-256 b79601b8…. Not yet run on the Brick; not yet pushed to the PR branch.
+- Brick (owner: install by hand and test): the owner's `conf/` backed up to
+  `~/dev/endlesssky-port/backup/conf-2026-12-13-before-7z/`, the old port folder removed (its `Endless Sky.sh` was
+  already gone), the new zip's files copied, `conf/` restored; `gamedata.7z` md5 matched. Owner: "funciona todo ok".
+  `log.txt` (`docs/logs/brick-2026-12-13-7z.txt`): 7zzs 24.09 "Everything is Ok", 3879 files, the archive deleted,
+  files owned by root, the game started at 1024×768 and quit through gptokeyb2 (Select + Start, no `.ini`).
+- Pushed to the PR branch (`endlesssky` of the fork, f2c3099 on a823ba3; `--do-check`: New 1, Broken 0, no
+  warnings; GitHub's 50 MB advisory for the 65 MB `.7z`). PR text updated (20 files, the 7zzs block, the file list).

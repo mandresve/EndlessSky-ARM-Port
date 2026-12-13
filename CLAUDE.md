@@ -41,9 +41,10 @@ Only the current state goes here; the history (what was done, in order, and why)
   push fixes to the same branch (copy `release/endlesssky/` over `ports/endlesssky/`, `--do-check`); never reopen.
   2026-12-12: review fixes pushed (no `endlesssky.ini`, `$GPTOKEYB2 "endlesssky" &`; `<releasedate>` 20150417,
   the game's first release); the exit without the `.ini` still to re-check on the Brick.
-  2026-12-13: second review round fixed locally (not yet pushed to the PR branch): the data ships as one
-  `gamedata.7z` extracted with PortMaster's `7zzs` (no `tar --no-same-owner`), `port.json` byte for byte
-  (`items_opt: []`); 20 files. First-start extraction with `7zzs` still to check on the Brick before pushing.
+  2026-12-13: second review round pushed (f2c3099, PR text updated): the data ships as one `gamedata.7z`
+  extracted with PortMaster's `7zzs` (no `tar --no-same-owner`), `port.json` byte for byte (`items_opt: []`);
+  20 files. Verified on the Brick (clean manual install; extraction, game, Select + Start exit without the `.ini`:
+  `docs/logs/brick-2026-12-13-7z.txt`). The `v0.11.4` GitHub release zip still has the `.tar.gz` packaging.
   Another porter (monkeyx-net) had a WIP build of upstream Endless Sky with keyboard/mouse emulation in
   PortMaster-Build-Templates; he said on Discord he won't submit it.
 - **Next:** follow PR #2939's review, announce 0.11.4 in the testing thread, ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
@@ -71,7 +72,9 @@ Only the current state goes here; the history (what was done, in order, and why)
   target > 100 MB free at the worst moment. Levers: PLAN.md Phase 3. Sampler: `probe/memlog.sh`.
 - **Phases:** 0–1 done; 2–5 and 7 mostly done (open items ticked in PLAN.md); 6 (playability) not started; 8 in
   progress (testing thread).
-- **On the Brick's SD card:** 0.11.4 installed by hand on 2026-12-10 from a clean slate
+- **On the Brick's SD card:** the PR's 0.11.4 (`gamedata.7z` packaging) installed by hand on 2026-12-13 from a clean
+  slate, the owner's `conf/` restored (backup: `~/dev/endlesssky-port/backup/conf-2026-12-13-before-7z/`). Before
+  that: 0.11.4 installed by hand on 2026-12-10 from a clean slate
   (`Roms/Ports (PORTS)/Endless Sky.sh` and `.ports/endlesssky/`; data extracted, the owner's pilot in `conf/`; same
   files as the release zip except `cover.png` and the older `gameinfo.xml` / `port.json`, metadata only). The owner's earlier `conf/`: `~/dev/endlesssky-port/backup/conf-2026-12-10-before-reinstall/`. The owner prefers manual installs to autoinstall.
   Older `conf/` backups: `~/dev/endlesssky-port/backup/`. Remove the port when testing ends unless the owner wants
