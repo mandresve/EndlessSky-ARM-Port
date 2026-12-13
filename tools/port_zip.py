@@ -6,23 +6,26 @@ README.md (build_release.py renames it <name>.md).
 
   tools/port_zip.py OUT/endlesssky OUT/endlesssky.zip
 
-The port's data (<name>/gamedata/, ~3900 files) goes into the zip as a gzipped tar split into parts under 90 MB
-(<name>/gamedata.tar.gz.00, .01, …): PortMaster's checks allow at most 100 files per package and 90 MB per file. The
-launch script joins and extracts the parts on the first start, then deletes them. The staged folder keeps
-gamedata/ unpacked (for tools/preview.sh and manual copies to a device).
+The port's data (<name>/gamedata/, ~3900 files) goes into the zip as one 7z archive, <name>/gamedata.7z (PortMaster's
+checks allow at most 100 files per package and 90 MB per file; LZMA2 keeps it at ~68 MB). The launch script extracts
+it on the first start with PortMaster's own 7zzs ("$controlfolder/7zzs.$DEVICE_ARCH", which never sets owners, so no
+tar --no-same-owner is needed: PR review, 2026-12-13), then deletes it. Needs 7zz on the Mac (brew install sevenzip).
+The staged folder keeps gamedata/ unpacked (for tools/preview.sh and manual copies to a device).
+
+port.json goes in byte for byte as port/port.json (PortMaster's JSON generator's shape: items_opt [], not null).
 
 Run by `make port`. Share the zip as is: re-compressing the folder adds an enclosing directory and breaks
 PortMaster's autoinstall.
 """
-import gzip
-import io
-import json
+import os
+import shutil
+import subprocess
 import sys
-import tarfile
+import tempfile
 import zipfile
 from pathlib import Path
 
-PART_SIZE = 80 * 1024 * 1024
+MAX_SIZE = 90 * 1024 * 1024
 FIXED_DATE = 1767225600  # 2026-01-01 00:00:00 UTC
 
 src, out = Path(sys.argv[1]), Path(sys.argv[2])
@@ -36,26 +39,21 @@ def skip(path):
 
 
 def pack(folder):
-    """A reproducible .tar.gz of folder (entries named from its parent; owner root, mode 644/755), split in parts."""
-    buf = io.BytesIO()
-    with gzip.GzipFile(fileobj=buf, mode="wb", compresslevel=9, mtime=0) as gz, \
-            tarfile.open(fileobj=gz, mode="w", format=tarfile.USTAR_FORMAT) as tar:
-        for path in sorted(folder.rglob("*")):
-            if path.is_dir() or not skip(path):
-                info = tar.gettarinfo(path, path.relative_to(folder.parent).as_posix())
-                info.uid = info.gid = 0
-                info.uname = info.gname = "root"
-                # A fixed date (as the zip entries'): `make stage` copies the files anew, and their own dates would
-                # make every build's parts differ even when the data doesn't.
-                info.mtime = FIXED_DATE
-                info.mode = 0o755 if path.is_dir() else 0o644
-                if path.is_dir():
-                    tar.addfile(info)
-                else:
-                    with path.open("rb") as f:
-                        tar.addfile(info, f)
-    data = buf.getvalue()
-    return [data[i:i + PART_SIZE] for i in range(0, len(data), PART_SIZE)]
+    """A reproducible 7z archive of folder (entries named from its parent), returned as bytes."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / folder.name
+        shutil.copytree(folder, copy, ignore=lambda d, names: [n for n in names if n == ".DS_Store" or n.startswith("._")])
+        # A fixed date (as the zip entries'): `make stage` copies the files anew, and their own dates would make every
+        # build's archive differ even when the data doesn't. No creation or access times; a fixed thread count.
+        for path in [copy, *copy.rglob("*")]:
+            os.utime(path, (FIXED_DATE, FIXED_DATE), follow_symlinks=False)
+        archive = Path(tmp) / "gamedata.7z"
+        subprocess.run(["7zz", "a", "-t7z", "-mx=9", "-mmt=2", "-mtc=off", "-mta=off", "-bd", "-bso0", "-bsp0",
+                        str(archive), folder.name], cwd=tmp, check=True)
+        data = archive.read_bytes()
+    if len(data) >= MAX_SIZE:
+        sys.exit(f"gamedata.7z is {len(data) // 1048576} MB: PortMaster allows files under 90 MB")
+    return data
 
 
 data_dir = src / name / "gamedata"
@@ -70,25 +68,16 @@ for path in sorted(src.rglob("*")):
         rel = moved[rel.lower()]
     files.append((path, rel))
 
-# port.json goes in normalized, as build_release.py writes it (4-space indent, an empty items_opt becomes null).
-info = json.load((src / "port.json").open())
-if info.get("items_opt") == []:
-    info["items_opt"] = None
-parts = pack(data_dir) if data_dir.is_dir() else []
+archive = pack(data_dir) if data_dir.is_dir() else None
 files.sort(key=lambda f: f[1].lower())
 with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
     for path, rel in files:
-        if rel.endswith("/port.json"):
-            zi = zipfile.ZipInfo(rel, date_time=(2026, 1, 1, 0, 0, 0))
-            zi.external_attr = 0o100644 << 16  # a regular file, rw-r--r--
-            zf.writestr(zi, json.dumps(info, indent=4), compress_type=zipfile.ZIP_DEFLATED)
-        else:
-            # ZipFile.write keeps each file's mode, so the binary stays executable.
-            zf.write(path, rel)
-    for i, part in enumerate(parts):
+        # ZipFile.write keeps each file's mode, so the binary stays executable.
+        zf.write(path, rel)
+    if archive is not None:
         # Already compressed: stored, so the zip doesn't spend time on it.
-        zi = zipfile.ZipInfo(f"{name}/gamedata.tar.gz.{i:02d}", date_time=(2026, 1, 1, 0, 0, 0))
+        zi = zipfile.ZipInfo(f"{name}/gamedata.7z", date_time=(2026, 1, 1, 0, 0, 0))
         zi.external_attr = 0o100644 << 16  # a regular file, rw-r--r--
-        zf.writestr(zi, part, compress_type=zipfile.ZIP_STORED)
-print(f"{out}: {len(files) + len(parts)} files ({len(parts)} gamedata parts, "
-      f"{sum(map(len, parts)) // 1048576} MB packed)")
+        zf.writestr(zi, archive, compress_type=zipfile.ZIP_STORED)
+print(f"{out}: {len(files) + (archive is not None)} files (gamedata.7z: "
+      f"{len(archive) // 1048576 if archive else 0} MB)")

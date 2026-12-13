@@ -41,6 +41,9 @@ Only the current state goes here; the history (what was done, in order, and why)
   push fixes to the same branch (copy `release/endlesssky/` over `ports/endlesssky/`, `--do-check`); never reopen.
   2026-12-12: review fixes pushed (no `endlesssky.ini`, `$GPTOKEYB2 "endlesssky" &`; `<releasedate>` 20150417,
   the game's first release); the exit without the `.ini` still to re-check on the Brick.
+  2026-12-13: second review round fixed locally (not yet pushed to the PR branch): the data ships as one
+  `gamedata.7z` extracted with PortMaster's `7zzs` (no `tar --no-same-owner`), `port.json` byte for byte
+  (`items_opt: []`); 20 files. First-start extraction with `7zzs` still to check on the Brick before pushing.
   Another porter (monkeyx-net) had a WIP build of upstream Endless Sky with keyboard/mouse emulation in
   PortMaster-Build-Templates; he said on Discord he won't submit it.
 - **Next:** follow PR #2939's review, announce 0.11.4 in the testing thread, ask for a dArkOS re-check of the exit; read testers' reports (the owner relays them; logs into `docs/logs/testers/`, rows into README →
@@ -196,7 +199,11 @@ docker run --rm -v "$PWD/probe":/src:ro -v ~/dev/endlesssky-port/bin:/out ghcr.i
 - **The Brick has no GLVND:** link `libGLESv2.so.2`/`libEGL.so.1` directly, not `libOpenGL`.
 - **`control.txt` reports `ANALOG_STICKS=0`** on the Brick Pro (it has two). Don't decide controls from it.
 - **SDL's Guide/Menu button doesn't exist on the Brick** (raw button 15, unmapped). Bind nothing to it.
-- **BusyBox 1.27's `tar` (the Brick) has no `--no-same-owner`** (PortMaster's bot suggests it): use `tar -xf -`.
+- **The game data ships as `gamedata.7z`, extracted with PortMaster's `$controlfolder/7zzs.$DEVICE_ARCH`** (PR
+  review, 2026-12-13): `tar` on some CFWs keeps owners and BusyBox 1.27's `tar` (the Brick) has no
+  `--no-same-owner`; 7z never sets owners. Packing needs `7zz` on the Mac (`brew install sevenzip`).
+- **`port.json` goes into the zip byte for byte** (PR review, 2026-12-13): `items_opt: []` as the generator writes
+  it; `null` is the shape of a built `ports.json`.
 - **`make port` doesn't re-stage:** after `make build` or a change in the data or `port/plugin/`, run
   `make stage port release`, or the zip and `release/` keep the old ones. (`make port` re-copies the launch script
   since 2026-12-10, after a zip shipped a stale script.)

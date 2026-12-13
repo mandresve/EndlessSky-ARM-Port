@@ -62,7 +62,7 @@ Legend: ✅ verified (code, repo or catalogue, 2026-12-06) · ⚠️ to be verif
 - ✅ Script: standard header, `get_controls`, `$ESUDO`, `pm_platform_helper`, `pm_finish`, `bind_directories` for saves. No `trap`/`pkill`, no `SDL_VIDEODRIVER`, no branching on `CFW_NAME`. `shellcheck -S error`, LF line endings, the `.sh` committed as 644.
 - ✅ Screenshot and cover **640×480, < 100 KB, captured on a real device** (rendering them on the Mac, as 0rbe's `make port-shots` does, is no longer accepted).
 - ✅ No file over **90 MB** (split with `tools/build_data.py`). No symlinks, no `.gitkeep`.
-- ✅ At most **100 files** per package (PortMaster's bot, 2026-12-08: bulk data in a `.tar.gz` extracted on the first launch; binary, libs, licenses and the `.ini` stay outside). `gameinfo.xml` needs `<releasedate>`: the game's first release, 2015-04-17 (PR review, 2026-12-12).
+- ✅ At most **100 files** per package (PortMaster's bot, 2026-12-08: bulk data in one `.7z` extracted on the first launch with PortMaster's `7zzs`; binary, libs, licenses and the `.ini` stay outside). `gameinfo.xml` needs `<releasedate>`: the game's first release, 2015-04-17 (PR review, 2026-12-12).
 - ✅ Testing: CFWs AmberELEC, dArkOS, muOS, Knulli and ROCKNIX (Libmali/Panfrost); resolutions **640×480** (required), 480×320 and 720×720 (optional) and ≥ 1280×720. CPUs: rk3326, rk3566, h700, **a133p**, sd865, sd662. **Ports built around a single device are rejected.**
 - ✅ The PR must state which parts an AI wrote, and the porter must be able to explain every non-standard line.
 
@@ -306,8 +306,8 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
   ├── cover.png                       640×480, < 100 KB
   └── endlesssky/
       ├── endlesssky.aarch64
-      ├── gamedata.tar.gz.00, .01     gamedata/ (data/ images/(.ktx) sounds/ shaders/ plugins/ …) as a .tar.gz in
-      │                               80 MB parts; the script extracts it on the first launch and deletes the parts
+      ├── gamedata.7z                 gamedata/ (data/ images/(.ktx) sounds/ shaders/ plugins/ …) as one 7z (68 MB);
+      │                               the script extracts it with PortMaster's 7zzs on the first launch, then deletes it
       ├── licenses/                   LICENSE.endlesssky.txt (GPL-3.0), LICENSE.endlesssky-assets.txt (upstream's
       │                               `copyright` file: CC-BY-SA 4.0, CC-BY 4.0, CC0, PD…), LICENSE.openal-soft.txt,
       │                               LICENSE.libmad.txt, LICENSE.flac.txt, LICENSE.minizip.txt, LICENSE.libpng.txt,
@@ -316,6 +316,7 @@ slow motion. It is question 4 of `docs/TEST-MATRIX.md`.
   ```
   Saves go in `endlesssky/conf/` (`saves/`, `preferences.txt`, `keys.txt`, `errors.txt`).
 - [x] Files > 90 MB and > 100 files (bot warning on beta 1): `tools/port_zip.py` packs `gamedata/` (3878 files, 315 MB) into a reproducible `.tar.gz` (fixed dates since 2026-12-10) split in 80 MB parts (87 MB in all; a per-part progress message was tried on 2026-12-10 and dropped: portmsg can't update a card, so each update blanked the screen); `Endless Sky.sh` joins and extracts them on the first launch (`cat | gunzip -c | tar -xf -`: BusyBox 1.27's tar has no `--no-same-owner`), with `pm_message` / `pm_show_error`. 21 files in the zip. Verified on the Brick (2026-12-08): extracted and started.
+- [ ] PR review (2026-12-13): the data ships as one `gamedata.7z` (68 MB, reproducible, `7zz` on the Mac), extracted with PortMaster's `"$controlfolder/7zzs.$DEVICE_ARCH" x -y -o"$GAMEDIR"` (no `tar`, no owners); 20 files in the zip; `port.json` byte for byte (`items_opt: []`). `make pmcheck` clean; extraction checked on the Mac (identical to `gamedata/`). Not yet verified on the Brick.
 - [x] `make port` (🔁): checks CRLF, the script header, `port.json`, symlinks, files > 90 MB and stray files, writes `out/endlesssky.zip` and checks its layout and ≤ 100 files. Also `shellcheck -S error` and the screenshot's size (640×480, < 100 KB), added 2026-12-10.
 - [x] Run the official checks on a PortMaster-New clone (🔁 as in 0rbe): `python3 tools/build_release.py --do-check` clean on 2026-12-10 (sparse clone in `~/dev/PortMaster-New`, `ports/endlesssky/` laid out from the zip: the PR folder holds the `.tar.gz` parts, not `gamedata/`; 21 files). `--quick-build endlesssky` gives the same zip as ours (only `README.md` vs `endlesssky.md`) and `build_gameinfo.py` is clean (2026-12-10).
 - [x] Screenshot (cover optional) captured **on the Brick Pro** (`SIGUSR1`, `patches/0027`, docs/TESTING.md §6), scaled to 640×480 and compressed under 100 KB: in flight, 61 KB.

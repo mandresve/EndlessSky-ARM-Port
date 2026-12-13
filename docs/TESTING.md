@@ -17,7 +17,7 @@ and how tester reports are handled. What is still left to test: [`TEST-MATRIX.md
 | Display stack | fbdev/KMS (most), sway/Wayland (ROCKNIX) | `SDL_WINDOW_FULLSCREEN_DESKTOP`, follow window-size events, `pm_platform_helper` | the diagnostics: window and drawable size, after any resize |
 | Screen shape | 640×480 and 1024×768 (4:3), 720×720 (1:1), 1280×720 / 1920×1080 (16:9), 480×320 / 960×640 (3:2) | the game draws at the real resolution; UI zoom chosen from the screen size (Phase 5) | screenshots of the main panels at each size (Phase 5), then on devices |
 | Controller | built-in pads reported as Xbox 360 or vendor pads; Nintendo (A right) or Xbox (A bottom) labels; 0, 1 or 2 sticks; analog or digital L2/R2; no Guide button on some | SDL GameController API with PortMaster's mapping; **minimum: the Brick Pro's pad — D-Pad, A/B/X/Y, L1/R1, L2/R2, Start/Select and two analog sticks** (devices with fewer controls are not supported); L3/R3, F1/F2 and Guide only as extras; every game action can be rebound in Preferences → Controls; extra buttons a firmware's mapping leaves out come from `port/controller extras.txt` (by GUID and raw button count) | the diagnostics: pad name, GUID, raw button count and mapping |
-| Packaging | autoinstall zip, manual extraction, exFAT/FAT32/ext4 SD cards | no symlinks; script and folder at the zip root; data as a split `.tar.gz` extracted on the first launch | `make port` checks (Phase 7) |
+| Packaging | autoinstall zip, manual extraction, exFAT/FAT32/ext4 SD cards | no symlinks; script and folder at the zip root; data as one `.7z` extracted on the first launch with PortMaster's `7zzs` | `make port` checks (Phase 7) |
 
 Rules that follow from this:
 

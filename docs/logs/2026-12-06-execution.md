@@ -459,3 +459,16 @@ What was done, in order, and why. Append new entries at the end; start a new fil
   through `make release` into a scratch folder it equals `release/endlesssky/` file for file (21 files). Asset
   replaced with `gh release upload --clobber`: SHA-256 ff68f1dc914a7fbfe6ec740d0f686e6fae86d41f2dbabb7ce1694f2ec775fcec
   (GitHub's digest matches). Release notes untouched (they name no checksum or ini).
+
+## 2026-12-13 — PR #2939 review, round 2: `gamedata.7z`, `port.json` as written
+
+- Review findings: (1) the first start ran `cat … | gunzip -c | tar -xf -`, which keeps the archive's owners on
+  some CFWs (the fix suggested `tar --no-same-owner`, which BusyBox 1.27 on the Brick lacks, or PortMaster's own
+  7zzs). Owner's choice: 7z. `tools/port_zip.py` now packs `gamedata/` with `7zz` (`brew install sevenzip`;
+  `-mx=9 -mmt=2 -mtc=off -mta=off`, fixed dates on a temporary copy): one `gamedata.7z` of 68 MB (the `.tar.gz` was
+  88 MB in two parts), byte-identical across runs (md5 9878a727…). `Endless Sky.sh` extracts it with
+  `"$controlfolder/7zzs.$DEVICE_ARCH" x -y -bd -o"$GAMEDIR"`, with an error card if `7zzs` is missing (old
+  PortMaster), then deletes it. (2) `port.json` in the zip had `items_opt: null`: `port_zip.py` normalized it the way
+  build_release.py writes `ports.json`. It now ships `port/port.json` byte for byte (`items_opt: []`).
+- `make port release pmcheck`: 20 files, New 1, Broken 0, no warnings. `7zz x` of the archive equals the staged
+  `gamedata/` (`diff -r`). Zip SHA-256 b79601b8…. Not yet run on the Brick; not yet pushed to the PR branch.
