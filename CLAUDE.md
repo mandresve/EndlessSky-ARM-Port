@@ -101,6 +101,11 @@ Nothing that matters may live only in the chat or in Claude's local memory.
    **One exception** (owner, 2026-12-10): `release/endlesssky/`, the finished port (binary and data parts, ~94 MB),
    written by `make release`. Refresh it with `make stage port release` and commit it together with any change to
    the binary, the data or `port/`; never edit it by hand.
+   **It must always hold the newest executable** (owner, 2026-12-16): after every `make build`, run
+   `make stage port release`, commit and push, so the repo's port and this machine's copy carry the latest binary.
+   This machine keeps no `.git` and no `~/dev/endlesssky-port/` between sessions (owner, 2026-12-16): to work,
+   clone the repo again and rebuild with `make image src build` (sources: `UPSTREAM` + `patches/`). The owner's
+   `conf/` backups stay in `~/dev/endlesssky-port/backup/`.
 5. **Never store secrets** in the repo (device password, tokens). Ask the owner for the device IP and password.
 6. **Device:** don't install anything on the Brick or change its system. Temporary files go in `/tmp` (tmpfs) and
    are deleted afterwards. Anything added to the SD card for a test is removed afterwards. Ask before anything else.
